@@ -4,7 +4,7 @@
   <p><strong>Aplicación de escritorio local para aprender HTML5, CSS3 y JavaScript desde cero, con módulos guiados, validador integrado, laboratorio en vivo, temas visuales y autoactualizador</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-1.2.0-informational" alt="Version 1.2.0" />
+    <img src="https://img.shields.io/badge/Version-1.2.1-informational" alt="Version 1.2.1" />
     <img src="https://img.shields.io/badge/Tauri%20v2-Desktop-orange?logo=tauri&logoColor=white" alt="Tauri v2 Desktop" />
     <img src="https://img.shields.io/badge/HTML5-9%20M%C3%B3dulos-E34F26?logo=html5&logoColor=white" alt="HTML5 9 Módulos" />
     <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />
@@ -27,7 +27,7 @@ El proyecto se distribuye en dos piezas ligeras:
 
 | Componente | Función |
 |---|---|
-| `app-ui/index.html` | Interfaz de la app (estilos, logo embebido, 21 módulos, chuleta, sandbox con consola y validador local HTML/CSS/JS), incluida dentro del ejecutable. |
+| `app-ui/index.html` | Interfaz de la app (estilos, logo embebido, 21 módulos, comandos, sandbox con consola y validador local HTML/CSS/JS), incluida dentro del ejecutable. |
 | `src-tauri/` | Aplicación nativa de escritorio en **Rust + Tauri v2** (ventana propia con WebView del sistema). |
 
 ---
@@ -81,7 +81,7 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 * **Saludo y perfil local (`¿Cómo te llamas?`):** solicita el nombre del usuario y permite elegir entre **30 iconos de usuario** (Guacamaya, León, Tigre, Panda, Zorro, Perezoso, Rana, Pingüino, Koala, Mono, Elefante, Jirafa, Búho, Conejo, Erizo, Mapache, Nutria, Ardilla, Gato, Perro, Tortuga, Oso, Cebra, Hipopótamo, Rinoceronte, Ciervo, Flamenco, Cocodrilo, Tucán y Delfín) en su primera visita —editable en cualquier momento desde la barra superior— para personalizar la interfaz y el reto diario en `localStorage`.
 * **Barra de progreso superior y timbre suave:** barra fija en la parte superior que muestra el avance general en todo momento (`completed/21`), acompañada de un timbre corto y agradable generado con **Web Audio API** (sin archivos de audio externos) al completar módulos o las 10 preguntas diarias, con botón de silencio (`🔊`/`🔇`).
 
-### 7. 📚 Chuleta Rápida (38 Referencias)
+### 7. 📚 Comandos (38 Referencias)
 * **18 etiquetas de HTML5**, **10 propiedades de CSS3** y **10 conceptos clave de JavaScript** con buscador instantáneo, filtro jerárquico por lenguaje (`HTML5`, `CSS3`, `JavaScript`) + subcategorías y ejemplos listos para copiar.
 
 ---

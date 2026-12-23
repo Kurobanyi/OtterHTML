@@ -1,6 +1,6 @@
 [package]
 name = "otter-html"
-version = "1.2.0"
+version = "1.2.1"
 edition = "2021"
 description = "OtterHTML: app de escritorio 100% local y sin conexión para aprender HTML5, CSS3 y JavaScript desde cero."
 license = "MIT"
