@@ -27,8 +27,8 @@ El proyecto se distribuye en dos piezas ligeras:
 
 | Componente | Función |
 |---|---|
-| `OtterHTML.html` | Aplicación autónoma de un solo archivo (estilos, logo embebido, 21 módulos, chuleta rápida, sandbox con consola en vivo y validador local HTML/CSS/JS). |
-| `src/main.rs` | Lanzador nativo en **Rust** sin dependencias externas que embebe `OtterHTML.html`, lo mantiene sincronizado y lo abre en tu navegador predeterminado. |
+| `app-ui/index.html` | Interfaz de la app (estilos, logo embebido, 21 módulos, chuleta, sandbox con consola y validador local HTML/CSS/JS), incluida dentro del ejecutable. |
+| `src-tauri/` | Aplicación nativa de escritorio en **Rust + Tauri v2** (ventana propia con WebView del sistema). |
 
 ---
 
@@ -98,20 +98,15 @@ Por diseño, OtterHTML **NO**:
 
 ## 🛠️ Uso y Compilación
 
-### Opción 1: Apertura directa
-Abre o haz doble clic en `OtterHTML.html` en cualquier navegador moderno.
+### Usuarios (Windows 10/11)
+Descarga `OtterHTML.exe` (o el instalador) desde [Releases](https://github.com/Kurobanyi/OtterHTML/releases) y ábrelo. Es una app de escritorio nativa con su propia ventana, sin navegador ni conexión.
 
-### Opción 2: Lanzador en Rust
+### Compilar desde el código
 ```bash
 git clone https://github.com/Kurobanyi/OtterHTML.git
 cd OtterHTML
-
-cargo run
-```
-
-Para generar el ejecutable optimizado:
-```bash
-cargo build --release
+cargo install tauri-cli --version "^2" --locked
+cargo tauri build
 ```
 
 ---

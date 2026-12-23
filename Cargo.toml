@@ -1,7 +1,0 @@
-[package]
-name = "otter-html"
-version = "1.0.0"
-edition = "2021"
-description = "OtterHTML: App 100% local y sin conexión para aprender HTML5, CSS3 y JavaScript desde cero."
-
-[dependencies]

@@ -1,0 +1,33 @@
+name: Build Windows
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: cargo install tauri-cli --version "^2" --locked
+      - run: cargo tauri build
+      - name: Copiar binarios
+        shell: bash
+        run: |
+          mkdir dist
+          cp src-tauri/target/release/otter-html.exe dist/OtterHTML.exe
+          cp src-tauri/target/release/bundle/nsis/*.exe dist/ || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OtterHTML-windows
+          path: dist/*
+      - name: Adjuntar al release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*

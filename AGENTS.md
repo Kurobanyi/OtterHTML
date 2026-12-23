@@ -14,5 +14,5 @@ description: Reglas del proyecto OtterHTML y estándar obligatorio para mensajes
 
 ## Arquitectura del Proyecto
 
-- **100% local y sin conexión:** toda la aplicación debe funcionar de forma autónoma en `OtterHTML.html` sin servidores, sin llamadas a APIs externas y sin dependencias externas en `Cargo.toml`.
-- **Sincronización con Rust:** después de modificar `OtterHTML.html`, recompila siempre con `cargo build` para validar que `include_str!("../OtterHTML.html")` en `src/main.rs` embebe la última versión sin errores ni advertencias.
+- **100% local y sin conexión:** toda la aplicación debe funcionar de forma autónoma dentro de la app de escritorio (`app-ui/index.html` empaquetada con Tauri), sin servidores ni llamadas a APIs externas.
+- **App nativa:** la interfaz vive en `app-ui/index.html` y se empaqueta con Tauri v2 (`src-tauri/`). El `.exe` de Windows se genera con GitHub Actions al subir un tag `v*`. No volver a entregar como webapp.
