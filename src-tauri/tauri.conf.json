@@ -19,7 +19,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXkgRDNDMjMyQjcyNkIxQ0VGNApSV1QwenJFbXR6TEMwemRMNmRneDRkVWVXaVF1SnJTV0tSdi9xcFpTUnlGd0pQK0Y3LzR1WjQ4Vgo=",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXkgQzdCNzQxQkE4M0I5NTg2RApSV1J0V0xtRHVrRzN4eWJrVTRWejJ3bUlPTlVNQ2dXemVpK2lCK0R0ZmhTZGFtcVRYamdtaWwrOQo=",
       "endpoints": [
         "https://github.com/Kurobanyi/OtterHTML/releases/latest/download/latest.json"
       ],
