@@ -984,12 +984,64 @@ h3 {
   border-top: 1px solid var(--border-warm);
 }
 
+.preview-stage {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  background: var(--bg-inset);
+  min-height: 380px;
+  overflow: auto;
+}
+
 .preview-frame {
   width: 100%;
   min-height: 380px;
   flex: 1;
   border: 0;
   background: #ffffff;
+  transition: width 0.22s ease, max-width 0.22s ease;
+}
+
+.preview-frame.mobile {
+  width: 375px;
+  max-width: 100%;
+  flex: 0 0 auto;
+  margin: 0.75rem auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(31, 36, 33, 0.12);
+}
+
+.viewport-toggle {
+  display: inline-flex;
+  gap: 0.2rem;
+  background: var(--bg-paper);
+  padding: 0.18rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+}
+
+.vp-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vp-btn.active {
+  background: var(--teal);
+  color: #fff;
+}
+
+.pane-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 /* Hints & Validation */
@@ -1461,14 +1513,19 @@ h3 {
             <div class="preview-column">
               <div class="pane-header">
                 <span class="pane-title">Vista previa en vivo</span>
-                <span class="pane-hint">Se actualiza mientras escribes</span>
+                <div class="viewport-toggle" role="group" aria-label="Tamaño de vista previa">
+                  <button type="button" class="vp-btn active" data-target="live-preview" data-mode="desktop">Escritorio</button>
+                  <button type="button" class="vp-btn" data-target="live-preview" data-mode="mobile">Móvil</button>
+                </div>
               </div>
-              <iframe
-                id="live-preview"
-                class="preview-frame"
-                title="Vista previa del código HTML"
-                sandbox="allow-scripts"
-              ></iframe>
+              <div class="preview-stage">
+                <iframe
+                  id="live-preview"
+                  class="preview-frame"
+                  title="Vista previa del código HTML"
+                  sandbox="allow-scripts"
+                ></iframe>
+              </div>
             </div>
           </div>
 
@@ -1493,6 +1550,9 @@ h3 {
             <div class="pane-header">
               <span class="pane-title">Tu archivo index.html</span>
               <div class="pane-actions">
+                <button type="button" class="btn-tiny" id="btn-sandbox-clear" title="Vaciar el editor">
+                  Limpiar
+                </button>
                 <button type="button" class="btn-tiny" id="btn-sandbox-template">
                   Cargar ejemplo
                 </button>
@@ -1509,19 +1569,28 @@ h3 {
               <button type="button" class="btn btn-primary" id="btn-sandbox-check">
                 Validar HTML
               </button>
+              <button type="button" class="btn btn-secondary" id="btn-sandbox-download">
+                Descargar .html ↓
+              </button>
             </div>
           </div>
 
           <div class="preview-column">
             <div class="pane-header">
               <span class="pane-title">Vista previa en vivo</span>
+              <div class="viewport-toggle" role="group" aria-label="Tamaño de vista previa del laboratorio">
+                <button type="button" class="vp-btn active" data-target="sandbox-preview" data-mode="desktop">Escritorio</button>
+                <button type="button" class="vp-btn" data-target="sandbox-preview" data-mode="mobile">Móvil</button>
+              </div>
             </div>
-            <iframe
-              id="sandbox-preview"
-              class="preview-frame"
-              title="Vista previa del laboratorio libre"
-              sandbox="allow-scripts"
-            ></iframe>
+            <div class="preview-stage">
+              <iframe
+                id="sandbox-preview"
+                class="preview-frame"
+                title="Vista previa del laboratorio libre"
+                sandbox="allow-scripts"
+              ></iframe>
+            </div>
           </div>
         </div>
 
@@ -2135,7 +2204,9 @@ window.OTTER_CHEATSHEET = [{"tag": "<!DOCTYPE html>", "category": "Estructura", 
 
   function setupSandbox() {
     const editor = $("sandbox-editor");
-    editor.value = SANDBOX_DEFAULT;
+    let saved = null;
+    try { saved = localStorage.getItem("otter_html_sandbox_draft_v1"); } catch (_) {}
+    editor.value = typeof saved === "string" ? saved : SANDBOX_DEFAULT;
     $("sandbox-preview").srcdoc = wrapPreviewHtml(editor.value);
     const snipBar = $("sandbox-snippets");
     snipBar.innerHTML = "";
@@ -2272,15 +2343,51 @@ window.OTTER_CHEATSHEET = [{"tag": "<!DOCTYPE html>", "category": "Estructura", 
     });
 
     $("sandbox-editor").addEventListener("input", () => {
-      $("sandbox-preview").srcdoc = wrapPreviewHtml($("sandbox-editor").value);
+      const val = $("sandbox-editor").value;
+      $("sandbox-preview").srcdoc = wrapPreviewHtml(val);
+      try { localStorage.setItem("otter_html_sandbox_draft_v1", val); } catch (_) {}
+    });
+    $("btn-sandbox-clear").addEventListener("click", () => {
+      if ($("sandbox-editor").value.trim() && !confirm("¿Vaciar el editor del laboratorio?")) return;
+      $("sandbox-editor").value = "";
+      $("sandbox-editor").dispatchEvent(new Event("input"));
+      $("sandbox-validation").hidden = true;
     });
     $("btn-sandbox-template").addEventListener("click", () => {
       $("sandbox-editor").value = SANDBOX_DEFAULT;
       $("sandbox-editor").dispatchEvent(new Event("input"));
     });
+    $("btn-sandbox-download").addEventListener("click", () => {
+      const raw = $("sandbox-editor").value;
+      const blob = new Blob([raw], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mi-pagina.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
     $("btn-sandbox-check").addEventListener("click", () => {
       const result = evaluateHtmlLocal($("sandbox-editor").value, [], 0);
       renderValidation($("sandbox-validation"), result, null);
+    });
+
+    document.querySelectorAll(".vp-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+        const mode = btn.dataset.mode;
+        const group = btn.closest(".viewport-toggle");
+        if (group) {
+          group.querySelectorAll(".vp-btn").forEach((b) => b.classList.remove("active"));
+        }
+        btn.classList.add("active");
+        const frame = $(targetId);
+        if (frame) {
+          frame.classList.toggle("mobile", mode === "mobile");
+        }
+      });
     });
 
     $("cheat-search").addEventListener("input", renderCheatsheet);
