@@ -22,11 +22,16 @@ fn main() {
         .unwrap_or_else(|_| PathBuf::from("."))
         .join("OtterHTML.html");
 
-    if !target.exists() {
-        fs::write(&target, EMBEDDED_APP).expect("No se pudo crear OtterHTML.html");
+    let needs_sync = match fs::read_to_string(&target) {
+        Ok(existing) => existing != EMBEDDED_APP,
+        Err(_) => true,
+    };
+
+    if needs_sync {
+        fs::write(&target, EMBEDDED_APP).expect("No se pudo escribir OtterHTML.html");
     }
 
-    println!("OtterHTML (100% local, sin API ni servidor)");
+    println!("OtterHTML v0.2 (100% local y sin conexión — HTML5 + CSS3)");
     println!("Archivo: {}", target.display());
     println!("Abriendo en tu navegador predeterminado...");
     open_in_browser(&target);

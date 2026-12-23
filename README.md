@@ -9,6 +9,7 @@
     <img src="https://img.shields.io/badge/HTML5-9%20M%C3%B3dulos-E34F26?logo=html5&logoColor=white" alt="HTML5 9 Módulos" />
     <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />
     <img src="https://img.shields.io/badge/Architecture-100%25%20Local%20Offline-success" alt="100% Local Offline" />
+    <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
   </p>
 </div>
 
@@ -41,7 +42,7 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 * **M6 · Formularios y botones** — `<form>`, `<label for>`, `<input type="email" required>`, `<button type="submit">` (`+160 XP`).
 * **M7 · HTML5 semántico y accesibilidad** — `<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`, `<time>` (`+170 XP`).
 * **M8 · Etiquetas modernas y depuración** — `<details>/<summary>`, `<progress>`, `<meter>`, `<picture>` (`+200 XP`).
-* **M9 · Proyecto final: tu web completa** — Reto integrador de **21 comprobaciones** uniendo estructura semántica, accesibilidad, listas, acordeón nativo y formulario (`+300 XP`).
+* **M9 · Proyecto HTML5: tu web completa** — Reto integrador de **21 comprobaciones** uniendo estructura semántica, accesibilidad, listas, acordeón nativo y formulario antes de pasar a CSS3 (`+300 XP`).
 
 ### 2. 🎨 Pista CSS3 (6 Módulos)
 * **M10 · Tu primer estilo CSS** — Reglas dentro de `<style>`, `color` y `background-color` (`+120 XP`).
@@ -93,3 +94,9 @@ Para generar el ejecutable optimizado:
 ```bash
 cargo build --release
 ```
+
+---
+
+## 📄 Licencia
+
+Distribuido bajo licencia [MIT](LICENSE).
