@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OtterHTML — Aprende HTML paso a paso con Oli la Nutria</title>
+    <link rel="icon" type="image/jpeg" href="/static/img/otter-logo-square.jpg" />
+    <meta
+      name="description"
+      content="Aplicación interactiva en Rust para aprender HTML5 desde cero: primero entiendes con ejemplos claros, luego practicas en vivo con retroalimentación amigable."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#inicio" class="brand" id="brand-home" aria-label="OtterHTML inicio">
+          <img
+            src="/static/img/otter-logo-square.jpg"
+            alt="Oli la nutria, mascota de OtterHTML"
+            class="brand-avatar"
+            width="42"
+            height="42"
+          />
+          <span class="brand-text">
+            <strong>OtterHTML</strong>
+            <small>Cuaderno de práctica</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <button type="button" class="nav-btn active" data-view="home" id="nav-home">
+            Ruta
+          </button>
+          <button type="button" class="nav-btn" data-view="sandbox" id="nav-sandbox">
+            Laboratorio
+          </button>
+          <button type="button" class="nav-btn" data-view="cheatsheet" id="nav-cheatsheet">
+            Chuleta
+          </button>
+        </nav>
+
+        <div class="progress-summary" aria-label="Tu progreso">
+          <span class="xp-pill" id="xp-display">0 XP</span>
+          <span class="module-counter" id="modules-done-display">0/8</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container" id="app-main">
+      <!-- Vista Inicio / Ruta -->
+      <section id="view-home" class="view active" aria-labelledby="home-title">
+        <div class="hero-spread">
+          <div class="hero-copy">
+            <p class="eyebrow">Edición para principiantes · Motor en Rust</p>
+            <h1 id="home-title">Aprende HTML sin miedo, una etiqueta a la vez.</h1>
+            <p class="hero-lead">
+              Cada módulo sigue dos pasos sencillos: <strong>primero aprendes</strong> con
+              analogías del día a día y <strong>luego practicas</strong> en un editor en vivo
+              revisado al instante por nuestro servidor en Rust.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="btn-start-journey">
+                Empezar Módulo 1
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-open-sandbox">
+                Probar laboratorio libre
+              </button>
+            </div>
+            <div class="journey-bar-wrap" aria-label="Avance general">
+              <div class="journey-bar-meta">
+                <span>Tu progreso en el río</span>
+                <span id="journey-percent">0% completado</span>
+              </div>
+              <div class="journey-bar-track">
+                <div class="journey-bar-fill" id="journey-bar-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-mascot-frame">
+            <img
+              src="/static/img/otter-logo-square.jpg"
+              alt="Logo oficial de OtterHTML: nutria sonriendo sosteniendo una ventana de terminal cmd.exe"
+              width="320"
+              height="320"
+            />
+            <figcaption>
+              <strong>Oli la Nutria</strong> te acompaña con pistas amables en cada reto.
+            </figcaption>
+          </figure>
+        </div>
+
+        <section class="modules-section" aria-labelledby="modules-heading">
+          <div class="section-head">
+            <h2 id="modules-heading">Los 8 módulos de aprendizaje</h2>
+            <p>Puedes ir en orden o saltar directo al tema que necesites repasar.</p>
+          </div>
+          <div class="modules-grid" id="modules-grid"></div>
+        </section>
+      </section>
+
+      <!-- Vista Módulo (1. Aprende -> 2. Practica) -->
+      <section id="view-lesson" class="view" aria-live="polite">
+        <div class="lesson-topbar">
+          <button type="button" class="btn btn-ghost" id="btn-back-home">
+            ← Volver a la ruta
+          </button>
+
+          <div class="phase-switch" role="tablist" aria-label="Fase del módulo">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="phase-tab active"
+              id="tab-learn"
+            >
+              <span class="step-num">1</span> Aprende
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="phase-tab"
+              id="tab-practice"
+            >
+              <span class="step-num">2</span> Practica
+            </button>
+          </div>
+
+          <span class="lesson-xp-tag" id="lesson-xp-tag">+100 XP</span>
+        </div>
+
+        <header class="lesson-header">
+          <p class="eyebrow" id="lesson-eyebrow">Módulo 1 · 6 min</p>
+          <h1 id="lesson-title">Tu primera página</h1>
+          <p class="lesson-subtitle" id="lesson-subtitle">El esqueleto de cualquier sitio web</p>
+        </header>
+
+        <!-- Fase 1: Aprende -->
+        <div id="phase-learn" class="phase-panel active">
+          <aside class="analogy-note" id="lesson-analogy-box">
+            <img
+              src="/static/img/otter-logo-square.jpg"
+              alt="Oli explicando"
+              class="note-avatar"
+              width="52"
+              height="52"
+            />
+            <div>
+              <strong>Analogía rápida de Oli</strong>
+              <p id="lesson-analogy"></p>
+            </div>
+          </aside>
+
+          <div id="learn-cards-container" class="learn-cards-stack"></div>
+
+          <div class="mistake-panel" id="lesson-mistake-panel">
+            <h3>¡Ojo! Error muy común de principiantes</h3>
+            <p class="mistake-title" id="mistake-title"></p>
+            <div class="mistake-compare">
+              <div class="compare-box compare-bad">
+                <span class="compare-label">Evítalo</span>
+                <pre><code id="mistake-bad"></code></pre>
+              </div>
+              <div class="compare-box compare-good">
+                <span class="compare-label">Hazlo así</span>
+                <pre><code id="mistake-good"></code></pre>
+              </div>
+            </div>
+            <p class="mistake-why" id="mistake-why"></p>
+          </div>
+
+          <div class="quiz-card" id="lesson-quiz-card">
+            <h3>Chequeo rápido antes de practicar</h3>
+            <p id="quiz-question" class="quiz-question"></p>
+            <div id="quiz-options" class="quiz-options"></div>
+            <p id="quiz-feedback" class="quiz-feedback" hidden></p>
+          </div>
+
+          <div class="phase-footer-cta">
+            <p>¿Listo para mancharte las manos con código real?</p>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-go-practice">
+              Ir a la práctica →
+            </button>
+          </div>
+        </div>
+
+        <!-- Fase 2: Practica -->
+        <div id="phase-practice" class="phase-panel">
+          <div class="practice-brief">
+            <div>
+              <h2 id="practice-goal-title">Reto práctico</h2>
+              <p id="practice-instructions"></p>
+            </div>
+            <ul id="practice-checklist" class="checklist-inline"></ul>
+          </div>
+
+          <div class="workbench">
+            <div class="editor-column">
+              <div class="pane-header">
+                <span class="pane-title">Editor HTML</span>
+                <div class="pane-actions">
+                  <button type="button" class="btn-tiny" id="btn-reset-starter" title="Restaurar código inicial">
+                    Reiniciar
+                  </button>
+                </div>
+              </div>
+
+              <div class="snippet-bar" id="snippet-bar" aria-label="Insertar etiquetas rápidas"></div>
+
+              <textarea
+                id="code-editor"
+                class="code-editor"
+                spellcheck="false"
+                aria-label="Editor de código HTML"
+              ></textarea>
+
+              <div class="editor-toolbar">
+                <button type="button" class="btn btn-primary" id="btn-check-code">
+                  Revisar con Rust ✓
+                </button>
+                <button type="button" class="btn btn-secondary" id="btn-show-hint">
+                  Dame una pista
+                </button>
+                <button type="button" class="btn btn-ghost" id="btn-show-solution">
+                  Ver solución
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-column">
+              <div class="pane-header">
+                <span class="pane-title">Vista previa en vivo</span>
+                <span class="pane-hint">Se actualiza mientras escribes</span>
+              </div>
+              <iframe
+                id="live-preview"
+                class="preview-frame"
+                title="Vista previa del código HTML"
+                sandbox="allow-scripts"
+              ></iframe>
+            </div>
+          </div>
+
+          <div id="hint-box" class="hint-box" hidden></div>
+          <div id="validation-panel" class="validation-panel" hidden></div>
+        </div>
+      </section>
+
+      <!-- Vista Laboratorio Libre -->
+      <section id="view-sandbox" class="view" aria-labelledby="sandbox-title">
+        <div class="section-head compact">
+          <p class="eyebrow">Sin reglas, solo creatividad</p>
+          <h1 id="sandbox-title">Laboratorio libre</h1>
+          <p>
+            Experimenta con cualquier etiqueta HTML. Cuando quieras, pídele a Rust que revise si
+            todo abre, cierra y cumple buenas prácticas de accesibilidad.
+          </p>
+        </div>
+
+        <div class="workbench">
+          <div class="editor-column">
+            <div class="pane-header">
+              <span class="pane-title">Tu archivo index.html</span>
+              <div class="pane-actions">
+                <button type="button" class="btn-tiny" id="btn-sandbox-template">
+                  Cargar ejemplo
+                </button>
+              </div>
+            </div>
+            <div class="snippet-bar" id="sandbox-snippets"></div>
+            <textarea
+              id="sandbox-editor"
+              class="code-editor"
+              spellcheck="false"
+              aria-label="Editor del laboratorio libre"
+            ></textarea>
+            <div class="editor-toolbar">
+              <button type="button" class="btn btn-primary" id="btn-sandbox-check">
+                Validar HTML con Rust
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-column">
+            <div class="pane-header">
+              <span class="pane-title">Vista previa en vivo</span>
+            </div>
+            <iframe
+              id="sandbox-preview"
+              class="preview-frame"
+              title="Vista previa del laboratorio libre"
+              sandbox="allow-scripts"
+            ></iframe>
+          </div>
+        </div>
+
+        <div id="sandbox-validation" class="validation-panel" hidden></div>
+      </section>
+
+      <!-- Vista Chuleta Rápida -->
+      <section id="view-cheatsheet" class="view" aria-labelledby="cheat-title">
+        <div class="section-head compact">
+          <p class="eyebrow">Referencia de bolsillo</p>
+          <h1 id="cheat-title">Chuleta rápida de HTML5</h1>
+          <p>Busca cualquier etiqueta o filtra por categoría para recordar cómo se usa.</p>
+        </div>
+
+        <div class="cheat-controls">
+          <label for="cheat-search" class="sr-only">Buscar etiqueta HTML</label>
+          <input
+            type="search"
+            id="cheat-search"
+            class="cheat-search"
+            placeholder="Buscar etiqueta o uso (ej: imagen, lista, form...)"
+          />
+          <div class="category-filters" id="cheat-filters"></div>
+        </div>
+
+        <div class="cheat-grid" id="cheat-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p><strong>OtterHTML</strong> · Construido en Rust (Axum) para aprender HTML5 paso a paso.</p>
+        <button type="button" class="btn-link" id="btn-reset-all-progress">
+          Reiniciar mi progreso
+        </button>
+      </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
