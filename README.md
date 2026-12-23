@@ -1,13 +1,14 @@
 <div align="center">
   <img src="static/img/otter-logo-square.jpg" alt="OtterHTML" width="160" height="160" />
   <h1>OtterHTML v0.2</h1>
-  <p><strong>Aplicación local y sin conexión para aprender HTML5 y CSS3 desde cero, con módulos guiados, validador integrado y laboratorio en vivo</strong></p>
+  <p><strong>Aplicación local y sin conexión para aprender HTML5, CSS3 y JavaScript desde cero, con módulos guiados, validador integrado y laboratorio en vivo</strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/Version-0.2.0-informational" alt="Version 0.2.0" />
     <img src="https://img.shields.io/badge/Rust-0%20Deps-orange?logo=rust" alt="Rust Zero Deps" />
     <img src="https://img.shields.io/badge/HTML5-9%20M%C3%B3dulos-E34F26?logo=html5&logoColor=white" alt="HTML5 9 Módulos" />
     <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />
+    <img src="https://img.shields.io/badge/JavaScript-6%20M%C3%B3dulos-D9A404?logo=javascript&logoColor=white" alt="JavaScript 6 Módulos" />
     <img src="https://img.shields.io/badge/Architecture-100%25%20Local%20Offline-success" alt="100% Local Offline" />
     <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
   </p>
@@ -17,7 +18,7 @@
 
 ## ⚡ ¿Qué es OtterHTML?
 
-**OtterHTML** es una aplicación educativa diseñada para principiantes que desean aprender **HTML5 y CSS3** paso a paso mediante una interfaz editorial cálida, clara y libre de distracciones.
+**OtterHTML** es una aplicación educativa diseñada para principiantes que desean aprender **HTML5, CSS3 y JavaScript** paso a paso mediante una interfaz editorial cálida, clara y libre de distracciones.
 
 Todo funciona de manera **100% local y sin conexión**: no requiere servidores, no expone APIs, no necesita internet y guarda tu progreso directamente en tu equipo mediante `localStorage`.
 
@@ -25,15 +26,15 @@ El proyecto se distribuye en dos piezas ligeras:
 
 | Componente | Función |
 |---|---|
-| `OtterHTML.html` | Aplicación autónoma de un solo archivo (estilos, logo embebido, 15 módulos, chuleta rápida, sandbox y validador HTML/CSS local). |
-| `src/main.rs` | Lanzador nativo en **Rust** sin dependencias externas que embebe `OtterHTML.html` y lo abre en tu navegador predeterminado. |
+| `OtterHTML.html` | Aplicación autónoma de un solo archivo (estilos, logo embebido, 21 módulos, chuleta rápida, sandbox con consola en vivo y validador local HTML/CSS/JS). |
+| `src/main.rs` | Lanzador nativo en **Rust** sin dependencias externas que embebe `OtterHTML.html`, lo mantiene sincronizado y lo abre en tu navegador predeterminado. |
 
 ---
 
 ## 🚀 Módulos y Capacidades
 
 ### 1. 🧱 Pista HTML5 (9 Módulos)
-Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotados, error común y chequeo rápido `+25 XP`) → **2. Practica** (editor en vivo con botones rápidos de etiquetas, pistas graduadas, solución y revisión local):
+Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotados, error común y chequeo rápido `+25 XP`) → **2. Practica** (editor en vivo con botones rápidos, pistas graduadas, solución y revisión local):
 * **M1 · Tu primera página** — `<!DOCTYPE html>`, `<html>`, `<head>`, `<title>`, `<body>`, `<h1>`, `<p>` (`+100 XP`).
 * **M2 · Títulos, párrafos y énfasis** — Jerarquía `<h1>`–`<h6>`, `<strong>`, `<em>`, `<blockquote>` (`+120 XP`).
 * **M3 · Listas y orden** — `<ul>`, `<ol>`, `<li>` y listas de definiciones `<dl>/<dt>/<dd>` (`+120 XP`).
@@ -52,18 +53,28 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 * **M14 · Flexbox: alinea sin sufrir** — `display: flex`, `gap`, `justify-content`, `align-items` (`+180 XP`).
 * **M15 · Diseño adaptable y Hover** — `transition`, `:hover` y `@media (max-width: 600px)` (`+200 XP`).
 
-### 3. 🧪 Laboratorio Libre (Sandbox en Vivo)
-* **Vista previa instantánea:** Renderizado en tiempo real dentro de un `<iframe sandbox="allow-scripts">` que se actualiza con cada tecla.
-* **Vista Escritorio / Móvil (`375px`):** Alterna entre ancho completo y marco de teléfono tanto en `Laboratorio` como en `Paso 2 · Practica`.
-* **Autoguardado local, `Limpiar` y `Descargar .html ↓`:** Conserva tu trabajo en `localStorage` y exporta tu creación como un archivo `mi-pagina.html` real listo para abrir en cualquier navegador.
+### 3. ⚡ Pista JavaScript (6 Módulos)
+* **M16 · Tu primer script JS** — `<script>`, `const`, `let` y `console.log()` con consola integrada en la vista previa (`+140 XP`).
+* **M17 · Funciones y decisiones** — `function`, parámetros, `if` / `else`, `===` y `return` (`+160 XP`).
+* **M18 · Conecta JS con HTML (DOM)** — `document.querySelector()`, `textContent` y `classList` (`+180 XP`).
+* **M19 · Eventos: responde al usuario** — `addEventListener("click", ...)` con contador interactivo real (`+180 XP`).
+* **M20 · Arrays y bucles** — `forEach`, `document.createElement()` y `appendChild()` (`+200 XP`).
+* **M21 · Proyecto final: lista de tareas** — Mini app real combinando HTML5 accesible, CSS3 y JavaScript con `submit` y `event.preventDefault()` (`+300 XP`).
 
-### 4. ✅ Validador Local de HTML y CSS
+### 4. 🧪 Laboratorio Libre (Sandbox en Vivo)
+* **Vista previa instantánea:** Renderizado en tiempo real dentro de un `<iframe sandbox="allow-scripts">` que se actualiza con cada tecla.
+* **Consola `console.log()` integrada:** Muestra un panel compacto dentro de la vista previa cuando tu script imprime mensajes.
+* **Vista Escritorio / Móvil (`375px`):** Alterna entre ancho completo y marco de teléfono tanto en `Laboratorio` como en `Paso 2 · Practica`.
+* **Autoguardado local, `Limpiar` y `Descargar .html ↓`:** Conserva tu trabajo en `localStorage` y exporta tu creación como un archivo `mi-pagina.html` real con imágenes embebidas.
+
+### 5. ✅ Validador Local de HTML, CSS y JS
 * Comprueba etiquetas HTML abiertas, cerradas y anidadas en orden.
 * Revisa llaves `{ }` balanceadas, selectores y propiedades dentro de `<style>`.
+* Verifica delimitadores `{ }`, `( )`, `[ ]` balanceados (ignorando cadenas y comentarios) y patrones clave dentro de `<script>`.
 * Detecta problemas básicos de accesibilidad (múltiples `<h1>`, imágenes `<img>` sin `alt` o vacías).
 
-### 5. 📚 Chuleta Rápida (28 Referencias)
-* **18 etiquetas de HTML5** y **10 propiedades clave de CSS3** con buscador instantáneo, filtro por categoría y ejemplos listos para copiar.
+### 6. 📚 Chuleta Rápida (38 Referencias)
+* **18 etiquetas de HTML5**, **10 propiedades de CSS3** y **10 conceptos clave de JavaScript** con buscador instantáneo, filtro por categoría y ejemplos listos para copiar.
 
 ---
 
