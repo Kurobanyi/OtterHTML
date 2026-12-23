@@ -31,7 +31,7 @@ fn main() {
         fs::write(&target, EMBEDDED_APP).expect("No se pudo escribir OtterHTML.html");
     }
 
-    println!("OtterHTML v0.2 (100% local y sin conexión — HTML5 + CSS3 + JavaScript)");
+    println!("OtterHTML v1.0 (100% local y sin conexión — HTML5 + CSS3 + JavaScript)");
     println!("Archivo: {}", target.display());
     println!("Abriendo en tu navegador predeterminado...");
     open_in_browser(&target);

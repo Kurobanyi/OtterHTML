@@ -1,10 +1,10 @@
 <div align="center">
   <img src="static/img/otter-logo-square.jpg" alt="OtterHTML" width="160" height="160" />
-  <h1>OtterHTML v0.2</h1>
+  <h1>OtterHTML v1.0</h1>
   <p><strong>Aplicación local y sin conexión para aprender HTML5, CSS3 y JavaScript desde cero, con módulos guiados, validador integrado y laboratorio en vivo</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-0.2.0-informational" alt="Version 0.2.0" />
+    <img src="https://img.shields.io/badge/Version-1.0.0-informational" alt="Version 1.0.0" />
     <img src="https://img.shields.io/badge/Rust-0%20Deps-orange?logo=rust" alt="Rust Zero Deps" />
     <img src="https://img.shields.io/badge/HTML5-9%20M%C3%B3dulos-E34F26?logo=html5&logoColor=white" alt="HTML5 9 Módulos" />
     <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />
