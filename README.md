@@ -78,7 +78,7 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 ### 6. ⚡ Preguntas Rápidas — Reto Diario (310 Preguntas)
 * **Banco de 310 preguntas únicas** (**110 HTML5**, **100 CSS3** y **100 JavaScript**) con rotación determinista por fecha local.
 * **Límite de 10 preguntas por día:** cada día del mes (`1–31`) recibe un bloque distinto de 10 preguntas (**0 repeticiones en todo el mes**), con opciones mezcladas automáticamente, explicación inmediata (`+10 XP` por acierto), bono diario (`+25 XP`) y racha de días.
-* **Saludo y perfil local (`¿Cómo te llamas?`):** solicita el nombre del usuario en su primera visita (editable en cualquier momento desde la barra superior) para personalizar la interfaz y el reto diario en `localStorage`.
+* **Saludo y perfil local (`¿Cómo te llamas?`):** solicita el nombre del usuario y permite elegir entre **10 iconos de usuario** (Guacamaya, León, Tigre, Panda, Zorro, Perezoso, Rana, Pingüino, Koala y Mono) en su primera visita —editable en cualquier momento desde la barra superior— para personalizar la interfaz y el reto diario en `localStorage`.
 
 ### 7. 📚 Chuleta Rápida (38 Referencias)
 * **18 etiquetas de HTML5**, **10 propiedades de CSS3** y **10 conceptos clave de JavaScript** con buscador instantáneo, filtro jerárquico por lenguaje (`HTML5`, `CSS3`, `JavaScript`) + subcategorías y ejemplos listos para copiar.
