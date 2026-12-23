@@ -2,6 +2,6 @@
 name = "otter-html"
 version = "0.2.0"
 edition = "2021"
-description = "OtterHTML: App 100% local y sin API (como Mecanet) para aprender HTML5 desde cero."
+description = "OtterHTML: App 100% local y sin conexión para aprender HTML5 y CSS3 desde cero."
 
 [dependencies]

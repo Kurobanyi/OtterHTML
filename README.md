@@ -1,21 +1,95 @@
-# OtterHTML
+<div align="center">
+  <img src="static/img/otter-logo-square.jpg" alt="OtterHTML" width="160" height="160" />
+  <h1>OtterHTML v0.2</h1>
+  <p><strong>Aplicación local y sin conexión para aprender HTML5 y CSS3 desde cero, con módulos guiados, validador integrado y laboratorio en vivo</strong></p>
 
-Aplicación **100% local y sin API** (como **Mecanet**) para aprender **HTML5 desde cero** con una interfaz amigable para principiantes.
+  <p>
+    <img src="https://img.shields.io/badge/Version-0.2.0-informational" alt="Version 0.2.0" />
+    <img src="https://img.shields.io/badge/Rust-0%20Deps-orange?logo=rust" alt="Rust Zero Deps" />
+    <img src="https://img.shields.io/badge/HTML5-9%20M%C3%B3dulos-E34F26?logo=html5&logoColor=white" alt="HTML5 9 Módulos" />
+    <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />
+    <img src="https://img.shields.io/badge/Architecture-100%25%20Local%20Offline-success" alt="100% Local Offline" />
+  </p>
+</div>
 
-## Características
-- **Sin servidor, sin internet, sin API:** toda la app vive dentro de [`OtterHTML.html`](OtterHTML.html) (CSS, logo embebido, 15 módulos, chuleta rápida de 28 referencias y validador local HTML/CSS).
-- **15 módulos guiados** con filtro por pista (**HTML5 · 9 módulos** incluyendo Proyecto final + **CSS3 · 6 módulos** desde tu primer estilo hasta Flexbox, `:hover` y `@media`) en formato de 2 pasos: **1. Aprende** → **2. Practica**.
-- **Validador HTML y CSS local en tu navegador:** revisa etiquetas balanceadas, llaves `{ }` de CSS, propiedades/selectores, accesibilidad (`alt`, único `<h1>`, `label`+`for`) y cada reto al instante.
-- **Sandbox en vivo** con vista **Escritorio / Móvil (`375px`)**, botón **Limpiar**, autoguardado local y **Descargar `.html`**.
-- **Progreso guardado localmente** en `localStorage` (XP, borradores, quizzes y módulos completados).
-- **Lanzador nativo en Rust (`src/main.rs`) sin dependencias externas** que embebe la app y la abre directamente en tu navegador predeterminado.
+---
 
-## Cómo usarla
+## ⚡ ¿Qué es OtterHTML?
 
-**Opción 1 (la más rápida):** haz doble clic en `OtterHTML.html` y listo.
+**OtterHTML** es una aplicación educativa diseñada para principiantes que desean aprender **HTML5 y CSS3** paso a paso mediante una interfaz editorial cálida, clara y libre de distracciones.
 
-**Opción 2 (con Rust):**
+Todo funciona de manera **100% local y sin conexión**: no requiere servidores, no expone APIs, no necesita internet y guarda tu progreso directamente en tu equipo mediante `localStorage`.
+
+El proyecto se distribuye en dos piezas ligeras:
+
+| Componente | Función |
+|---|---|
+| `OtterHTML.html` | Aplicación autónoma de un solo archivo (estilos, logo embebido, 15 módulos, chuleta rápida, sandbox y validador HTML/CSS local). |
+| `src/main.rs` | Lanzador nativo en **Rust** sin dependencias externas que embebe `OtterHTML.html` y lo abre en tu navegador predeterminado. |
+
+---
+
+## 🚀 Módulos y Capacidades
+
+### 1. 🧱 Pista HTML5 (9 Módulos)
+Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotados, error común y chequeo rápido `+25 XP`) → **2. Practica** (editor en vivo con botones rápidos de etiquetas, pistas graduadas, solución y revisión local):
+* **M1 · Tu primera página** — `<!DOCTYPE html>`, `<html>`, `<head>`, `<title>`, `<body>`, `<h1>`, `<p>` (`+100 XP`).
+* **M2 · Títulos, párrafos y énfasis** — Jerarquía `<h1>`–`<h6>`, `<strong>`, `<em>`, `<blockquote>` (`+120 XP`).
+* **M3 · Listas y orden** — `<ul>`, `<ol>`, `<li>` y listas de definiciones `<dl>/<dt>/<dd>` (`+120 XP`).
+* **M4 · Enlaces e imágenes accesibles** — `<a>`, `<img>` con `alt`, `<figure>` y `<figcaption>` (`+140 XP`).
+* **M5 · Tablas para datos reales** — `<table>`, `<caption>`, `<thead>`, `<tbody>`, `<th scope="col">`, `<td>` (`+140 XP`).
+* **M6 · Formularios y botones** — `<form>`, `<label for>`, `<input type="email" required>`, `<button type="submit">` (`+160 XP`).
+* **M7 · HTML5 semántico y accesibilidad** — `<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`, `<time>` (`+170 XP`).
+* **M8 · Etiquetas modernas y depuración** — `<details>/<summary>`, `<progress>`, `<meter>`, `<picture>` (`+200 XP`).
+* **M9 · Proyecto final: tu web completa** — Reto integrador de **21 comprobaciones** uniendo estructura semántica, accesibilidad, listas, acordeón nativo y formulario (`+300 XP`).
+
+### 2. 🎨 Pista CSS3 (6 Módulos)
+* **M10 · Tu primer estilo CSS** — Reglas dentro de `<style>`, `color` y `background-color` (`+120 XP`).
+* **M11 · Selectores, clases e IDs** — `.clase` y `#id` aplicados con precisión (`+140 XP`).
+* **M12 · Tipografía y lectura cómoda** — `font-family`, `font-size`, `line-height` y `text-align` (`+140 XP`).
+* **M13 · El modelo de caja (Box Model)** — `padding`, `border`, `margin` y `border-radius` (`+160 XP`).
+* **M14 · Flexbox: alinea sin sufrir** — `display: flex`, `gap`, `justify-content`, `align-items` (`+180 XP`).
+* **M15 · Diseño adaptable y Hover** — `transition`, `:hover` y `@media (max-width: 600px)` (`+200 XP`).
+
+### 3. 🧪 Laboratorio Libre (Sandbox en Vivo)
+* **Vista previa instantánea:** Renderizado en tiempo real dentro de un `<iframe sandbox="allow-scripts">` que se actualiza con cada tecla.
+* **Vista Escritorio / Móvil (`375px`):** Alterna entre ancho completo y marco de teléfono tanto en `Laboratorio` como en `Paso 2 · Practica`.
+* **Autoguardado local, `Limpiar` y `Descargar .html ↓`:** Conserva tu trabajo en `localStorage` y exporta tu creación como un archivo `mi-pagina.html` real listo para abrir en cualquier navegador.
+
+### 4. ✅ Validador Local de HTML y CSS
+* Comprueba etiquetas HTML abiertas, cerradas y anidadas en orden.
+* Revisa llaves `{ }` balanceadas, selectores y propiedades dentro de `<style>`.
+* Detecta problemas básicos de accesibilidad (múltiples `<h1>`, imágenes `<img>` sin `alt` o vacías).
+
+### 5. 📚 Chuleta Rápida (28 Referencias)
+* **18 etiquetas de HTML5** y **10 propiedades clave de CSS3** con buscador instantáneo, filtro por categoría y ejemplos listos para copiar.
+
+---
+
+## 🛡️ Filosofía Local y Sin Dependencias
+
+Por diseño, OtterHTML **NO**:
+- Realiza llamadas a APIs externas ni requiere conexión a internet.
+- Levanta servidores locales ni abre puertos en tu equipo.
+- Descarga paquetes ni dependencias externas de Rust al compilar (`[dependencies]` vacío).
+- Recopila telemetría ni envía tu código fuera de tu computadora.
+
+---
+
+## 🛠️ Uso y Compilación
+
+### Opción 1: Apertura directa
+Abre o haz doble clic en `OtterHTML.html` en cualquier navegador moderno.
+
+### Opción 2: Lanzador en Rust
 ```bash
+git clone https://github.com/Kurobanyi/OtterHTML.git
+cd OtterHTML
+
 cargo run
 ```
-Compila al instante sin descargar crates y abre `OtterHTML.html` automáticamente.
+
+Para generar el ejecutable optimizado:
+```bash
+cargo build --release
+```
