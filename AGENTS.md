@@ -14,5 +14,5 @@ description: Reglas del proyecto OtterHTML y estándar obligatorio para mensajes
 
 ## Arquitectura del Proyecto
 
-- **100% local y sin conexión:** toda la aplicación debe funcionar de forma autónoma dentro de la app de escritorio (`app-ui/index.html` empaquetada con Tauri), sin servidores ni llamadas a APIs externas.
+- **Aprendizaje local con autoactualizador:** toda la aplicación educativa funciona sin conexión dentro de la app de escritorio (`app-ui/index.html` empaquetada con Tauri); la única conexión externa es a GitHub Releases para verificar y descargar actualizaciones firmadas con Minisign.
 - **App nativa:** la interfaz vive en `app-ui/index.html` y se empaqueta con Tauri v2 (`src-tauri/`). El `.exe` de Windows se genera con GitHub Actions al subir un tag `v*`. No volver a entregar como webapp.

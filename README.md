@@ -21,7 +21,7 @@
 
 **OtterHTML** es una aplicación educativa diseñada para principiantes que desean aprender **HTML5, CSS3 y JavaScript** paso a paso mediante una interfaz editorial cálida, clara y libre de distracciones.
 
-Todo funciona de manera **100% local y sin conexión**: no requiere servidores, no expone APIs, no necesita internet y guarda tu progreso directamente en tu equipo mediante `localStorage`.
+Todo el aprendizaje funciona **sin conexión a internet**: no requiere servidores propios ni cuentas, y guarda tu progreso localmente mediante `localStorage`. La aplicación únicamente se conecta a **GitHub Releases** para buscar y descargar actualizaciones firmadas con Minisign.
 
 El proyecto se distribuye en dos piezas ligeras:
 
@@ -89,9 +89,9 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 ## 🛡️ Filosofía Local y Sin Dependencias
 
 Por diseño, OtterHTML **NO**:
-- Realiza llamadas a APIs externas ni requiere conexión a internet.
+- Realiza llamadas a APIs externas para el aprendizaje (únicamente consulta GitHub Releases para buscar actualizaciones firmadas).
 - Levanta servidores locales ni abre puertos en tu equipo.
-- Descarga paquetes ni dependencias externas de Rust al compilar (`[dependencies]` vacío).
+- Incluye dependencias de Rust (`tauri`, `tauri-plugin-updater`, `serde`, `serde_json`) en `src-tauri/Cargo.toml` para la ventana nativa y el autoactualizador firmado.
 - Recopila telemetría ni envía tu código fuera de tu computadora.
 
 ---
