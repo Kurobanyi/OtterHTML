@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />
     <img src="https://img.shields.io/badge/JavaScript-6%20M%C3%B3dulos-D9A404?logo=javascript&logoColor=white" alt="JavaScript 6 Módulos" />
     <img src="https://img.shields.io/badge/Reto%20Diario-310%20Preguntas-0F6B6E" alt="Reto Diario 310 Preguntas" />
-    <img src="https://img.shields.io/badge/Architecture-100%25%20Local%20Offline-success" alt="100% Local Offline" />
+    <img src="https://img.shields.io/badge/Aprendizaje-Local%20Offline%20%2B%20Auto--Update-success" alt="Aprendizaje local con autoactualizador" />
     <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
   </p>
 </div>
@@ -86,20 +86,25 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 
 ---
 
-## 🛡️ Filosofía Local y Sin Dependencias
+## 🛡️ Filosofía Local y Privacidad
 
 Por diseño, OtterHTML **NO**:
-- Realiza llamadas a APIs externas para el aprendizaje (únicamente consulta GitHub Releases para buscar actualizaciones firmadas).
+- Realiza llamadas a APIs externas para el aprendizaje.
 - Levanta servidores locales ni abre puertos en tu equipo.
-- Incluye dependencias de Rust (`tauri`, `tauri-plugin-updater`, `serde`, `serde_json`) en `src-tauri/Cargo.toml` para la ventana nativa y el autoactualizador firmado.
 - Recopila telemetría ni envía tu código fuera de tu computadora.
+
+Para la ventana nativa y el autoactualizador firmado con Minisign, el proyecto **SÍ**:
+- Incluye dependencias de Rust (`tauri`, `tauri-plugin-updater`, `serde`, `serde_json`) en `src-tauri/Cargo.toml`.
+- Consulta **GitHub Releases** únicamente para verificar y descargar actualizaciones firmadas.
 
 ---
 
 ## 🛠️ Uso y Compilación
 
 ### Usuarios (Windows 10/11)
-Descarga `OtterHTML.exe` (o el instalador) desde [Releases](https://github.com/Kurobanyi/OtterHTML/releases) y ábrelo. Es una app de escritorio nativa con su propia ventana, sin navegador ni conexión.
+Descarga `OtterHTML.exe` (portable) o el instalador `OtterHTML_1.3.0_x64-setup.exe` desde [Releases](https://github.com/Kurobanyi/OtterHTML/releases) y ábrelo. Es una app de escritorio nativa con su propia ventana, sin navegador externo; el aprendizaje funciona sin conexión y solo consulta GitHub Releases para buscar actualizaciones firmadas con Minisign.
+
+> **Aviso de SmartScreen:** al no contar con firma EV/OV comercial, Windows puede mostrar «Editor desconocido» al ejecutar el instalador. Verifica la integridad antes de abrirlo.
 
 ### Compilar desde el código
 ```bash
