@@ -63,18 +63,19 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 
 ### 4. 🧪 Laboratorio Libre (Sandbox en Vivo)
 * **Vista previa instantánea:** Renderizado en tiempo real dentro de un `<iframe sandbox="allow-scripts">` que se actualiza con cada tecla.
-* **Consola `console.log()` integrada:** Muestra un panel compacto dentro de la vista previa cuando tu script imprime mensajes.
+* **Consola JS integrada:** Muestra `console.log()`, `console.warn()`, `console.error()` y errores de ejecución de JavaScript directamente dentro de la vista previa sin abrir DevTools.
 * **Vista Escritorio / Móvil (`375px`):** Alterna entre ancho completo y marco de teléfono tanto en `Laboratorio` como en `Paso 2 · Practica`.
 * **Autoguardado local, `Limpiar` y `Descargar .html ↓`:** Conserva tu trabajo en `localStorage` y exporta tu creación como un archivo `mi-pagina.html` real con imágenes embebidas.
 
 ### 5. ✅ Validador Local de HTML, CSS y JS
-* Comprueba etiquetas HTML abiertas, cerradas y anidadas en orden.
+* Comprueba etiquetas HTML abiertas, cerradas y anidadas en orden (tratando `<script>` y `<style>` como bloques de texto crudo para que operadores como `<` y `>` en JS no generen falsos errores).
+* Ignora comentarios (`/* ... */` y `// ...`) al evaluar retos para evitar falsos positivos con las pistas del código inicial.
 * Revisa llaves `{ }` balanceadas, selectores y propiedades dentro de `<style>`.
 * Verifica delimitadores `{ }`, `( )`, `[ ]` balanceados (ignorando cadenas y comentarios) y patrones clave dentro de `<script>`.
 * Detecta problemas básicos de accesibilidad (múltiples `<h1>`, imágenes `<img>` sin `alt` o vacías).
 
 ### 6. 📚 Chuleta Rápida (38 Referencias)
-* **18 etiquetas de HTML5**, **10 propiedades de CSS3** y **10 conceptos clave de JavaScript** con buscador instantáneo, filtro por categoría y ejemplos listos para copiar.
+* **18 etiquetas de HTML5**, **10 propiedades de CSS3** y **10 conceptos clave de JavaScript** con buscador instantáneo, filtro jerárquico por lenguaje (`HTML5`, `CSS3`, `JavaScript`) + subcategorías y ejemplos listos para copiar.
 
 ---
 
