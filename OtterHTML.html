@@ -1639,6 +1639,42 @@ h3 {
   }
 }
 
+
+/* Top Global Progress Bar & Sound Toggle */
+.top-progress-track {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+.top-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--teal);
+  transition: width 0.35s ease;
+}
+.sound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.sound-btn:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+.sound-btn.muted {
+  opacity: 0.55;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-spread {
@@ -1707,7 +1743,11 @@ h3 {
           </button>
           <span class="xp-pill" id="xp-display">0 XP</span>
           <span class="module-counter" id="modules-done-display">0/21</span>
+          <button type="button" class="sound-btn" id="btn-toggle-sound" aria-label="Activar o desactivar sonido" aria-pressed="true" title="Sonido activado">🔊</button>
         </div>
+      </div>
+      <div class="top-progress-track" id="top-progress-track" role="progressbar" aria-label="Progreso general del curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Progreso general: 0/21 módulos (0%)">
+        <div class="top-progress-fill" id="top-progress-fill"></div>
       </div>
     </header>
 
@@ -2113,6 +2153,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       user_name: "",
       user_avatar: "",
       name_prompted: false,
+      sound_enabled: true,
       daily_quiz: defaultDailyState(),
     };
   }
@@ -2133,6 +2174,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         user_name: typeof parsed.user_name === "string" ? parsed.user_name.trim() : "",
         user_avatar: typeof parsed.user_avatar === "string" ? parsed.user_avatar : "",
         name_prompted: Boolean(parsed.name_prompted),
+        sound_enabled: parsed.sound_enabled !== false,
         daily_quiz: {
           date: typeof dq.date === "string" ? dq.date : "",
           answered: dq.answered && typeof dq.answered === "object" ? dq.answered : {},
@@ -2151,6 +2193,47 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
     } catch (_) {}
   }
+
+  // --- Timbre suave local (Web Audio API, sin archivos externos) ---
+  let audioCtx = null;
+  function playChime(kind = "complete") {
+    if (state.progress.sound_enabled === false) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      // Notas suaves y cálidas (Do5 -> Mi5 -> Sol5) a volumen bajo
+      const notes = kind === "complete"
+        ? [{ freq: 523.25, t: 0.0, dur: 0.34, g: 0.09 }, { freq: 659.25, t: 0.09, dur: 0.38, g: 0.08 }, { freq: 783.99, t: 0.18, dur: 0.56, g: 0.09 }]
+        : [{ freq: 523.25, t: 0.0, dur: 0.22, g: 0.06 }, { freq: 659.25, t: 0.08, dur: 0.28, g: 0.06 }];
+      notes.forEach(({ freq, t, dur, g }) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + t);
+        gain.gain.setValueAtTime(0.0001, now + t);
+        gain.gain.linearRampToValueAtTime(g, now + t + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + t + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + t);
+        osc.stop(now + t + dur + 0.03);
+      });
+    } catch (_) {}
+  }
+
+  function renderSoundButton() {
+    const btn = $("btn-toggle-sound");
+    if (!btn) return;
+    const on = state.progress.sound_enabled !== false;
+    btn.textContent = on ? "🔊" : "🔇";
+    btn.classList.toggle("muted", !on);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.title = on ? "Sonido activado (clic para silenciar)" : "Sonido silenciado (clic para activar)";
+  }
+
 
   const SANDBOX_DEFAULT = `<!DOCTYPE html>
 <html lang="es">
@@ -2759,6 +2842,14 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     $("modules-done-display").textContent = `${done}/${total}`;
     $("journey-percent").textContent = `${pct}% completado`;
     $("journey-bar-fill").style.width = `${pct}%`;
+    const topFill = $("top-progress-fill");
+    const topTrack = $("top-progress-track");
+    if (topFill && topTrack) {
+      topFill.style.width = `${pct}%`;
+      topTrack.setAttribute("aria-valuenow", String(pct));
+      topTrack.title = `Progreso general: ${done}/${total} módulos (${pct}%)`;
+    }
+    renderSoundButton();
 
     const nextMod = state.modules.find((m) => !state.progress.completed_modules.includes(m.id));
     $("btn-start-journey").textContent = nextMod
@@ -2891,6 +2982,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
           if (!state.progress.quizzes_passed.includes(mod.id)) {
             state.progress.quizzes_passed.push(mod.id);
             state.progress.xp += 25;
+            playChime("step");
             saveProgress();
             renderProgressHeader();
           }
@@ -3137,15 +3229,22 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       } else {
         btn.addEventListener("click", () => {
           dq.answered[current.qIdx] = optIdx;
+          let completedDailySet = false;
           if (opt.isCorrect) {
             state.progress.xp += 10;
           }
           if (Object.keys(dq.answered).length >= 10 && !dq.bonus_awarded) {
             dq.bonus_awarded = true;
+            completedDailySet = true;
             state.progress.xp += 25;
             const yKey = getYesterdayKey(now);
             dq.streak = dq.last_completed_date === yKey ? dq.streak + 1 : 1;
             dq.last_completed_date = dateKey;
+          }
+          if (completedDailySet) {
+            playChime("complete");
+          } else if (opt.isCorrect) {
+            playChime("step");
           }
           saveProgress();
           renderProgressHeader();
@@ -3341,6 +3440,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       if (result.passed_all && !state.progress.completed_modules.includes(mod.id)) {
         state.progress.completed_modules.push(mod.id);
         state.progress.xp += mod.xp;
+        playChime("complete");
       } else if (result.passed_all) {
         result.xp_awarded = 0;
       }
@@ -3411,6 +3511,12 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     });
 
     $("cheat-search").addEventListener("input", renderCheatsheet);
+    $("btn-toggle-sound").addEventListener("click", () => {
+      state.progress.sound_enabled = state.progress.sound_enabled === false;
+      saveProgress();
+      renderSoundButton();
+      if (state.progress.sound_enabled) playChime("step");
+    });
     $("btn-edit-name").addEventListener("click", openNameModal);
     $("btn-skip-name").addEventListener("click", closeNameModal);
     $("name-form").addEventListener("submit", (e) => {
@@ -3443,9 +3549,11 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       if (!confirm("¿Seguro que quieres borrar todo tu progreso y XP local?")) return;
       const keepName = state.progress.user_name;
       const keepAvatar = state.progress.user_avatar;
+      const keepSound = state.progress.sound_enabled;
       state.progress = defaultProgress();
       state.progress.user_name = keepName;
       state.progress.user_avatar = keepAvatar;
+      state.progress.sound_enabled = keepSound;
       state.progress.name_prompted = Boolean(keepName);
       saveProgress();
       renderProgressHeader();
