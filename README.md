@@ -9,6 +9,7 @@
     <img src="https://img.shields.io/badge/HTML5-9%20M%C3%B3dulos-E34F26?logo=html5&logoColor=white" alt="HTML5 9 Módulos" />
     <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />
     <img src="https://img.shields.io/badge/JavaScript-6%20M%C3%B3dulos-D9A404?logo=javascript&logoColor=white" alt="JavaScript 6 Módulos" />
+    <img src="https://img.shields.io/badge/Reto%20Diario-310%20Preguntas-0F6B6E" alt="Reto Diario 310 Preguntas" />
     <img src="https://img.shields.io/badge/Architecture-100%25%20Local%20Offline-success" alt="100% Local Offline" />
     <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
   </p>
@@ -74,7 +75,12 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 * Verifica delimitadores `{ }`, `( )`, `[ ]` balanceados (ignorando cadenas y comentarios) y patrones clave dentro de `<script>`.
 * Detecta problemas básicos de accesibilidad (múltiples `<h1>`, imágenes `<img>` sin `alt` o vacías).
 
-### 6. 📚 Chuleta Rápida (38 Referencias)
+### 6. ⚡ Preguntas Rápidas — Reto Diario (310 Preguntas)
+* **Banco de 310 preguntas únicas** (**110 HTML5**, **100 CSS3** y **100 JavaScript**) con rotación determinista por fecha local.
+* **Límite de 10 preguntas por día:** cada día del mes (`1–31`) recibe un bloque distinto de 10 preguntas (**0 repeticiones en todo el mes**), con opciones mezcladas automáticamente, explicación inmediata (`+10 XP` por acierto), bono diario (`+25 XP`) y racha de días.
+* **Saludo y perfil local (`¿Cómo te llamas?`):** solicita el nombre del usuario en su primera visita (editable en cualquier momento desde la barra superior) para personalizar la interfaz y el reto diario en `localStorage`.
+
+### 7. 📚 Chuleta Rápida (38 Referencias)
 * **18 etiquetas de HTML5**, **10 propiedades de CSS3** y **10 conceptos clave de JavaScript** con buscador instantáneo, filtro jerárquico por lenguaje (`HTML5`, `CSS3`, `JavaScript`) + subcategorías y ejemplos listos para copiar.
 
 ---
