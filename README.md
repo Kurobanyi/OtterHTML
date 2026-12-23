@@ -1,10 +1,10 @@
 <div align="center">
   <img src="static/img/otter-logo-square.jpg" alt="OtterHTML" width="160" height="160" />
-  <h1>OtterHTML v1.2</h1>
-  <p><strong>Aplicación de escritorio local para aprender HTML5, CSS3 y JavaScript desde cero, con módulos guiados, validador integrado, laboratorio en vivo, temas visuales y autoactualizador</strong></p>
+  <h1>OtterHTML v1.3</h1>
+  <p><strong>Aplicación de escritorio local para aprender HTML5, CSS3 y JavaScript desde cero, con lógica base, módulos guiados, validador integrado, laboratorio en vivo, temas visuales y autoactualizador</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-1.2.1-informational" alt="Version 1.2.1" />
+    <img src="https://img.shields.io/badge/Version-1.3.0-informational" alt="Version 1.3.0" />
     <img src="https://img.shields.io/badge/Tauri%20v2-Desktop-orange?logo=tauri&logoColor=white" alt="Tauri v2 Desktop" />
     <img src="https://img.shields.io/badge/HTML5-9%20M%C3%B3dulos-E34F26?logo=html5&logoColor=white" alt="HTML5 9 Módulos" />
     <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />

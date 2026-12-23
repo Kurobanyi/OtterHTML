@@ -516,6 +516,98 @@ h3 {
   color: var(--ink-secondary);
 }
 
+.logic-section {
+  margin-bottom: 2.25rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  box-shadow: var(--shadow-card);
+}
+.logic-header {
+  margin-bottom: 1.15rem;
+}
+.logic-header .eyebrow {
+  margin-bottom: 0.3rem;
+}
+.logic-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  margin: 0 0 0.35rem;
+}
+.logic-header p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+.logic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.logic-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+}
+.logic-step {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--teal);
+  background: var(--teal-soft);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+.logic-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.logic-card p {
+  margin: 0 0 0.65rem;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+.logic-diagram {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--editor-bg);
+  color: var(--editor-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.48;
+  overflow-x: auto;
+}
+.logic-flow {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+.logic-pill {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .logic-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .modules-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
@@ -1965,6 +2057,52 @@ h3 {
           </figure>
         </div>
 
+        <section class="logic-section" id="html-logic-section" aria-labelledby="html-logic-heading">
+          <div class="logic-header">
+            <p class="eyebrow">Paso 0 · Antes de memorizar etiquetas</p>
+            <h2 id="html-logic-heading">La lógica detrás de HTML</h2>
+            <p>Si entiendes estas tres ideas, todo el resto (etiquetas, CSS y JavaScript) encaja solo.</p>
+          </div>
+          <div class="logic-grid">
+            <article class="logic-card">
+              <span class="logic-step">1 · Estructura en árbol</span>
+              <h3>Cajas dentro de cajas (DOM)</h3>
+              <p>El navegador no lee «texto suelto»: convierte tus etiquetas en un árbol de padres e hijos. Si abres una caja dentro de otra, ciérrala en orden inverso.</p>
+              <pre class="logic-diagram"><code>&lt;html&gt;
+ └─ &lt;body&gt;
+     ├─ &lt;h1&gt;Título&lt;/h1&gt;
+     └─ &lt;p&gt;Párrafo&lt;/p&gt;</code></pre>
+            </article>
+            <article class="logic-card">
+              <span class="logic-step">2 · Significado</span>
+              <h3>Primero qué es, luego cómo se ve</h3>
+              <p>HTML describe el propósito (título, lista, enlace, formulario). Así los lectores de pantalla, buscadores y tu propio código entienden la página.</p>
+              <pre class="logic-diagram"><code>&lt;h1&gt; → título principal
+&lt;nav&gt; → menú de navegación
+&lt;p&gt;  → párrafo de texto
+&lt;button&gt; → acción tocable</code></pre>
+            </article>
+            <article class="logic-card">
+              <span class="logic-step">3 · Tres capas separadas</span>
+              <h3>HTML + CSS + JavaScript</h3>
+              <p>Cada tecnología resuelve un problema distinto: HTML da la estructura, CSS decide los colores y el espacio, y JS responde a lo que hace el usuario.</p>
+              <pre class="logic-diagram"><code>HTML → Esqueleto (qué hay)
+CSS  → Piel (cómo luce)
+JS   → Cerebro (qué hace)</code></pre>
+            </article>
+          </div>
+          <div class="logic-flow" aria-label="Cómo lee una página el navegador">
+            <strong>Así lo lee el navegador:</strong>
+            <span class="logic-pill">1. Lee tu archivo</span>
+            <span aria-hidden="true">→</span>
+            <span class="logic-pill">2. Arma el árbol DOM</span>
+            <span aria-hidden="true">→</span>
+            <span class="logic-pill">3. Aplica CSS</span>
+            <span aria-hidden="true">→</span>
+            <span class="logic-pill">4. Ejecuta JavaScript</span>
+          </div>
+        </section>
+
         <section class="modules-section" aria-labelledby="modules-heading">
           <div class="section-head">
             <h2 id="modules-heading">Los 21 módulos: HTML5, CSS3 y JavaScript</h2>
@@ -2291,7 +2429,7 @@ h3 {
       <div class="footer-inner">
         <p><strong>OtterHTML</strong> · Aplicación 100% local y sin conexión para aprender HTML5, CSS3 y JavaScript paso a paso.</p>
         <div class="footer-actions">
-          <span class="app-version-label" id="app-version-label">v1.2.1</span>
+          <span class="app-version-label" id="app-version-label">v1.3.0</span>
           <button type="button" class="btn-link" id="btn-check-updates">Buscar actualizaciones</button>
           <button type="button" class="btn-link" id="btn-reset-all-progress">Reiniciar mi progreso</button>
         </div>
