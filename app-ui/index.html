@@ -2752,6 +2752,50 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     textarea.dispatchEvent(new Event("input"));
   }
 
+  function bindEditorTab(textarea) {
+    const INDENT = "  ";
+    textarea.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab" || e.ctrlKey || e.altKey || e.metaKey) return;
+      e.preventDefault();
+
+      const value = textarea.value;
+      const start = textarea.selectionStart ?? value.length;
+      const end = textarea.selectionEnd ?? value.length;
+
+      if (!e.shiftKey && !value.slice(start, end).includes("\n")) {
+        textarea.value = value.slice(0, start) + INDENT + value.slice(end);
+        textarea.selectionStart = textarea.selectionEnd = start + INDENT.length;
+        textarea.dispatchEvent(new Event("input"));
+        return;
+      }
+
+      const lineStart = value.lastIndexOf("\n", start - 1) + 1;
+      const lineEndIdx = value.indexOf("\n", end);
+      const blockEnd = lineEndIdx === -1 ? value.length : lineEndIdx;
+      const block = value.slice(lineStart, blockEnd);
+      const lines = block.split("\n");
+
+      let deltaStart = 0;
+      let deltaTotal = 0;
+      const updated = lines.map((line, idx) => {
+        if (e.shiftKey) {
+          const remove = line.startsWith(INDENT) ? INDENT.length : (line.startsWith("\t") || line.startsWith(" ") ? 1 : 0);
+          if (idx === 0) deltaStart = -Math.min(remove, Math.max(0, start - lineStart));
+          deltaTotal -= remove;
+          return line.slice(remove);
+        }
+        if (idx === 0) deltaStart = INDENT.length;
+        deltaTotal += INDENT.length;
+        return INDENT + line;
+      });
+
+      textarea.value = value.slice(0, lineStart) + updated.join("\n") + value.slice(blockEnd);
+      textarea.selectionStart = Math.max(lineStart, start + deltaStart);
+      textarea.selectionEnd = Math.max(textarea.selectionStart, end + deltaTotal);
+      textarea.dispatchEvent(new Event("input"));
+    });
+  }
+
   function switchView(viewName) {
     document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
@@ -3411,6 +3455,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     $("tab-practice").addEventListener("click", () => setPhase("practice"));
     $("btn-go-practice").addEventListener("click", () => setPhase("practice"));
 
+    bindEditorTab($("code-editor"));
     $("code-editor").addEventListener("input", () => {
       const val = $("code-editor").value;
       $("live-preview").srcdoc = wrapPreviewHtml(val);
@@ -3469,6 +3514,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       }
     });
 
+    bindEditorTab($("sandbox-editor"));
     $("sandbox-editor").addEventListener("input", () => {
       const val = $("sandbox-editor").value;
       $("sandbox-preview").srcdoc = wrapPreviewHtml(val);
