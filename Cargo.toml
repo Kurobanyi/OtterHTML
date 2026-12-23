@@ -1,12 +1,7 @@
 [package]
 name = "otter-html"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "OtterHTML: A friendly, beginner-first interactive HTML learning app built with Rust and Axum."
+description = "OtterHTML: App 100% local y sin API (como Mecanet) para aprender HTML5 desde cero."
 
 [dependencies]
-axum = "0.8"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-tower-http = { version = "0.6", features = ["fs"] }

@@ -1,18 +1,20 @@
 # OtterHTML
 
-Aplicación interactiva en **Rust (Axum)** para aprender **HTML5 desde cero** con una interfaz amigable (*para principiantes*).
+Aplicación **100% local y sin API** (como **Mecanet**) para aprender **HTML5 desde cero** con una interfaz amigable para principiantes.
 
 ## Características
-- **9 módulos guiados** (incluyendo un **Proyecto final** de página web completa) con formato de 2 pasos: **1. Aprende** (analogías, ejemplos, errores comunes y chequeo rápido) → **2. Practica** (editor en vivo con vista previa y pistas graduadas).
-- **Validador HTML propio en Rust** (`src/validator.rs`) que verifica etiquetas balanceadas, accesibilidad (`alt`, único `<h1>`, `label`+`for`) y cada reto.
-- **Laboratorio libre** para experimentar con HTML5.
-- **Chuleta rápida** con buscador y filtros por categoría.
-- **Progreso persistente** en `data/progress.json` (XP, borradores y módulos completados).
+- **Sin servidor, sin internet, sin API:** toda la app vive dentro de [`OtterHTML.html`](OtterHTML.html) (CSS, logo embebido, 9 módulos, chuleta rápida y validador HTML).
+- **9 módulos guiados** (incluyendo un **Proyecto final** de página web completa) con formato de 2 pasos: **1. Aprende** → **2. Practica**.
+- **Validador HTML local en tu navegador:** revisa etiquetas balanceadas, accesibilidad (`alt`, único `<h1>`, `label`+`for`) y cada reto al instante.
+- **Progreso guardado localmente** en `localStorage` (XP, borradores, quizzes y módulos completados).
+- **Lanzador nativo en Rust (`src/main.rs`) sin dependencias externas** que embebe la app y la abre directamente en tu navegador predeterminado.
 
-## Cómo ejecutarlo localmente
+## Cómo usarla
 
+**Opción 1 (la más rápida):** haz doble clic en `OtterHTML.html` y listo.
+
+**Opción 2 (con Rust):**
 ```bash
 cargo run
 ```
-
-Luego abre `http://localhost:3000` en tu navegador.
+Compila al instante sin descargar crates y abre `OtterHTML.html` automáticamente.
