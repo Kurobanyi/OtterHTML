@@ -51,8 +51,85 @@
   --radius-md: 14px;
   --radius-lg: 20px;
 
+  --header-bg: rgba(250, 246, 238, 0.94);
+  --on-accent: #ffffff;
+
   --shadow-card: 0 2px 0 var(--border-warm), 0 8px 20px rgba(31, 36, 33, 0.04);
   --shadow-btn: 0 2px 0 rgba(10, 42, 43, 0.28);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-paper: #121718;
+  --bg-surface: #1a2123;
+  --bg-inset: #222b2e;
+  --header-bg: rgba(18, 23, 24, 0.94);
+  --border-warm: #2e393c;
+  --border-strong: #415054;
+
+  --ink-primary: #ece7dc;
+  --ink-secondary: #b9c1bc;
+  --ink-muted: #8c9691;
+
+  --teal: #4db3b6;
+  --teal-dark: #379194;
+  --teal-soft: #1b3436;
+  --on-accent: #0e1516;
+
+  --otter: #e68250;
+  --otter-dark: #c96837;
+  --otter-soft: #362219;
+
+  --moss: #68b87d;
+  --moss-soft: #1b2f21;
+  --ochre: #e0b052;
+  --ochre-soft: #332917;
+  --brick: #e06d63;
+  --brick-soft: #381e1c;
+
+  --editor-bg: #0f1415;
+  --editor-header: #0b0f10;
+  --editor-ink: #eef2ee;
+
+  --shadow-card: 0 2px 0 var(--border-warm), 0 8px 20px rgba(0, 0, 0, 0.35);
+  --shadow-btn: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="blue"] {
+  color-scheme: dark;
+  --bg-paper: #141c29;
+  --bg-surface: #1b2638;
+  --bg-inset: #223047;
+  --header-bg: rgba(20, 28, 41, 0.94);
+  --border-warm: #2e405b;
+  --border-strong: #40577a;
+
+  --ink-primary: #dce7f5;
+  --ink-secondary: #a8bbd4;
+  --ink-muted: #7f95b2;
+
+  --teal: #62b6cb;
+  --teal-dark: #4997aa;
+  --teal-soft: #1b3545;
+  --on-accent: #0f1724;
+
+  --otter: #e39a6d;
+  --otter-dark: #c97f53;
+  --otter-soft: #352824;
+
+  --moss: #72bd96;
+  --moss-soft: #1c332d;
+  --ochre: #dfc07a;
+  --ochre-soft: #322d20;
+  --brick: #df8086;
+  --brick-soft: #362229;
+
+  --editor-bg: #101723;
+  --editor-header: #0c121b;
+  --editor-ink: #e2ecf8;
+
+  --shadow-card: 0 2px 0 var(--border-warm), 0 8px 20px rgba(7, 12, 22, 0.38);
+  --shadow-btn: 0 2px 0 rgba(7, 12, 22, 0.48);
 }
 
 *,
@@ -92,7 +169,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(250, 246, 238, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-warm);
 }
@@ -360,7 +437,7 @@ h3 {
 
 .btn-primary {
   background: var(--teal);
-  color: #fff;
+  color: var(--on-accent);
   box-shadow: var(--shadow-btn);
 }
 
@@ -574,7 +651,7 @@ h3 {
 
 .phase-tab.active .step-num {
   background: var(--teal);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .lesson-xp-tag {
@@ -1035,7 +1112,7 @@ h3 {
 
 .vp-btn.active {
   background: var(--teal);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .pane-actions {
@@ -1174,7 +1251,7 @@ h3 {
 
 .cat-chip.active {
   background: var(--teal);
-  color: #fff;
+  color: var(--on-accent);
   border-color: var(--teal);
 }
 
@@ -1284,7 +1361,7 @@ h3 {
 }
 .track-btn.active {
   background: var(--teal);
-  color: #fff;
+  color: var(--on-accent);
   border-color: var(--teal);
 }
 .track-btn[data-track="css"].active {
@@ -1665,8 +1742,86 @@ h3 {
   border-color: var(--teal);
   background: var(--teal-soft);
 }
+
 .sound-btn.muted {
   opacity: 0.55;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.update-banner {
+  background: var(--teal-soft);
+  border-bottom: 1px solid var(--teal);
+  color: var(--ink-primary);
+  font-size: 0.9rem;
+}
+.update-banner[hidden] {
+  display: none;
+}
+.update-banner-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.55rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.update-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.update-btn {
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--teal);
+  color: var(--on-accent);
+}
+.update-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.update-dismiss {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.32rem 0.7rem;
+  font-size: 0.82rem;
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.app-version-label {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
 }
 
 /* Responsive */
@@ -1699,6 +1854,14 @@ h3 {
 </style>
   </head>
   <body>
+    <script>
+      try {
+        var _p = JSON.parse(localStorage.getItem("otter_html_local_progress_v1") || "{}");
+        if (_p.theme === "dark" || _p.theme === "blue" || _p.theme === "light") {
+          document.documentElement.dataset.theme = _p.theme;
+        }
+      } catch (_) {}
+    </script>
     <header class="site-header">
       <div class="header-inner">
         <a href="#inicio" class="brand" id="brand-home" aria-label="OtterHTML inicio">
@@ -1738,12 +1901,22 @@ h3 {
           <span class="xp-pill" id="xp-display">0 XP</span>
           <span class="module-counter" id="modules-done-display">0/21</span>
           <button type="button" class="sound-btn" id="btn-toggle-sound" aria-label="Activar o desactivar sonido" aria-pressed="true" title="Sonido activado">🔊</button>
+          <button type="button" class="theme-btn" id="btn-toggle-theme" aria-label="Cambiar tema visual" title="Tema: Claro">☀️</button>
         </div>
       </div>
       <div class="top-progress-track" id="top-progress-track" role="progressbar" aria-label="Progreso general del curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Progreso general: 0/21 módulos (0%)">
         <div class="top-progress-fill" id="top-progress-fill"></div>
       </div>
     </header>
+      <div class="update-banner" id="update-banner" role="status" aria-live="polite" hidden>
+        <div class="update-banner-inner">
+          <span id="update-banner-text">Hay una nueva versión de OtterHTML disponible.</span>
+          <div class="update-banner-actions">
+            <button type="button" class="update-btn" id="btn-install-update">Actualizar ahora</button>
+            <button type="button" class="update-dismiss" id="btn-dismiss-update">Más tarde</button>
+          </div>
+        </div>
+      </div>
 
     <main class="page-container" id="app-main">
       <!-- Vista Inicio / Ruta -->
@@ -2117,9 +2290,11 @@ h3 {
     <footer class="site-footer">
       <div class="footer-inner">
         <p><strong>OtterHTML</strong> · Aplicación 100% local y sin conexión para aprender HTML5, CSS3 y JavaScript paso a paso.</p>
-        <button type="button" class="btn-link" id="btn-reset-all-progress">
-          Reiniciar mi progreso
-        </button>
+        <div class="footer-actions">
+          <span class="app-version-label" id="app-version-label">v1.2.0</span>
+          <button type="button" class="btn-link" id="btn-check-updates">Buscar actualizaciones</button>
+          <button type="button" class="btn-link" id="btn-reset-all-progress">Reiniciar mi progreso</button>
+        </div>
       </div>
     </footer>
 
@@ -2178,6 +2353,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       user_avatar: "",
       name_prompted: false,
       sound_enabled: true,
+      theme: "light",
       daily_quiz: defaultDailyState(),
     };
   }
@@ -2199,6 +2375,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         user_avatar: typeof parsed.user_avatar === "string" ? parsed.user_avatar : "",
         name_prompted: Boolean(parsed.name_prompted),
         sound_enabled: parsed.sound_enabled !== false,
+        theme: parsed.theme === "dark" || parsed.theme === "blue" ? parsed.theme : "light",
         daily_quiz: {
           date: typeof dq.date === "string" ? dq.date : "",
           answered: dq.answered && typeof dq.answered === "object" ? dq.answered : {},
@@ -2256,6 +2433,119 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     btn.classList.toggle("muted", !on);
     btn.setAttribute("aria-pressed", String(on));
     btn.title = on ? "Sonido activado (clic para silenciar)" : "Sonido silenciado (clic para activar)";
+  }
+
+  const THEME_ORDER = ["light", "dark", "blue"];
+  const THEME_META = {
+    light: { icon: "☀️", label: "Claro", next: "Oscuro" },
+    dark: { icon: "🌙", label: "Oscuro", next: "Descanso visual azul" },
+    blue: { icon: "💧", label: "Descanso azul", next: "Claro" },
+  };
+
+  function applyTheme(theme) {
+    const valid = THEME_META[theme] ? theme : "light";
+    document.documentElement.dataset.theme = valid;
+    const btn = $("btn-toggle-theme");
+    if (btn) {
+      const m = THEME_META[valid];
+      btn.textContent = m.icon;
+      btn.title = `Tema: ${m.label} (clic para cambiar a ${m.next})`;
+      btn.setAttribute("aria-label", `Tema actual: ${m.label}. Cambiar a ${m.next}`);
+    }
+  }
+
+  function cycleTheme() {
+    const current = THEME_META[state.progress.theme] ? state.progress.theme : "light";
+    const next = THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length];
+    state.progress.theme = next;
+    saveProgress();
+    applyTheme(next);
+  }
+
+  // --- Autoactualizador nativo (Tauri v2 + GitHub Releases) ---
+  function tauriInvoke(cmd, args) {
+    const inv = window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke;
+    if (typeof inv !== "function") return null;
+    return inv(cmd, args);
+  }
+
+  let pendingUpdateVersion = null;
+
+  function showUpdateBanner(message, showInstallBtn) {
+    const banner = $("update-banner");
+    const text = $("update-banner-text");
+    const installBtn = $("btn-install-update");
+    if (!banner || !text || !installBtn) return;
+    text.textContent = message;
+    installBtn.hidden = !showInstallBtn;
+    installBtn.disabled = false;
+    installBtn.textContent = "Actualizar ahora";
+    banner.hidden = false;
+  }
+
+  async function syncAppVersionLabel() {
+    const lbl = $("app-version-label");
+    if (!lbl) return;
+    const p = tauriInvoke("get_app_version");
+    if (!p) return;
+    try {
+      const v = await p;
+      if (v) lbl.textContent = `v${v}`;
+    } catch (_) {}
+  }
+
+  async function checkForUpdates(manual) {
+    const btn = $("btn-check-updates");
+    if (manual && btn) {
+      btn.disabled = true;
+      btn.textContent = "Buscando…";
+    }
+    try {
+      const p = tauriInvoke("check_for_update");
+      if (!p) {
+        if (manual) showUpdateBanner("El autoactualizador solo está disponible en la app de escritorio.", false);
+        return;
+      }
+      const res = await p;
+      if (res && res.available) {
+        pendingUpdateVersion = res.version || "";
+        const note = res.body ? ` — ${res.body.split("\n")[0].slice(0, 90)}` : "";
+        showUpdateBanner(`Nueva versión disponible: OtterHTML v${pendingUpdateVersion}${note}`, true);
+      } else if (manual) {
+        showUpdateBanner("Ya tienes la última versión de OtterHTML instalada.", false);
+      }
+    } catch (err) {
+      if (manual) {
+        const msg = String(err || "").slice(0, 120);
+        showUpdateBanner(`No se pudo comprobar actualizaciones (¿sin conexión?). ${msg}`, false);
+      }
+    } finally {
+      if (manual && btn) {
+        btn.disabled = false;
+        btn.textContent = "Buscar actualizaciones";
+      }
+    }
+  }
+
+  async function installAppUpdate() {
+    const installBtn = $("btn-install-update");
+    const text = $("update-banner-text");
+    if (installBtn) {
+      installBtn.disabled = true;
+      installBtn.textContent = "Descargando…";
+    }
+    if (text) text.textContent = `Descargando e instalando OtterHTML v${pendingUpdateVersion || "nueva"}…`;
+    try {
+      const p = tauriInvoke("install_update");
+      if (!p) return;
+      await p;
+    } catch (err) {
+      if (text) text.textContent = `Error al instalar la actualización: ${String(err || "").slice(0, 140)}`;
+      if (installBtn) {
+        installBtn.disabled = false;
+        installBtn.textContent = "Reintentar";
+      }
+    }
   }
 
 
@@ -2891,6 +3181,9 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       topTrack.title = `Progreso general: ${done}/${total} módulos (${pct}%)`;
     }
     renderSoundButton();
+    applyTheme(state.progress.theme);
+    syncAppVersionLabel();
+    setTimeout(() => checkForUpdates(false), 2500);
 
     const nextMod = state.modules.find((m) => !state.progress.completed_modules.includes(m.id));
     $("btn-start-journey").textContent = nextMod
@@ -3579,6 +3872,10 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       renderSoundButton();
       if (state.progress.sound_enabled) playChime("step");
     });
+    if ($("btn-toggle-theme")) $("btn-toggle-theme").addEventListener("click", cycleTheme);
+    if ($("btn-check-updates")) $("btn-check-updates").addEventListener("click", () => checkForUpdates(true));
+    if ($("btn-install-update")) $("btn-install-update").addEventListener("click", installAppUpdate);
+    if ($("btn-dismiss-update")) $("btn-dismiss-update").addEventListener("click", () => { $("update-banner").hidden = true; });
     $("btn-edit-name").addEventListener("click", openNameModal);
     $("btn-skip-name").addEventListener("click", closeNameModal);
     $("name-modal").addEventListener("click", (e) => {
