@@ -1,10 +1,10 @@
 <div align="center">
   <img src="static/img/otter-logo-square.jpg" alt="OtterHTML" width="160" height="160" />
-  <h1>OtterHTML v1.4</h1>
+  <h1>OtterHTML v1.5</h1>
   <p><strong>Aplicación de escritorio local para aprender HTML5, CSS3 y JavaScript desde cero, con lógica base, módulos guiados, validador integrado, laboratorio en vivo, temas visuales y autoactualizador</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-1.4.0-informational" alt="Version 1.4.0" />
+    <img src="https://img.shields.io/badge/Version-1.5.0-informational" alt="Version 1.5.0" />
     <img src="https://img.shields.io/badge/Tauri%20v2-Desktop-orange?logo=tauri&logoColor=white" alt="Tauri v2 Desktop" />
     <img src="https://img.shields.io/badge/HTML5-9%20M%C3%B3dulos-E34F26?logo=html5&logoColor=white" alt="HTML5 9 Módulos" />
     <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />
@@ -67,6 +67,9 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 * **Consola JS integrada:** Muestra `console.log()`, `console.warn()`, `console.error()` y errores de ejecución de JavaScript directamente dentro de la vista previa sin abrir DevTools.
 * **Vista Escritorio / Móvil (`375px`):** Alterna entre ancho completo y marco de teléfono tanto en `Laboratorio` como en `Paso 2 · Practica`.
 * **Autoguardado local, `Limpiar` y `Descargar .html ↓`:** Conserva tu trabajo en `localStorage` y exporta tu creación como un archivo `mi-pagina.html` real con imágenes embebidas.
+* **Plantillas guiadas exportables:** carga con un clic 4 plantillas listas (*Portfolio minimal*, *Landing de producto*, *Tabla responsive* y *Formulario de contacto*) y descárgalas como `.html` con `Blob`.
+* **Retos prácticos evaluados en el DOM:** 5 retos reales (tarjeta con `<article>`/`<h2>`/`aria-label`, formulario accesible, navegación semántica, botón interactivo con JS y tabla con `<thead>`/`<tbody>`) comprobados de forma segura con `DOMParser` e `<iframe sandbox="allow-scripts">`.
+* **Linter básico de accesibilidad en vivo:** avisa mientras editas o validas sobre `<img>` sin `alt`, `<button>` vacío sin `aria-label`, `<input>` sin `<label>` asociado y saltos de jerarquía de encabezados (`h1`→`h3`).
 
 ### 5. ✅ Validador Local de HTML, CSS y JS
 * Comprueba etiquetas HTML abiertas, cerradas y anidadas en orden (tratando `<script>` y `<style>` como bloques de texto crudo para que operadores como `<` y `>` en JS no generen falsos errores).
@@ -79,6 +82,8 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 * **Banco de 310 preguntas únicas** (**110 HTML5**, **100 CSS3** y **100 JavaScript**) con rotación determinista por fecha local.
 * **Límite de 10 preguntas por día:** cada día del mes (`1–31`) recibe un bloque distinto de 10 preguntas (**0 repeticiones en todo el mes**), con opciones mezcladas automáticamente, explicación inmediata (`+10 XP` por acierto), bono diario (`+25 XP`) y racha de días.
 * **Repaso de errores:** cada pregunta fallada en el reto diario se programa automáticamente para el día siguiente y aparece en el botón **Repasar (N)**. Cada sesión muestra hasta 10 preguntas pendientes (las más atrasadas primero) con opciones mezcladas y sin afectar XP ni racha diaria: al acertar avanza `+3 días` → `+7 días` → se elimina de la cola; al fallar reinicia a `+1 día`. Los respaldos anteriores sin `repaso` siguen siendo compatibles al importar.
+* **Modo simulacro de examen con temporizador:** botón **Simulacro (20 preguntas · 15 min)** con selector de ruta (`Todas`, `HTML`, `CSS`, `JS`), cronómetro en vivo `MM:SS` con alerta visual bajo 2 minutos, cierre automático al llegar a `00:00`, resumen de puntaje/porcentaje/aprobado (`>=70%`), tiempo usado, desglose por tema y botón para repasar solo las preguntas falladas. No altera tu racha ni las 10 diarias.
+* **Notas personales y marcadores por pregunta:** en el Reto Diario, Repaso y Simulacro puedes marcar preguntas con estrella (`☆`) o guardar una nota breve (almacenadas en `notas` y `marcadas` dentro de `localStorage`, compatibles con respaldos anteriores) y consultarlas desde el modal **Notas / Marcadas**.
 * **Puntos débiles por tema:** el panel inferior del Reto Diario muestra el porcentaje de acierto por tema (`HTML`, `CSS` y `JavaScript`) ordenado del más bajo al más alto. Solo cuenta las respuestas del Reto Diario (no del repaso); si un tema tiene menos de 5 respuestas aparece al final como *«Aún sin datos suficientes»*.
 * **Reportar error en esta pregunta:** en el Reto Diario y en el modo de repaso incluye un enlace discreto que abre en pestaña nueva un issue pre-rellenado en GitHub Issues con la pregunta, el tema y una plantilla breve (requiere cuenta de GitHub).
 * **Validación automática de preguntas en CI:** el script `scripts/validate-questions.mjs` (Node.js puro, sin dependencias externas) verifica antes de cada release que no haya preguntas duplicadas, opciones vacías, índices inválidos, bancos incompletos ni sesgo de longitud en la respuesta correcta (`<= 40%`).
@@ -108,7 +113,7 @@ Para la ventana nativa y el autoactualizador firmado con Minisign, el proyecto *
 ## 🛠️ Uso y Compilación
 
 ### Usuarios (Windows 10/11)
-Descarga `OtterHTML.exe` (portable) o el instalador `OtterHTML_1.4.0_x64-setup.exe` desde [Releases](https://github.com/Kurobanyi/OtterHTML/releases) y ábrelo. Es una app de escritorio nativa con su propia ventana, sin navegador externo; el aprendizaje funciona sin conexión y solo consulta GitHub Releases para buscar actualizaciones firmadas con Minisign.
+Descarga `OtterHTML.exe` (portable) o el instalador `OtterHTML_1.5.0_x64-setup.exe` desde [Releases](https://github.com/Kurobanyi/OtterHTML/releases) y ábrelo. Es una app de escritorio nativa con su propia ventana, sin navegador externo; el aprendizaje funciona sin conexión y solo consulta GitHub Releases para buscar actualizaciones firmadas con Minisign.
 
 > **Aviso de SmartScreen:** al no contar con firma EV/OV comercial, Windows puede mostrar «Editor desconocido» al ejecutar el instalador. Verifica la integridad antes de abrirlo.
 
