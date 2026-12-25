@@ -2,7 +2,7 @@
 
 Todos los cambios notables de **OtterHTML** se documentan en este archivo.
 
-## [Sin publicar]
+## [v1.6.0] - 2026-12-25
 
 ### Agregado
 - **Interfaz en 10 idiomas (`OTTER_I18N`):** selector de idioma en la barra superior (`es`, `en`, `pt`, `fr`, `de`, `it`, `ja`, `zh`, `lt`, `hi`) persistido en `otter_html_lang_v1` (por defecto `es`), con avisos honestos cuando el idioma es distinto de español indicando que el contenido educativo y las preguntas permanecen en español.
