@@ -2394,6 +2394,196 @@ h3 {
   gap: 0.15rem;
 }
 
+/* --- Inspector visual interactivo de CSS --- */
+.css-inspector-panel {
+  margin-top: 1rem;
+  padding: 0.95rem 1.05rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+}
+.css-insp-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+.css-insp-title-wrap h2 {
+  font-size: 0.96rem;
+  margin: 0;
+  color: var(--ink-primary);
+}
+.css-insp-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+.css-insp-modes {
+  display: inline-flex;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+.css-insp-mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: calc(var(--radius-sm) - 2px);
+  cursor: pointer;
+}
+.css-insp-mode-btn.active {
+  background: var(--teal);
+  color: var(--on-accent);
+}
+.css-insp-body {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(260px, 1.15fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+.css-insp-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.7rem;
+}
+.css-insp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+.css-insp-field.is-dim {
+  opacity: 0.5;
+}
+.css-insp-field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.css-insp-val {
+  color: var(--teal);
+  font-weight: 700;
+}
+.css-insp-field select {
+  height: 32px;
+  padding: 0 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.css-insp-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--teal);
+  margin: 0.2rem 0 0;
+}
+.css-insp-output {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.css-insp-label-sm {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+.css-insp-stage {
+  background: var(--bg-inset);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+  min-height: 118px;
+}
+.css-insp-stage.mode-box {
+  background: var(--otter-soft);
+  border-color: var(--otter);
+}
+.css-insp-preview {
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  min-height: 98px;
+  box-sizing: border-box;
+}
+.css-insp-box {
+  min-width: 44px;
+  min-height: 38px;
+  padding: 0.35rem 0.6rem;
+  border-radius: calc(var(--radius-sm) - 1px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid var(--teal);
+  box-sizing: border-box;
+}
+.css-insp-box:nth-child(2n) {
+  background: var(--otter-soft);
+  color: var(--otter);
+  border-color: var(--otter);
+}
+.css-insp-code-wrap {
+  background: var(--editor-bg);
+  color: var(--editor-ink);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+  overflow-x: auto;
+  border: 1px solid var(--border-warm);
+}
+.css-insp-code-wrap code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  white-space: pre;
+  color: var(--editor-ink);
+}
+.css-insp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.css-insp-actions .btn-tiny.is-done {
+  border-color: var(--moss);
+  background: var(--moss-soft);
+  color: var(--moss);
+}
+@media (max-width: 780px) {
+  .css-insp-body {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .css-insp-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-spread {
@@ -2939,6 +3129,100 @@ JS   → Cerebro (qué hace)</code></pre>
 
         <div id="sandbox-challenge-results" class="sandbox-challenge-results" hidden></div>
         <div id="sandbox-validation" class="validation-panel" hidden></div>
+
+        <section id="css-inspector-panel" class="css-inspector-panel" aria-labelledby="css-insp-heading">
+          <div class="css-insp-header">
+            <div class="css-insp-title-wrap">
+              <h2 id="css-insp-heading">Inspector CSS</h2>
+              <p id="css-insp-sub" class="css-insp-sub">Ajusta Flexbox, Grid o Box Model y lleva el CSS al editor.</p>
+            </div>
+            <div class="css-insp-modes" role="group" aria-label="Modo del inspector CSS">
+              <button type="button" class="css-insp-mode-btn active" data-css-mode="flex" id="css-insp-mode-flex">Flexbox</button>
+              <button type="button" class="css-insp-mode-btn" data-css-mode="grid" id="css-insp-mode-grid">Grid</button>
+              <button type="button" class="css-insp-mode-btn" data-css-mode="box" id="css-insp-mode-box">Box Model</button>
+            </div>
+          </div>
+
+          <div class="css-insp-body">
+            <div class="css-insp-controls">
+              <div class="css-insp-field" data-insp-group="common">
+                <label for="css-insp-display"><span id="css-insp-lbl-display">display</span></label>
+                <select id="css-insp-display">
+                  <option value="flex">flex</option>
+                  <option value="inline-flex">inline-flex</option>
+                  <option value="grid">grid</option>
+                  <option value="inline-grid">inline-grid</option>
+                  <option value="block">block</option>
+                </select>
+              </div>
+              <div class="css-insp-field" data-insp-group="layout">
+                <label for="css-insp-justify"><span id="css-insp-lbl-justify">justify-content</span></label>
+                <select id="css-insp-justify">
+                  <option value="flex-start">flex-start</option>
+                  <option value="center">center</option>
+                  <option value="flex-end">flex-end</option>
+                  <option value="space-between">space-between</option>
+                  <option value="space-around">space-around</option>
+                  <option value="space-evenly">space-evenly</option>
+                </select>
+              </div>
+              <div class="css-insp-field" data-insp-group="layout">
+                <label for="css-insp-align"><span id="css-insp-lbl-align">align-items</span></label>
+                <select id="css-insp-align">
+                  <option value="stretch">stretch</option>
+                  <option value="flex-start">flex-start</option>
+                  <option value="center">center</option>
+                  <option value="flex-end">flex-end</option>
+                  <option value="baseline">baseline</option>
+                </select>
+              </div>
+              <div class="css-insp-field" data-insp-group="grid">
+                <label for="css-insp-grid-cols"><span id="css-insp-lbl-grid-cols">grid-template-columns</span></label>
+                <select id="css-insp-grid-cols">
+                  <option value="repeat(2, 1fr)">repeat(2, 1fr)</option>
+                  <option value="repeat(3, 1fr)">repeat(3, 1fr)</option>
+                  <option value="repeat(4, 1fr)">repeat(4, 1fr)</option>
+                  <option value="1fr 2fr">1fr 2fr</option>
+                  <option value="repeat(auto-fit, minmax(90px, 1fr))">auto-fit (minmax 90px)</option>
+                </select>
+              </div>
+              <div class="css-insp-field" data-insp-group="layout">
+                <label for="css-insp-gap"><span id="css-insp-lbl-gap">gap</span> <span class="css-insp-val" id="css-insp-gap-val">8px</span></label>
+                <input type="range" id="css-insp-gap" min="0" max="32" step="2" value="8" />
+              </div>
+              <div class="css-insp-field" data-insp-group="box">
+                <label for="css-insp-padding"><span id="css-insp-lbl-padding">padding</span> <span class="css-insp-val" id="css-insp-padding-val">12px</span></label>
+                <input type="range" id="css-insp-padding" min="0" max="32" step="2" value="12" />
+              </div>
+              <div class="css-insp-field" data-insp-group="box">
+                <label for="css-insp-radius"><span id="css-insp-lbl-radius">border-radius</span> <span class="css-insp-val" id="css-insp-radius-val">10px</span></label>
+                <input type="range" id="css-insp-radius" min="0" max="32" step="2" value="10" />
+              </div>
+            </div>
+
+            <div class="css-insp-output">
+              <div>
+                <div class="css-insp-label-sm" id="css-insp-preview-label">Vista previa</div>
+                <div class="css-insp-stage" id="css-insp-stage">
+                  <div class="css-insp-preview" id="css-insp-preview">
+                    <div class="css-insp-box">1</div>
+                    <div class="css-insp-box">2</div>
+                    <div class="css-insp-box">3</div>
+                    <div class="css-insp-box">4</div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="css-insp-label-sm" id="css-insp-code-label">CSS generado</div>
+                <div class="css-insp-code-wrap"><code id="css-insp-code"></code></div>
+              </div>
+              <div class="css-insp-actions">
+                <button type="button" class="btn-tiny" id="btn-css-insp-copy">Copiar CSS</button>
+                <button type="button" class="btn btn-secondary" id="btn-css-insp-insert">Insertar en el editor</button>
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
 
       <!-- Vista Comandos -->
@@ -3214,7 +3498,25 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       importErrorPrefix: "No se pudo importar el progreso: {msg} No se modificó tu progreso actual.",
       importConfirm: "¿Reemplazar tu progreso actual con el del archivo?\n\nApp: OtterHTML\nXP en el archivo: {xp} XP\nMódulos completados: {mods}",
       importSaveError: "No se pudo guardar el progreso en el almacenamiento local.",
-      resetConfirm: "¿Seguro que quieres borrar todo tu progreso y XP local?"
+      resetConfirm: "¿Seguro que quieres borrar todo tu progreso y XP local?",
+      cssInspHeading: "Inspector CSS",
+      cssInspSub: "Ajusta Flexbox, Grid o Box Model y lleva el CSS al editor.",
+      cssInspModeFlex: "Flexbox",
+      cssInspModeGrid: "Grid",
+      cssInspModeBox: "Box Model",
+      cssInspDisplay: "display",
+      cssInspJustify: "justify-content",
+      cssInspAlign: "align-items",
+      cssInspGap: "gap",
+      cssInspGridCols: "grid-template-columns",
+      cssInspPadding: "padding",
+      cssInspRadius: "border-radius",
+      cssInspPreviewLabel: "Vista previa",
+      cssInspCodeLabel: "CSS generado",
+      cssInspCopy: "Copiar CSS",
+      cssInspCopied: "CSS copiado",
+      cssInspInsert: "Insertar en el editor",
+      cssInspInserted: "Insertado"
     },
     en: {
       pageTitle: "OtterHTML — Learn HTML5, CSS3 and JavaScript step by step",
@@ -3399,7 +3701,25 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       importErrorPrefix: "Could not import progress: {msg} Your current progress was not changed.",
       importConfirm: "Replace your current progress with the file?\n\nApp: OtterHTML\nXP in file: {xp} XP\nCompleted modules: {mods}",
       importSaveError: "Could not save progress to local storage.",
-      resetConfirm: "Are you sure you want to erase all your local progress and XP?"
+      resetConfirm: "Are you sure you want to erase all your local progress and XP?",
+      cssInspHeading: "CSS Inspector",
+      cssInspSub: "Adjust Flexbox, Grid, or Box Model and send the CSS to the editor.",
+      cssInspModeFlex: "Flexbox",
+      cssInspModeGrid: "Grid",
+      cssInspModeBox: "Box Model",
+      cssInspDisplay: "display",
+      cssInspJustify: "justify-content",
+      cssInspAlign: "align-items",
+      cssInspGap: "gap",
+      cssInspGridCols: "grid-template-columns",
+      cssInspPadding: "padding",
+      cssInspRadius: "border-radius",
+      cssInspPreviewLabel: "Live preview",
+      cssInspCodeLabel: "Generated CSS",
+      cssInspCopy: "Copy CSS",
+      cssInspCopied: "CSS copied",
+      cssInspInsert: "Insert into editor",
+      cssInspInserted: "Inserted"
     },
     pt: {
       pageTitle: "OtterHTML — Aprenda HTML5, CSS3 e JavaScript passo a passo",
@@ -3584,7 +3904,25 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       importErrorPrefix: "Não foi possível importar: {msg} Seu progresso atual não foi alterado.",
       importConfirm: "Substituir seu progresso atual pelo do arquivo?\n\nApp: OtterHTML\nXP no arquivo: {xp} XP\nMódulos concluídos: {mods}",
       importSaveError: "Não foi possível salvar no armazenamento local.",
-      resetConfirm: "Tem certeza de que deseja apagar todo o seu progresso e XP local?"
+      resetConfirm: "Tem certeza de que deseja apagar todo o seu progresso e XP local?",
+      cssInspHeading: "Inspetor CSS",
+      cssInspSub: "Ajuste Flexbox, Grid ou Box Model e envie o CSS para o editor.",
+      cssInspModeFlex: "Flexbox",
+      cssInspModeGrid: "Grid",
+      cssInspModeBox: "Box Model",
+      cssInspDisplay: "display",
+      cssInspJustify: "justify-content",
+      cssInspAlign: "align-items",
+      cssInspGap: "gap",
+      cssInspGridCols: "grid-template-columns",
+      cssInspPadding: "padding",
+      cssInspRadius: "border-radius",
+      cssInspPreviewLabel: "Pré-visualização",
+      cssInspCodeLabel: "CSS gerado",
+      cssInspCopy: "Copiar CSS",
+      cssInspCopied: "CSS copiado",
+      cssInspInsert: "Inserir no editor",
+      cssInspInserted: "Inserido"
     },
     fr: {
       pageTitle: "OtterHTML — Apprendre HTML5, CSS3 et JavaScript pas à pas",
@@ -3769,7 +4107,25 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       importErrorPrefix: "Import impossible : {msg} Votre progression n'a pas été modifiée.",
       importConfirm: "Remplacer votre progression actuelle ?\n\nApp : OtterHTML\nXP : {xp} XP\nModules terminés : {mods}",
       importSaveError: "Impossible d'enregistrer dans le stockage local.",
-      resetConfirm: "Voulez-vous vraiment effacer toute votre progression et vos XP ?"
+      resetConfirm: "Voulez-vous vraiment effacer toute votre progression et vos XP ?",
+      cssInspHeading: "Inspecteur CSS",
+      cssInspSub: "Ajustez Flexbox, Grid ou Box Model et envoyez le CSS vers l'éditeur.",
+      cssInspModeFlex: "Flexbox",
+      cssInspModeGrid: "Grid",
+      cssInspModeBox: "Box Model",
+      cssInspDisplay: "display",
+      cssInspJustify: "justify-content",
+      cssInspAlign: "align-items",
+      cssInspGap: "gap",
+      cssInspGridCols: "grid-template-columns",
+      cssInspPadding: "padding",
+      cssInspRadius: "border-radius",
+      cssInspPreviewLabel: "Aperçu en direct",
+      cssInspCodeLabel: "CSS généré",
+      cssInspCopy: "Copier le CSS",
+      cssInspCopied: "CSS copié",
+      cssInspInsert: "Insérer dans l'éditeur",
+      cssInspInserted: "Inséré"
     },
     de: {
       pageTitle: "OtterHTML — HTML5, CSS3 und JavaScript Schritt für Schritt lernen",
@@ -3954,7 +4310,25 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       importErrorPrefix: "Import fehlgeschlagen: {msg} Dein aktueller Fortschritt blieb unverändert.",
       importConfirm: "Aktuellen Fortschritt durch die Datei ersetzen?\n\nApp: OtterHTML\nXP: {xp} XP\nModule abgeschlossen: {mods}",
       importSaveError: "Speichern im lokalen Speicher fehlgeschlagen.",
-      resetConfirm: "Möchtest du wirklich deinen gesamten lokalen Fortschritt und deine XP löschen?"
+      resetConfirm: "Möchtest du wirklich deinen gesamten lokalen Fortschritt und deine XP löschen?",
+      cssInspHeading: "CSS-Inspektor",
+      cssInspSub: "Passe Flexbox, Grid oder Box Model an und füge das CSS im Editor ein.",
+      cssInspModeFlex: "Flexbox",
+      cssInspModeGrid: "Grid",
+      cssInspModeBox: "Box Model",
+      cssInspDisplay: "display",
+      cssInspJustify: "justify-content",
+      cssInspAlign: "align-items",
+      cssInspGap: "gap",
+      cssInspGridCols: "grid-template-columns",
+      cssInspPadding: "padding",
+      cssInspRadius: "border-radius",
+      cssInspPreviewLabel: "Vorschau",
+      cssInspCodeLabel: "Erzeugtes CSS",
+      cssInspCopy: "CSS kopieren",
+      cssInspCopied: "CSS kopiert",
+      cssInspInsert: "In Editor einfügen",
+      cssInspInserted: "Eingefügt"
     },
     it: {
       pageTitle: "OtterHTML — Impara HTML5, CSS3 e JavaScript passo dopo passo",
@@ -4139,7 +4513,25 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       importErrorPrefix: "Importazione fallita: {msg} I tuoi progressi non sono stati modificati.",
       importConfirm: "Sostituire i progressi attuali?\n\nApp: OtterHTML\nXP nel file: {xp} XP\nModuli completati: {mods}",
       importSaveError: "Impossibile salvare nella memoria locale.",
-      resetConfirm: "Vuoi davvero cancellare tutti i progressi e gli XP locali?"
+      resetConfirm: "Vuoi davvero cancellare tutti i progressi e gli XP locali?",
+      cssInspHeading: "Ispettore CSS",
+      cssInspSub: "Regola Flexbox, Grid o Box Model e porta il CSS nell'editor.",
+      cssInspModeFlex: "Flexbox",
+      cssInspModeGrid: "Grid",
+      cssInspModeBox: "Box Model",
+      cssInspDisplay: "display",
+      cssInspJustify: "justify-content",
+      cssInspAlign: "align-items",
+      cssInspGap: "gap",
+      cssInspGridCols: "grid-template-columns",
+      cssInspPadding: "padding",
+      cssInspRadius: "border-radius",
+      cssInspPreviewLabel: "Anteprima",
+      cssInspCodeLabel: "CSS generato",
+      cssInspCopy: "Copia CSS",
+      cssInspCopied: "CSS copiato",
+      cssInspInsert: "Inserisci nell'editor",
+      cssInspInserted: "Inserito"
     },
     ja: {
       pageTitle: "OtterHTML — HTML5・CSS3・JavaScriptをステップバイステップで学ぶ",
@@ -4324,7 +4716,25 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       importErrorPrefix: "インポート失敗: {msg}",
       importConfirm: "現在の進捗をファイルの内容で置き換えますか？\n\nApp: OtterHTML\nXP: {xp} XP\n完了モジュール: {mods}",
       importSaveError: "ローカルストレージに保存できませんでした。",
-      resetConfirm: "ローカルの進捗とXPをすべて消去しますか？"
+      resetConfirm: "ローカルの進捗とXPをすべて消去しますか？",
+      cssInspHeading: "CSSインスペクター",
+      cssInspSub: "Flexbox・Grid・Box Modelを調整してCSSをエディターに挿入できます。",
+      cssInspModeFlex: "Flexbox",
+      cssInspModeGrid: "Grid",
+      cssInspModeBox: "Box Model",
+      cssInspDisplay: "display",
+      cssInspJustify: "justify-content",
+      cssInspAlign: "align-items",
+      cssInspGap: "gap",
+      cssInspGridCols: "grid-template-columns",
+      cssInspPadding: "padding",
+      cssInspRadius: "border-radius",
+      cssInspPreviewLabel: "プレビュー",
+      cssInspCodeLabel: "生成されたCSS",
+      cssInspCopy: "CSSをコピー",
+      cssInspCopied: "コピーしました",
+      cssInspInsert: "エディターに挿入",
+      cssInspInserted: "挿入しました"
     },
     zh: {
       pageTitle: "OtterHTML — 循序渐进学习 HTML5、CSS3 和 JavaScript",
@@ -4509,7 +4919,25 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       importErrorPrefix: "导入失败：{msg} 当前进度未修改。",
       importConfirm: "用文件中的内容替换当前进度？\n\nApp: OtterHTML\nXP: {xp} XP\n已完成模块：{mods}",
       importSaveError: "无法保存到本地存储。",
-      resetConfirm: "确定要清除所有本地进度和 XP 吗？"
+      resetConfirm: "确定要清除所有本地进度和 XP 吗？",
+      cssInspHeading: "CSS 检查器",
+      cssInspSub: "调整 Flexbox、Grid 或 Box Model，并将 CSS 插入编辑器。",
+      cssInspModeFlex: "Flexbox",
+      cssInspModeGrid: "Grid",
+      cssInspModeBox: "Box Model",
+      cssInspDisplay: "display",
+      cssInspJustify: "justify-content",
+      cssInspAlign: "align-items",
+      cssInspGap: "gap",
+      cssInspGridCols: "grid-template-columns",
+      cssInspPadding: "padding",
+      cssInspRadius: "border-radius",
+      cssInspPreviewLabel: "实时预览",
+      cssInspCodeLabel: "生成的 CSS",
+      cssInspCopy: "复制 CSS",
+      cssInspCopied: "已复制 CSS",
+      cssInspInsert: "插入编辑器",
+      cssInspInserted: "已插入"
     },
     lt: {
       pageTitle: "OtterHTML — Mokykis HTML5, CSS3 ir JavaScript žingsnis po žingsnio",
@@ -4694,7 +5122,25 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       importErrorPrefix: "Nepavyko importuoti: {msg}",
       importConfirm: "Pakeisti dabartinę pažangą failo duomenimis?\n\nApp: OtterHTML\nXP: {xp} XP\nBaigti moduliai: {mods}",
       importSaveError: "Nepavyko išsaugoti vietinėje atmintyje.",
-      resetConfirm: "Ar tikrai nori ištrinti visą vietinę pažangą ir XP?"
+      resetConfirm: "Ar tikrai nori ištrinti visą vietinę pažangą ir XP?",
+      cssInspHeading: "CSS inspektorius",
+      cssInspSub: "Derink Flexbox, Grid arba Box Model ir perkelk CSS į redaktorių.",
+      cssInspModeFlex: "Flexbox",
+      cssInspModeGrid: "Grid",
+      cssInspModeBox: "Box Model",
+      cssInspDisplay: "display",
+      cssInspJustify: "justify-content",
+      cssInspAlign: "align-items",
+      cssInspGap: "gap",
+      cssInspGridCols: "grid-template-columns",
+      cssInspPadding: "padding",
+      cssInspRadius: "border-radius",
+      cssInspPreviewLabel: "Peržiūra",
+      cssInspCodeLabel: "Sugeneruotas CSS",
+      cssInspCopy: "Kopijuoti CSS",
+      cssInspCopied: "CSS nukopijuotas",
+      cssInspInsert: "Įterpti į redaktorių",
+      cssInspInserted: "Įterpta"
     },
     hi: {
       pageTitle: "OtterHTML — HTML5, CSS3 और JavaScript चरण दर चरण सीखें",
@@ -4879,7 +5325,25 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       importErrorPrefix: "आयात विफल: {msg}",
       importConfirm: "वर्तमान प्रगति को फ़ाइल से बदलें?\n\nApp: OtterHTML\nXP: {xp} XP\nपूर्ण मॉड्यूल: {mods}",
       importSaveError: "लोकल स्टोरेज में सहेजा नहीं जा सका।",
-      resetConfirm: "क्या आप वाकई अपनी सारी स्थानीय प्रगति और XP मिटाना चाहते हैं?"
+      resetConfirm: "क्या आप वाकई अपनी सारी स्थानीय प्रगति और XP मिटाना चाहते हैं?",
+      cssInspHeading: "CSS इंस्पेक्टर",
+      cssInspSub: "Flexbox, Grid या Box Model समायोजित करें और CSS को एडिटर में डालें।",
+      cssInspModeFlex: "Flexbox",
+      cssInspModeGrid: "Grid",
+      cssInspModeBox: "Box Model",
+      cssInspDisplay: "display",
+      cssInspJustify: "justify-content",
+      cssInspAlign: "align-items",
+      cssInspGap: "gap",
+      cssInspGridCols: "grid-template-columns",
+      cssInspPadding: "padding",
+      cssInspRadius: "border-radius",
+      cssInspPreviewLabel: "लाइव प्रीव्यू",
+      cssInspCodeLabel: "जेनरेट किया गया CSS",
+      cssInspCopy: "CSS कॉपी करें",
+      cssInspCopied: "CSS कॉपी हुआ",
+      cssInspInsert: "एडिटर में जोड़ें",
+      cssInspInserted: "जोड़ा गया"
     }
   };
 
@@ -5078,6 +5542,23 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     setText("#btn-sandbox-check", "btnValidateCode");
     setText("#btn-sandbox-download", "btnDownloadHtml");
     setText("#view-sandbox .preview-column .pane-title", "previewPaneTitle");
+
+    setText("#css-insp-heading", "cssInspHeading");
+    setText("#css-insp-sub", "cssInspSub");
+    setText("#css-insp-mode-flex", "cssInspModeFlex");
+    setText("#css-insp-mode-grid", "cssInspModeGrid");
+    setText("#css-insp-mode-box", "cssInspModeBox");
+    setText("#css-insp-lbl-display", "cssInspDisplay");
+    setText("#css-insp-lbl-justify", "cssInspJustify");
+    setText("#css-insp-lbl-align", "cssInspAlign");
+    setText("#css-insp-lbl-gap", "cssInspGap");
+    setText("#css-insp-lbl-grid-cols", "cssInspGridCols");
+    setText("#css-insp-lbl-padding", "cssInspPadding");
+    setText("#css-insp-lbl-radius", "cssInspRadius");
+    setText("#css-insp-preview-label", "cssInspPreviewLabel");
+    setText("#css-insp-code-label", "cssInspCodeLabel");
+    setText("#btn-css-insp-copy", "cssInspCopy");
+    setText("#btn-css-insp-insert", "cssInspInsert");
 
     setText("#view-cheatsheet .section-head .eyebrow", "cheatEyebrow");
     setText("#cheat-title", "cheatTitle");
@@ -7867,6 +8348,59 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         ];
       },
     },
+    {
+      id: "js-filter",
+      title: "6. Filtrado de array con JS (.filter())",
+      desc: "Define un array, fíltralo usando .filter() y muestra los resultados en el DOM.",
+      asyncCheck: "js-filter",
+      check(doc) {
+        const scripts = Array.from(doc.querySelectorAll("script")).map((s) => s.textContent || "").join("\n");
+        const hasArray = /\[[^\]]+\]|new\s+Array\s*\(/.test(scripts);
+        const hasFilter = /\.filter\s*\(/.test(scripts);
+        const hasDomRender = /(textContent|innerText|innerHTML|appendChild|createElement)/.test(scripts);
+        return [
+          { ok: Boolean(scripts.trim()), label: "Incluye un bloque <script> con código JavaScript." },
+          { ok: hasArray, label: "Define un array con elementos." },
+          { ok: hasFilter, label: "Filtra el array usando el método .filter()." },
+          { ok: hasDomRender, label: "Muestra el resultado filtrado en el DOM." },
+        ];
+      },
+    },
+    {
+      id: "js-input",
+      title: "7. Evento input y actualización en vivo del DOM",
+      desc: "Crea un <input> y escucha el evento 'input' en JS para reflejar el texto en vivo en el DOM.",
+      asyncCheck: "js-input",
+      check(doc, rawHtml) {
+        const input = doc.querySelector("input");
+        const scripts = Array.from(doc.querySelectorAll("script")).map((s) => s.textContent || "").join("\n");
+        const hasInputListener = /addEventListener\s*\(\s*["']input["']|\.oninput\s*=|oninput\s*=/i.test(rawHtml);
+        const hasDomUpdate = /(textContent|innerText|innerHTML)/.test(scripts);
+        return [
+          { ok: Boolean(input), label: "Incluye al menos un elemento <input>." },
+          { ok: Boolean(scripts.trim()), label: "Incluye un bloque <script> con código JavaScript." },
+          { ok: hasInputListener, label: "Escucha el evento 'input' (addEventListener/oninput)." },
+          { ok: hasDomUpdate, label: "Actualiza texto en el DOM cuando el usuario escribe." },
+        ];
+      },
+    },
+    {
+      id: "js-storage",
+      title: "8. Guardar y leer dato simple (localStorage o estado JS)",
+      desc: "Guarda y lee un dato usando localStorage (setItem/getItem) o una variable de estado JS reflejada en el DOM.",
+      asyncCheck: "js-storage",
+      check(doc) {
+        const scripts = Array.from(doc.querySelectorAll("script")).map((s) => s.textContent || "").join("\n");
+        const usesStorage = /localStorage\.(setItem|getItem)\s*\(/.test(scripts);
+        const usesState = /(let|const|var)\s+\w+/.test(scripts) && /(addEventListener|\.onclick|onclick\s*=)/.test(scripts);
+        const hasDomUpdate = /(textContent|innerText|innerHTML)/.test(scripts);
+        return [
+          { ok: Boolean(scripts.trim()), label: "Incluye un bloque <script> con código JavaScript." },
+          { ok: usesStorage || usesState, label: "Usa localStorage (setItem/getItem) o estado JS con interacción." },
+          { ok: hasDomUpdate, label: "Refleja el dato guardado/leído en el DOM." },
+        ];
+      },
+    },
   ];
 
   function parseSandboxDoc(rawHtml) {
@@ -7950,22 +8484,73 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     box.innerHTML = `<h3>${escapeHtml(challenge.title)} — ${passedCount}/${checks.length}${allOk ? " ¡Superado!" : ""}</h3><ul class="sandbox-challenge-list">${itemsHtml}</ul>`;
   }
 
-  function verifyJsButtonInIframe(rawHtml, callback) {
+  function verifySandboxChallengeInIframe(mode, rawHtml, callback) {
     const token = `otter_chk_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const storageShim = `<script>
+      (function() {
+        var __mem = Object.create(null);
+        window.__otterStorageOps = { set: 0, get: 0 };
+        var shim = {
+          getItem: function(k) { window.__otterStorageOps.get++; return Object.prototype.hasOwnProperty.call(__mem, String(k)) ? __mem[String(k)] : null; },
+          setItem: function(k, v) { window.__otterStorageOps.set++; __mem[String(k)] = String(v); },
+          removeItem: function(k) { delete __mem[String(k)]; },
+          clear: function() { __mem = Object.create(null); },
+          key: function(i) { return Object.keys(__mem)[i] || null; },
+          get length() { return Object.keys(__mem).length; }
+        };
+        try {
+          Object.defineProperty(window, "localStorage", { value: shim, configurable: true });
+        } catch (_) {
+          try { window.localStorage = shim; } catch (__) {}
+        }
+        window.__otterErr = null;
+        window.addEventListener("error", function(e) { window.__otterErr = e.message || "error"; });
+      })();
+    <\/script>`;
     const probeScript = `<script>
       window.addEventListener("load", function() {
         try {
-          var before = document.body ? document.body.innerText : "";
-          var btn = document.querySelector("button");
-          var changed = false;
-          if (btn) {
-            btn.click();
-            var after = document.body ? document.body.innerText : "";
-            changed = (after.trim() !== before.trim());
+          var mode = ${JSON.stringify(mode)};
+          var ok = false;
+          var note = "";
+          if (mode === "js-button" || mode === true) {
+            var before = document.body ? document.body.innerText : "";
+            var btn = document.querySelector("button");
+            if (btn) {
+              btn.click();
+              var after = document.body ? document.body.innerText : "";
+              ok = (after.trim() !== before.trim());
+            }
+          } else if (mode === "js-filter") {
+            var text = document.body ? document.body.innerText.trim() : "";
+            ok = Boolean(text) && !window.__otterErr;
+            if (window.__otterErr) note = window.__otterErr;
+          } else if (mode === "js-input") {
+            var inp = document.querySelector("input");
+            var beforeIn = document.body ? document.body.innerText.trim() : "";
+            if (inp) {
+              inp.value = "Otter";
+              inp.dispatchEvent(new Event("input", { bubbles: true }));
+              var afterIn = document.body ? document.body.innerText.trim() : "";
+              ok = (afterIn !== beforeIn) || afterIn.indexOf("Otter") !== -1;
+            }
+          } else if (mode === "js-storage") {
+            var ops = window.__otterStorageOps || { set: 0, get: 0 };
+            var beforeSt = document.body ? document.body.innerText.trim() : "";
+            var actBtn = document.querySelector("button");
+            var actInp = document.querySelector("input");
+            if (actInp && !actInp.value) {
+              actInp.value = "Otter";
+              actInp.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+            if (actBtn) actBtn.click();
+            var afterSt = document.body ? document.body.innerText.trim() : "";
+            ok = ((ops.set > 0 || ops.get > 0) || (afterSt !== beforeSt)) && !window.__otterErr;
+            if (window.__otterErr) note = window.__otterErr;
           }
-          parent.postMessage({ token: ${JSON.stringify(token)}, changed: changed }, "*");
-        } catch (_) {
-          parent.postMessage({ token: ${JSON.stringify(token)}, changed: false }, "*");
+          parent.postMessage({ token: ${JSON.stringify(token)}, changed: ok, note: note }, "*");
+        } catch (err) {
+          parent.postMessage({ token: ${JSON.stringify(token)}, changed: false, note: err ? String(err.message || err) : "" }, "*");
         }
       });
     <\/script>`;
@@ -7989,7 +8574,10 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     };
     const timer = setTimeout(() => finish(null), 900);
     window.addEventListener("message", onMsg);
-    iframe.srcdoc = `${String(rawHtml || "")}\n${probeScript}`;
+    const htmlWithShim = mode === "js-storage"
+      ? `${storageShim}\n${String(rawHtml || "")}\n${probeScript}`
+      : `${String(rawHtml || "")}\n${probeScript}`;
+    iframe.srcdoc = htmlWithShim;
     document.body.appendChild(iframe);
   }
 
@@ -8002,12 +8590,32 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const checks = challenge.check(doc, rawHtml);
     renderA11yLinter(rawHtml);
     if (challenge.asyncCheck) {
-      verifyJsButtonInIframe(rawHtml, (changed) => {
+      const mode = challenge.asyncCheck === true ? "js-button" : challenge.asyncCheck;
+      verifySandboxChallengeInIframe(mode, rawHtml, (ok) => {
         const finalChecks = checks.slice();
-        if (changed === true) {
-          finalChecks.push({ ok: true, label: "Prueba en vivo (iframe sandbox): al hacer clic cambió o mostró texto." });
-        } else if (changed === false) {
-          finalChecks.push({ ok: false, label: "Prueba en vivo (iframe sandbox): al hacer clic en <button> no cambió el texto visible." });
+        const msgs = {
+          "js-button": {
+            ok: "Prueba en vivo (iframe sandbox): al hacer clic cambió o mostró texto.",
+            bad: "Prueba en vivo (iframe sandbox): al hacer clic en <button> no cambió el texto visible.",
+          },
+          "js-filter": {
+            ok: "Prueba en vivo (iframe sandbox): el script se ejecutó sin errores y mostró contenido.",
+            bad: "Prueba en vivo (iframe sandbox): no se detectó salida visible o hubo un error de JS.",
+          },
+          "js-input": {
+            ok: "Prueba en vivo (iframe sandbox): al disparar 'input' se actualizó el DOM.",
+            bad: "Prueba en vivo (iframe sandbox): al escribir en <input> no cambió el texto visible.",
+          },
+          "js-storage": {
+            ok: "Prueba en vivo (iframe sandbox): estado o localStorage simulado funcionó sin errores.",
+            bad: "Prueba en vivo (iframe sandbox): no se detectó uso de localStorage ni cambio en el DOM.",
+          },
+        };
+        const m = msgs[mode] || msgs["js-button"];
+        if (ok === true) {
+          finalChecks.push({ ok: true, label: m.ok });
+        } else if (ok === false) {
+          finalChecks.push({ ok: false, label: m.bad });
         } else {
           finalChecks.push({ ok: false, label: "Prueba en vivo (iframe sandbox): tiempo de espera agotado." });
         }
@@ -8016,6 +8624,140 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       return;
     }
     renderChallengeResults(challenge, checks);
+  }
+
+  function setupCssInspector() {
+    const panel = $("css-inspector-panel");
+    if (!panel) return;
+    const modeBtns = Array.from(panel.querySelectorAll(".css-insp-mode-btn"));
+    const displaySel = $("css-insp-display");
+    const justifySel = $("css-insp-justify");
+    const alignSel = $("css-insp-align");
+    const gridColsSel = $("css-insp-grid-cols");
+    const gapRange = $("css-insp-gap");
+    const padRange = $("css-insp-padding");
+    const radRange = $("css-insp-radius");
+    const gapVal = $("css-insp-gap-val");
+    const padVal = $("css-insp-padding-val");
+    const radVal = $("css-insp-radius-val");
+    const stage = $("css-insp-stage");
+    const preview = $("css-insp-preview");
+    const codeEl = $("css-insp-code");
+    const copyBtn = $("btn-css-insp-copy");
+    const insertBtn = $("btn-css-insp-insert");
+    const gridField = gridColsSel ? gridColsSel.closest(".css-insp-field") : null;
+    const layoutFields = Array.from(panel.querySelectorAll('[data-insp-group="layout"]'));
+
+    let mode = "flex";
+    let lastCss = "";
+
+    const update = () => {
+      const display = displaySel.value;
+      const justify = justifySel.value;
+      const align = alignSel.value;
+      const gridCols = gridColsSel.value;
+      const gap = `${gapRange.value}px`;
+      const pad = `${padRange.value}px`;
+      const rad = `${radRange.value}px`;
+
+      gapVal.textContent = gap;
+      padVal.textContent = pad;
+      radVal.textContent = rad;
+
+      const isGrid = display === "grid" || display === "inline-grid";
+      const isFlex = display === "flex" || display === "inline-flex";
+
+      stage.classList.toggle("mode-box", mode === "box");
+      if (gridField) gridField.classList.toggle("is-dim", !isGrid);
+      layoutFields.forEach((f) => f.classList.toggle("is-dim", !isFlex && !isGrid));
+
+      preview.style.display = display;
+      preview.style.justifyContent = (isFlex || isGrid) ? justify : "";
+      preview.style.alignItems = (isFlex || isGrid) ? align : "";
+      preview.style.gap = (isFlex || isGrid) ? gap : "";
+      preview.style.gridTemplateColumns = isGrid ? gridCols : "";
+      preview.style.padding = pad;
+      preview.style.borderRadius = rad;
+
+      const lines = [`.contenedor {`, `  display: ${display};`];
+      if (isGrid) lines.push(`  grid-template-columns: ${gridCols};`);
+      if (isFlex || isGrid) {
+        lines.push(`  justify-content: ${justify};`);
+        lines.push(`  align-items: ${align};`);
+        lines.push(`  gap: ${gap};`);
+      }
+      lines.push(`  padding: ${pad};`);
+      lines.push(`  border-radius: ${rad};`);
+      lines.push(`}`);
+      lastCss = lines.join("\n");
+      codeEl.textContent = lastCss;
+    };
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.getAttribute("data-css-mode") || "flex";
+        modeBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        if (mode === "flex") displaySel.value = "flex";
+        if (mode === "grid") displaySel.value = "grid";
+        if (mode === "box") displaySel.value = "block";
+        update();
+      });
+    });
+
+    [displaySel, justifySel, alignSel, gridColsSel, gapRange, padRange, radRange].forEach((el) => {
+      if (!el) return;
+      el.addEventListener("input", update);
+      el.addEventListener("change", update);
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const done = () => {
+          copyBtn.textContent = t("cssInspCopied");
+          copyBtn.classList.add("is-done");
+          setTimeout(() => {
+            copyBtn.textContent = t("cssInspCopy");
+            copyBtn.classList.remove("is-done");
+          }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastCss).then(done).catch(() => {
+            const ta = document.createElement("textarea");
+            ta.value = lastCss;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (_) {}
+            ta.remove();
+            done();
+          });
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = lastCss;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (_) {}
+          ta.remove();
+          done();
+        }
+      });
+    }
+
+    if (insertBtn) {
+      insertBtn.addEventListener("click", () => {
+        const editor = $("sandbox-editor");
+        if (!editor) return;
+        const snippet = `<style>\n${lastCss}\n</style>\n`;
+        insertAtCursor(editor, snippet);
+        insertBtn.textContent = t("cssInspInserted");
+        setTimeout(() => { insertBtn.textContent = t("cssInspInsert"); }, 1400);
+      });
+    }
+
+    update();
   }
 
   function setupSandbox() {
@@ -8056,6 +8798,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       });
     }
     renderA11yLinter(editor.value);
+    setupCssInspector();
   }
 
   function renderCheatsheetFilters() {

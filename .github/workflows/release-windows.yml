@@ -62,8 +62,43 @@ jobs:
         with:
           name: OtterHTML-windows
           path: dist/*
+      - name: Generar notas del release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, re
+
+          tag = os.environ.get("GITHUB_REF_NAME", "").strip()
+          tag_nov = tag.lstrip("v")
+          body = ""
+
+          if os.path.exists("CHANGELOG.md"):
+              text = open("CHANGELOG.md", encoding="utf-8").read()
+              pattern = re.compile(
+                  rf"^##\s+\[?v?{re.escape(tag_nov)}\]?.*?\n(.*?)(?=\n##\s+|\Z)",
+                  re.MULTILINE | re.DOTALL,
+              )
+              m = pattern.search(text)
+              if m:
+                  body = m.group(1).strip()
+
+          if not body:
+              body = (
+                  f"## OtterHTML {tag}\n\n"
+                  "Actualización disponible para Windows (ejecutable portable `OtterHTML.exe` "
+                  "e instalador NSIS firmado con Minisign)."
+              )
+          else:
+              body = f"## OtterHTML {tag}\n\n{body}"
+
+          with open("RELEASE_NOTES.md", "w", encoding="utf-8") as f:
+              f.write(body.rstrip() + "\n")
+          print(f"Generated RELEASE_NOTES.md for {tag} ({len(body)} chars)")
+          PY
       - name: Adjuntar al release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*
+          body_path: RELEASE_NOTES.md

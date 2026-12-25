@@ -68,7 +68,8 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 * **Vista Escritorio / Móvil (`375px`):** Alterna entre ancho completo y marco de teléfono tanto en `Laboratorio` como en `Paso 2 · Practica`.
 * **Autoguardado local, `Limpiar` y `Descargar .html ↓`:** Conserva tu trabajo en `localStorage` y exporta tu creación como un archivo `mi-pagina.html` real con imágenes embebidas.
 * **Plantillas guiadas exportables:** carga con un clic 4 plantillas listas (*Portfolio minimal*, *Landing de producto*, *Tabla responsive* y *Formulario de contacto*) y descárgalas como `.html` con `Blob`.
-* **Retos prácticos evaluados en el DOM:** 5 retos reales (tarjeta con `<article>`/`<h2>`/`aria-label`, formulario accesible, navegación semántica, botón interactivo con JS y tabla con `<thead>`/`<tbody>`) comprobados de forma segura con `DOMParser` e `<iframe sandbox="allow-scripts">`.
+* **Retos prácticos evaluados en el DOM:** 8 retos reales (tarjeta con `<article>`/`<h2>`/`aria-label`, formulario accesible, navegación semántica, botón interactivo con JS, tabla con `<thead>`/`<tbody>`, filtrado de array con `.filter()`, evento `input` con actualización en vivo del DOM y guardado/lectura de estado o `localStorage` simulado) comprobados de forma segura con `DOMParser` e `<iframe sandbox="allow-scripts">` + `postMessage`.
+* **Inspector CSS interactivo:** panel compacto en el laboratorio con modos `Flexbox`, `Grid` y `Box Model`, controles en vivo (`display`, `justify-content`, `align-items`, `gap`, `grid-template-columns`, `padding`, `border-radius`), vista previa con 4 cajas, código CSS generado en tiempo real y botones para copiar o insertar en el editor.
 * **Linter básico de accesibilidad en vivo:** avisa mientras editas o validas sobre `<img>` sin `alt`, `<button>` vacío sin `aria-label`, `<input>` sin `<label>` asociado y saltos de jerarquía de encabezados (`h1`→`h3`).
 
 ### 5. ✅ Validador Local de HTML, CSS y JS
