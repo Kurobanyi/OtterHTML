@@ -2,7 +2,7 @@
 
 Todos los cambios notables de **OtterHTML** se documentan en este archivo.
 
-## [Sin publicar]
+## [v1.7.0] - 2026-12-25
 
 ### Agregado
 - **Historial de simulacros con gráfica visual de evolución (`progress.sim_history`):** guarda automáticamente hasta los 20 simulacros más recientes (`{ fecha, ruta, ok, total, pct, seg }`) con validación estricta al cargar e importar respaldos (compatible con respaldos anteriores sin `sim_history`), acompañado de una mini gráfica de barras con umbral visual del `70%` (verde `>=70%` / acento `<70%`) y tabla compacta.

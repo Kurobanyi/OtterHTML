@@ -1,10 +1,10 @@
 <div align="center">
   <img src="static/img/otter-logo-square.jpg" alt="OtterHTML" width="160" height="160" />
-  <h1>OtterHTML v1.6</h1>
+  <h1>OtterHTML v1.7</h1>
   <p><strong>Aplicación de escritorio local para aprender HTML5, CSS3 y JavaScript desde cero, con lógica base, módulos guiados, validador integrado, laboratorio en vivo, temas visuales y autoactualizador</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-1.6.0-informational" alt="Version 1.6.0" />
+    <img src="https://img.shields.io/badge/Version-1.7.0-informational" alt="Version 1.7.0" />
     <img src="https://img.shields.io/badge/Tauri%20v2-Desktop-orange?logo=tauri&logoColor=white" alt="Tauri v2 Desktop" />
     <img src="https://img.shields.io/badge/HTML5-9%20M%C3%B3dulos-E34F26?logo=html5&logoColor=white" alt="HTML5 9 Módulos" />
     <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />
@@ -117,7 +117,7 @@ Para la ventana nativa y el autoactualizador firmado con Minisign, el proyecto *
 ## 🛠️ Uso y Compilación
 
 ### Usuarios (Windows 10/11)
-Descarga `OtterHTML.exe` (portable) o el instalador `OtterHTML_1.6.0_x64-setup.exe` desde [Releases](https://github.com/Kurobanyi/OtterHTML/releases) y ábrelo. Es una app de escritorio nativa con su propia ventana, sin navegador externo; el aprendizaje funciona sin conexión y solo consulta GitHub Releases para buscar actualizaciones firmadas con Minisign.
+Descarga `OtterHTML.exe` (portable) o el instalador `OtterHTML_1.7.0_x64-setup.exe` desde [Releases](https://github.com/Kurobanyi/OtterHTML/releases) y ábrelo. Es una app de escritorio nativa con su propia ventana, sin navegador externo; el aprendizaje funciona sin conexión y solo consulta GitHub Releases para buscar actualizaciones firmadas con Minisign.
 
 > **Aviso de SmartScreen:** al no contar con firma EV/OV comercial, Windows puede mostrar «Editor desconocido» al ejecutar el instalador. Verifica la integridad antes de abrirlo.
 
