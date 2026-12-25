@@ -19,7 +19,7 @@
 
 ## ⚡ ¿Qué es OtterHTML?
 
-**OtterHTML** es una aplicación educativa diseñada para principiantes que desean aprender **HTML5, CSS3 y JavaScript** paso a paso mediante una interfaz editorial cálida, clara y libre de distracciones.
+**OtterHTML** es una aplicación educativa para principiantes que quieren aprender **HTML5, CSS3 y JavaScript** paso a paso en una interfaz limpia y legible.
 
 Todo el aprendizaje funciona **sin conexión a internet**: no requiere servidores propios ni cuentas, y guarda tu progreso localmente mediante `localStorage`. La aplicación únicamente se conecta a **GitHub Releases** para buscar y descargar actualizaciones firmadas con Minisign.
 
@@ -79,7 +79,7 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 * **Banco de 310 preguntas únicas** (**110 HTML5**, **100 CSS3** y **100 JavaScript**) con rotación determinista por fecha local.
 * **Límite de 10 preguntas por día:** cada día del mes (`1–31`) recibe un bloque distinto de 10 preguntas (**0 repeticiones en todo el mes**), con opciones mezcladas automáticamente, explicación inmediata (`+10 XP` por acierto), bono diario (`+25 XP`) y racha de días.
 * **Saludo y perfil local (`¿Cómo te llamas?`):** solicita el nombre del usuario y permite elegir entre **30 iconos de usuario** (Guacamaya, León, Tigre, Panda, Zorro, Perezoso, Rana, Pingüino, Koala, Mono, Elefante, Jirafa, Búho, Conejo, Erizo, Mapache, Nutria, Ardilla, Gato, Perro, Tortuga, Oso, Cebra, Hipopótamo, Rinoceronte, Ciervo, Flamenco, Cocodrilo, Tucán y Delfín) en su primera visita —editable en cualquier momento desde la barra superior— para personalizar la interfaz y el reto diario en `localStorage`.
-* **Barra de progreso superior y timbre suave:** barra fija en la parte superior que muestra el avance general en todo momento (`completed/21`), acompañada de un timbre corto y agradable generado con **Web Audio API** (sin archivos de audio externos) al completar módulos o las 10 preguntas diarias, con botón de silencio (`🔊`/`🔇`).
+* **Barra de progreso superior y timbre suave:** barra fija en la parte superior que muestra el avance general en todo momento (`completed/21`), acompañada de un timbre corto generado con **Web Audio API** (sin archivos de audio externos) al completar módulos o las 10 preguntas diarias, con botón de silencio (`🔊`/`🔇`).
 
 ### 7. 📚 Comandos (38 Referencias)
 * **18 etiquetas de HTML5**, **10 propiedades de CSS3** y **10 conceptos clave de JavaScript** con buscador instantáneo, filtro jerárquico por lenguaje (`HTML5`, `CSS3`, `JavaScript`) + subcategorías y ejemplos listos para copiar.
