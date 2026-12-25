@@ -1983,6 +1983,40 @@ h3 {
   background: var(--teal-soft);
 }
 
+.lang-select {
+  height: 34px;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.lang-select:hover,
+.lang-select:focus-visible {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  outline: none;
+}
+
+.i18n-content-notice {
+  margin: 0.75rem 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.i18n-content-notice[hidden] {
+  display: none;
+}
+
 .update-banner {
   background: var(--teal-soft);
   border-bottom: 1px solid var(--teal);
@@ -2396,6 +2430,10 @@ h3 {
         if (_p.theme === "dark" || _p.theme === "blue" || _p.theme === "light") {
           document.documentElement.dataset.theme = _p.theme;
         }
+        var _l = localStorage.getItem("otter_html_lang_v1");
+        if (_l && ["es","en","pt","fr","de","it","ja","zh","lt","hi"].indexOf(_l) !== -1) {
+          document.documentElement.lang = _l;
+        }
       } catch (_) {}
     </script>
     <header class="site-header">
@@ -2438,6 +2476,18 @@ h3 {
           <span class="module-counter" id="modules-done-display">0/21</span>
           <button type="button" class="sound-btn" id="btn-toggle-sound" aria-label="Activar o desactivar sonido" aria-pressed="true" title="Sonido activado">🔊</button>
           <button type="button" class="theme-btn" id="btn-toggle-theme" aria-label="Cambiar tema visual" title="Tema: Claro">☀️</button>
+          <select id="lang-select" class="lang-select" aria-label="Idioma de la interfaz" title="Idioma">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="lt">Lietuvių</option>
+            <option value="hi">हिन्दी</option>
+          </select>
         </div>
       </div>
       <div class="top-progress-track" id="top-progress-track" role="progressbar" aria-label="Progreso general del curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Progreso general: 0/21 módulos (0%)">
@@ -2558,6 +2608,7 @@ JS   → Cerebro (qué hace)</code></pre>
               <button type="button" class="track-btn" data-track="js">JavaScript (6)</button>
             </div>
           </div>
+          <p id="modules-lang-notice" class="i18n-content-notice" role="note" hidden></p>
           <div id="track-cert-banner" class="cert-banner" hidden aria-live="polite"></div>
           <div class="modules-grid" id="modules-grid"></div>
         </section>
@@ -2726,6 +2777,7 @@ JS   → Cerebro (qué hace)</code></pre>
             automáticamente cada día para no repetirse en todo el mes.
           </p>
         </div>
+        <p id="daily-lang-notice" class="i18n-content-notice" role="note" hidden></p>
 
         <div class="daily-stats-row">
           <span class="daily-chip teal" id="daily-progress-chip">0/10 hoy</span>
@@ -2976,6 +3028,2098 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
   "use strict";
 
   const STORAGE_KEY = "otter_html_local_progress_v1";
+  const LANG_STORAGE_KEY = "otter_html_lang_v1";
+  const SUPPORTED_LANGS = ["es", "en", "pt", "fr", "de", "it", "ja", "zh", "lt", "hi"];
+  const OTTER_I18N = {
+    es: {
+      pageTitle: "OtterHTML — Aprende HTML5, CSS3 y JavaScript paso a paso",
+      brandSubtitle: "Cuaderno de práctica",
+      navAria: "Navegación principal",
+      navHome: "Ruta",
+      navDaily: "Reto diario",
+      navSandbox: "Laboratorio",
+      navCheat: "Comandos",
+      userNameDefault: "Tu nombre",
+      userHello: "Hola, {name}",
+      editNameTitle: "Cambiar tu nombre y avatar",
+      progressSummaryAria: "Tu progreso",
+      soundAria: "Activar o desactivar sonido",
+      soundOnTitle: "Sonido activado (clic para silenciar)",
+      soundOffTitle: "Sonido silenciado (clic para activar)",
+      themeLight: "Claro",
+      themeDark: "Oscuro",
+      themeBlue: "Descanso azul",
+      themeTitle: "Tema: {label} (clic para cambiar a {next})",
+      themeAriaState: "Tema actual: {label}. Cambiar a {next}",
+      langAria: "Idioma de la interfaz",
+      langTitle: "Idioma",
+      topProgressAria: "Progreso general del curso",
+      topProgressTitle: "Progreso general: {done}/{total} módulos ({pct}%)",
+      updateBannerDefault: "Hay una nueva versión de OtterHTML disponible.",
+      updateNow: "Actualizar ahora",
+      updateLater: "Más tarde",
+      checkingUpdates: "Buscando…",
+      checkUpdates: "Buscar actualizaciones",
+      updateDesktopOnly: "El autoactualizador solo está disponible en la app de escritorio.",
+      updateAvailable: "Nueva versión disponible: OtterHTML v{version}{note}",
+      updateLatest: "Ya tienes la última versión de OtterHTML instalada.",
+      updateError: "No se pudo comprobar actualizaciones (¿sin conexión?). {msg}",
+      greetingNamed: "¡Hola, {name}! · 100% local y sin internet",
+      greetingDefault: "Edición para principiantes · 100% local y sin internet",
+      heroTitle: "Aprende HTML, CSS y JavaScript sin miedo.",
+      heroLead: "Cada módulo sigue dos pasos sencillos: primero aprendes con analogías del día a día y luego practicas en un editor en vivo revisado al instante en tu propio equipo, sin internet ni API.",
+      btnStartModule1: "Empezar Módulo 1",
+      btnContinueModule: "Continuar: Módulo {order}",
+      btnReviewModule1: "Repasar Módulo 1",
+      btnOpenDailyHero: "Reto diario (10 hoy)",
+      btnOpenSandbox: "Laboratorio libre",
+      journeyAria: "Avance general",
+      journeyLabel: "Tu progreso en el río",
+      journeyPercent: "{pct}% completado",
+      logicEyebrow: "Paso 0 · Antes de memorizar etiquetas",
+      logicTitle: "La lógica detrás de HTML",
+      logicSubtitle: "Si entiendes estas tres ideas, todo el resto (etiquetas, CSS y JavaScript) encaja solo.",
+      logicStep1: "1 · Estructura en árbol",
+      logicCard1Title: "Cajas dentro de cajas (DOM)",
+      logicCard1Body: "El navegador no lee «texto suelto»: convierte tus etiquetas en un árbol de padres e hijos. Si abres una caja dentro de otra, ciérrala en orden inverso.",
+      logicStep2: "2 · Significado",
+      logicCard2Title: "Primero qué es, luego cómo se ve",
+      logicCard2Body: "HTML describe el propósito (título, lista, enlace, formulario). Así los lectores de pantalla, buscadores y tu propio código entienden la página.",
+      logicStep3: "3 · Tres capas separadas",
+      logicCard3Title: "HTML + CSS + JavaScript",
+      logicCard3Body: "Cada tecnología resuelve un problema distinto: HTML da la estructura, CSS decide los colores y el espacio, y JS responde a lo que hace el usuario.",
+      logicFlowLabel: "Así lo lee el navegador:",
+      logicPill1: "1. Lee tu archivo",
+      logicPill2: "2. Arma el árbol DOM",
+      logicPill3: "3. Aplica CSS",
+      logicPill4: "4. Ejecuta JavaScript",
+      modulesHeading: "Los 21 módulos: HTML5, CSS3 y JavaScript",
+      modulesSub: "Puedes ir en orden o filtrar por pista. Primero aprendes con analogías, luego practicas en vivo.",
+      trackFilterAria: "Filtrar módulos por tema",
+      trackAll: "Todos (21)",
+      trackHtml: "HTML5 (9)",
+      trackCss: "CSS3 (6)",
+      trackJs: "JavaScript (6)",
+      contentNoticeModules: "",
+      contentNoticeDaily: "",
+      certCompletedTitle: "¡Ruta completada!",
+      certCompletedDesc: "Descarga tu constancia de estudio personal en formato HTML imprimible.",
+      certDownload: "Descargar constancia",
+      certDownloadTrack: "Descargar constancia ({track})",
+      btnBackHome: "← Volver a la ruta",
+      tabLearn: "Aprende",
+      tabPractice: "Practica",
+      analogyHeading: "Analogía rápida de Oli",
+      mistakeHeading: "¡Ojo! Error muy común de principiantes",
+      compareBad: "Evítalo",
+      compareGood: "Hazlo así",
+      quizHeading: "Chequeo rápido antes de practicar",
+      readyPractice: "¿Listo para mancharte las manos con código real?",
+      btnGoPractice: "Ir a la práctica →",
+      practiceGoalTitle: "Reto práctico",
+      editorPaneTitle: "Editor HTML · CSS · JS",
+      btnResetStarter: "Reiniciar",
+      btnResetStarterTitle: "Restaurar código inicial",
+      btnCheckCode: "Revisar mi código ✓",
+      btnShowHint: "Dame una pista",
+      btnShowSolution: "Ver solución",
+      previewPaneTitle: "Vista previa en vivo",
+      vpDesktop: "Escritorio",
+      vpMobile: "Móvil",
+      dailyEyebrow: "10 preguntas nuevas cada día · 310 en total",
+      dailyTitleDefault: "Preguntas rápidas del día",
+      dailyTitleNamed: "Preguntas rápidas de {name}",
+      dailySubtitle: "Responde tus 10 preguntas de hoy sobre HTML5, CSS3 y JavaScript. Las preguntas rotan automáticamente cada día para no repetirse en todo el mes.",
+      dailyProgressToday: "{done}/10 hoy",
+      dailyDayOf: "Día {day} de 31",
+      dailyStreakOne: "Racha: {n} día",
+      dailyStreakMany: "Racha: {n} días",
+      dailyBankCount: "{n} preguntas",
+      btnReview: "Repasar ({n})",
+      btnNotesOpen: "Notas / Marcadas ({n})",
+      examTrackLabel: "Ruta del simulacro",
+      examTrackAll: "Ruta: Todas",
+      examTrackHtml: "Ruta: HTML",
+      examTrackCss: "Ruta: CSS",
+      examTrackJs: "Ruta: JS",
+      btnExamStart: "Simulacro (20 preguntas · 15 min)",
+      btnExamFinish: "Finalizar simulacro",
+      btnExamExit: "← Volver al reto diario",
+      dailyProgressAria: "Avance del reto diario",
+      dailyDotsAria: "Preguntas de hoy",
+      btnStarOff: "☆ Marcar",
+      btnStarOn: "★ Marcada",
+      btnStarTitle: "Marcar pregunta con estrella",
+      btnNote: "Nota",
+      btnNoteSaved: "Nota ✓",
+      btnNoteTitle: "Guardar una nota breve",
+      dailyQCounter: "Pregunta {i} de {n}",
+      reviewQCounter: "Repaso {i} de {n}",
+      btnRepasoExit: "← Volver al reto diario",
+      noteEditorLabel: "Tu nota personal para esta pregunta:",
+      noteEditorPlaceholder: "Escribe un recordatorio o truco para recordar esta respuesta...",
+      btnNoteDelete: "Borrar nota",
+      btnNoteCancel: "Cancelar",
+      btnNoteSave: "Guardar nota",
+      btnPrev: "← Anterior",
+      btnNext: "Siguiente →",
+      reportLinkText: "Reportar error en esta pregunta",
+      reportLinkTitle: "Abre un reporte pre-rellenado en GitHub Issues (requiere cuenta de GitHub)",
+      weakPointsTitle: "Puntos débiles por tema",
+      weakPointsSub: "Basado únicamente en tus respuestas del Reto Diario",
+      weakPointsNotEnough: "Aún sin datos suficientes",
+      examAnswered: "{done}/{total} respondidas",
+      examLabel: "Simulacro: {track}",
+      sandboxEyebrow: "Sin reglas, solo creatividad",
+      sandboxTitle: "Laboratorio libre",
+      sandboxSub: "Experimenta libremente con HTML5, CSS3 y JavaScript. Cuando quieras, revisa al instante tus etiquetas, llaves CSS, código JS y accesibilidad.",
+      templatesHeading: "Plantillas guiadas",
+      templatePortfolio: "Portfolio minimal",
+      templateLanding: "Landing de producto",
+      templateTable: "Tabla responsive",
+      templateContact: "Formulario de contacto",
+      btnLoadTemplate: "Cargar plantilla",
+      challengesHeading: "Retos prácticos",
+      btnCheckChallenge: "Comprobar reto",
+      sandboxEditorTitle: "Tu archivo index.html",
+      btnClear: "Limpiar",
+      btnClearTitle: "Vaciar el editor",
+      btnLoadExample: "Cargar ejemplo",
+      btnValidateCode: "Validar código",
+      btnDownloadHtml: "Descargar .html ↓",
+      a11yClean: "✓ Accesibilidad básica: sin avisos",
+      a11yWarnOne: "⚠ Accesibilidad básica (1 aviso)",
+      a11yWarnMany: "⚠ Accesibilidad básica ({n} avisos)",
+      cheatEyebrow: "Referencia de bolsillo",
+      cheatTitle: "Comandos: HTML5, CSS3 y JS",
+      cheatSub: "Busca cualquier etiqueta HTML o propiedad CSS, o filtra por categoría.",
+      cheatSearchLabel: "Buscar etiqueta HTML o propiedad CSS",
+      cheatSearchPlaceholder: "Buscar etiqueta, CSS o JS (ej: flex, const, click, form...)",
+      nameModalTitle: "¡Hola! ¿Cómo te llamas?",
+      nameModalSub: "Elige tu icono y escribe tu nombre para guardar tu avance en este dispositivo.",
+      nameModalPlaceholder: "Escribe tu nombre aquí...",
+      avatarPickerLabel: "Elige tu avatar:",
+      nameModalSave: "Guardar mi nombre",
+      nameModalSkip: "Ahora no",
+      notesModalTitle: "Notas y preguntas marcadas",
+      notesModalSub: "Tus recordatorios personales guardados localmente en este dispositivo.",
+      btnCloseNotes: "Cerrar",
+      footerText: "OtterHTML · Aplicación 100% local y sin conexión para aprender HTML5, CSS3 y JavaScript paso a paso.",
+      btnExport: "Exportar progreso",
+      btnImport: "Importar progreso",
+      btnResetAll: "Reiniciar mi progreso",
+      importTooBig: "El archivo supera el tamaño máximo permitido (10 MB). No se modificó tu progreso.",
+      importReadError: "No se pudo leer el archivo seleccionado. No se modificó tu progreso.",
+      importInvalidJson: "El archivo está dañado o no es un JSON válido. No se modificó tu progreso.",
+      importErrorPrefix: "No se pudo importar el progreso: {msg} No se modificó tu progreso actual.",
+      importConfirm: "¿Reemplazar tu progreso actual con el del archivo?\n\nApp: OtterHTML\nXP en el archivo: {xp} XP\nMódulos completados: {mods}",
+      importSaveError: "No se pudo guardar el progreso en el almacenamiento local.",
+      resetConfirm: "¿Seguro que quieres borrar todo tu progreso y XP local?"
+    },
+    en: {
+      pageTitle: "OtterHTML — Learn HTML5, CSS3 and JavaScript step by step",
+      brandSubtitle: "Practice notebook",
+      navAria: "Main navigation",
+      navHome: "Path",
+      navDaily: "Daily challenge",
+      navSandbox: "Sandbox",
+      navCheat: "Reference",
+      userNameDefault: "Your name",
+      userHello: "Hi, {name}",
+      editNameTitle: "Change your name and avatar",
+      progressSummaryAria: "Your progress",
+      soundAria: "Toggle sound",
+      soundOnTitle: "Sound on (click to mute)",
+      soundOffTitle: "Sound muted (click to enable)",
+      themeLight: "Light",
+      themeDark: "Dark",
+      themeBlue: "Blue comfort",
+      themeTitle: "Theme: {label} (click to switch to {next})",
+      themeAriaState: "Current theme: {label}. Switch to {next}",
+      langAria: "Interface language",
+      langTitle: "Language",
+      topProgressAria: "Overall course progress",
+      topProgressTitle: "Overall progress: {done}/{total} modules ({pct}%)",
+      updateBannerDefault: "A new version of OtterHTML is available.",
+      updateNow: "Update now",
+      updateLater: "Later",
+      checkingUpdates: "Checking…",
+      checkUpdates: "Check for updates",
+      updateDesktopOnly: "The auto-updater is only available in the desktop app.",
+      updateAvailable: "New version available: OtterHTML v{version}{note}",
+      updateLatest: "You already have the latest version of OtterHTML installed.",
+      updateError: "Could not check for updates (offline?). {msg}",
+      greetingNamed: "Hi, {name}! · 100% local & offline",
+      greetingDefault: "Beginner edition · 100% local & offline",
+      heroTitle: "Learn HTML, CSS and JavaScript without fear.",
+      heroLead: "Each module follows two simple steps: first learn with everyday analogies, then practice in a live editor checked instantly on your own device, with no internet or API.",
+      btnStartModule1: "Start Module 1",
+      btnContinueModule: "Continue: Module {order}",
+      btnReviewModule1: "Review Module 1",
+      btnOpenDailyHero: "Daily challenge (10 today)",
+      btnOpenSandbox: "Free sandbox",
+      journeyAria: "Overall progress",
+      journeyLabel: "Your progress down the river",
+      journeyPercent: "{pct}% completed",
+      logicEyebrow: "Step 0 · Before memorizing tags",
+      logicTitle: "The logic behind HTML",
+      logicSubtitle: "If you grasp these three ideas, everything else (tags, CSS and JavaScript) clicks into place.",
+      logicStep1: "1 · Tree structure",
+      logicCard1Title: "Boxes inside boxes (DOM)",
+      logicCard1Body: "The browser does not read plain text: it turns your tags into a parent-child tree. Close nested boxes in reverse order.",
+      logicStep2: "2 · Meaning",
+      logicCard2Title: "What it is first, how it looks second",
+      logicCard2Body: "HTML describes purpose (heading, list, link, form) so screen readers, search engines and your own code understand the page.",
+      logicStep3: "3 · Three separate layers",
+      logicCard3Title: "HTML + CSS + JavaScript",
+      logicCard3Body: "Each technology solves a different problem: HTML builds structure, CSS controls colors and layout, and JS responds to users.",
+      logicFlowLabel: "How the browser reads it:",
+      logicPill1: "1. Reads your file",
+      logicPill2: "2. Builds the DOM tree",
+      logicPill3: "3. Applies CSS",
+      logicPill4: "4. Runs JavaScript",
+      modulesHeading: "All 21 modules: HTML5, CSS3 and JavaScript",
+      modulesSub: "Go in order or filter by track. Learn with analogies first, then practice live.",
+      trackFilterAria: "Filter modules by topic",
+      trackAll: "All (21)",
+      trackHtml: "HTML5 (9)",
+      trackCss: "CSS3 (6)",
+      trackJs: "JavaScript (6)",
+      contentNoticeModules: "Note: the interface is translated into English, while educational module content and questions are currently in Spanish.",
+      contentNoticeDaily: "Note: the interface is translated into English, while the quiz questions and explanations are currently in Spanish.",
+      certCompletedTitle: "Track completed!",
+      certCompletedDesc: "Download your personal study record as a printable HTML file.",
+      certDownload: "Download certificate",
+      certDownloadTrack: "Download certificate ({track})",
+      btnBackHome: "← Back to path",
+      tabLearn: "Learn",
+      tabPractice: "Practice",
+      analogyHeading: "Oli's quick analogy",
+      mistakeHeading: "Watch out! Common beginner mistake",
+      compareBad: "Avoid this",
+      compareGood: "Do this",
+      quizHeading: "Quick check before practicing",
+      readyPractice: "Ready to get your hands dirty with real code?",
+      btnGoPractice: "Go to practice →",
+      practiceGoalTitle: "Practice challenge",
+      editorPaneTitle: "HTML · CSS · JS Editor",
+      btnResetStarter: "Reset",
+      btnResetStarterTitle: "Restore starter code",
+      btnCheckCode: "Check my code ✓",
+      btnShowHint: "Give me a hint",
+      btnShowSolution: "Show solution",
+      previewPaneTitle: "Live preview",
+      vpDesktop: "Desktop",
+      vpMobile: "Mobile",
+      dailyEyebrow: "10 new questions every day · 310 total",
+      dailyTitleDefault: "Daily quick questions",
+      dailyTitleNamed: "{name}'s quick questions",
+      dailySubtitle: "Answer your 10 questions today about HTML5, CSS3 and JavaScript. Questions rotate automatically each day with no repeats all month.",
+      dailyProgressToday: "{done}/10 today",
+      dailyDayOf: "Day {day} of 31",
+      dailyStreakOne: "Streak: {n} day",
+      dailyStreakMany: "Streak: {n} days",
+      dailyBankCount: "{n} questions",
+      btnReview: "Review ({n})",
+      btnNotesOpen: "Notes / Starred ({n})",
+      examTrackLabel: "Mock exam track",
+      examTrackAll: "Track: All",
+      examTrackHtml: "Track: HTML",
+      examTrackCss: "Track: CSS",
+      examTrackJs: "Track: JS",
+      btnExamStart: "Mock exam (20 questions · 15 min)",
+      btnExamFinish: "Finish exam",
+      btnExamExit: "← Back to daily challenge",
+      dailyProgressAria: "Daily challenge progress",
+      dailyDotsAria: "Today's questions",
+      btnStarOff: "☆ Star",
+      btnStarOn: "★ Starred",
+      btnStarTitle: "Star this question",
+      btnNote: "Note",
+      btnNoteSaved: "Note ✓",
+      btnNoteTitle: "Save a short note",
+      dailyQCounter: "Question {i} of {n}",
+      reviewQCounter: "Review {i} of {n}",
+      btnRepasoExit: "← Back to daily challenge",
+      noteEditorLabel: "Your personal note for this question:",
+      noteEditorPlaceholder: "Write a reminder or trick to remember this answer...",
+      btnNoteDelete: "Delete note",
+      btnNoteCancel: "Cancel",
+      btnNoteSave: "Save note",
+      btnPrev: "← Previous",
+      btnNext: "Next →",
+      reportLinkText: "Report an issue with this question",
+      reportLinkTitle: "Opens a pre-filled report on GitHub Issues (GitHub account required)",
+      weakPointsTitle: "Weak spots by topic",
+      weakPointsSub: "Based only on your Daily Challenge answers",
+      weakPointsNotEnough: "Not enough data yet",
+      examAnswered: "{done}/{total} answered",
+      examLabel: "Mock exam: {track}",
+      sandboxEyebrow: "No rules, just creativity",
+      sandboxTitle: "Free sandbox",
+      sandboxSub: "Experiment freely with HTML5, CSS3 and JavaScript. Check your tags, CSS braces, JS code and accessibility anytime.",
+      templatesHeading: "Guided templates",
+      templatePortfolio: "Minimal portfolio",
+      templateLanding: "Product landing",
+      templateTable: "Responsive table",
+      templateContact: "Contact form",
+      btnLoadTemplate: "Load template",
+      challengesHeading: "Hands-on challenges",
+      btnCheckChallenge: "Check challenge",
+      sandboxEditorTitle: "Your index.html file",
+      btnClear: "Clear",
+      btnClearTitle: "Empty the editor",
+      btnLoadExample: "Load example",
+      btnValidateCode: "Validate code",
+      btnDownloadHtml: "Download .html ↓",
+      a11yClean: "✓ Basic accessibility: no warnings",
+      a11yWarnOne: "⚠ Basic accessibility (1 warning)",
+      a11yWarnMany: "⚠ Basic accessibility ({n} warnings)",
+      cheatEyebrow: "Pocket reference",
+      cheatTitle: "Commands: HTML5, CSS3 and JS",
+      cheatSub: "Search any HTML tag or CSS property, or filter by category.",
+      cheatSearchLabel: "Search HTML tag or CSS property",
+      cheatSearchPlaceholder: "Search tag, CSS or JS (e.g. flex, const, click, form...)",
+      nameModalTitle: "Hi! What's your name?",
+      nameModalSub: "Choose an avatar and enter your name to save progress on this device.",
+      nameModalPlaceholder: "Type your name here...",
+      avatarPickerLabel: "Choose your avatar:",
+      nameModalSave: "Save my name",
+      nameModalSkip: "Not now",
+      notesModalTitle: "Notes and starred questions",
+      notesModalSub: "Your personal reminders stored locally on this device.",
+      btnCloseNotes: "Close",
+      footerText: "OtterHTML · 100% local, offline desktop app to learn HTML5, CSS3 and JavaScript step by step.",
+      btnExport: "Export progress",
+      btnImport: "Import progress",
+      btnResetAll: "Reset my progress",
+      importTooBig: "The file exceeds the maximum allowed size (10 MB). Your progress was not changed.",
+      importReadError: "Could not read the selected file. Your progress was not changed.",
+      importInvalidJson: "The file is corrupted or not valid JSON. Your progress was not changed.",
+      importErrorPrefix: "Could not import progress: {msg} Your current progress was not changed.",
+      importConfirm: "Replace your current progress with the file?\n\nApp: OtterHTML\nXP in file: {xp} XP\nCompleted modules: {mods}",
+      importSaveError: "Could not save progress to local storage.",
+      resetConfirm: "Are you sure you want to erase all your local progress and XP?"
+    },
+    pt: {
+      pageTitle: "OtterHTML — Aprenda HTML5, CSS3 e JavaScript passo a passo",
+      brandSubtitle: "Caderno de prática",
+      navAria: "Navegação principal",
+      navHome: "Trilha",
+      navDaily: "Desafio diário",
+      navSandbox: "Laboratório",
+      navCheat: "Comandos",
+      userNameDefault: "Seu nome",
+      userHello: "Olá, {name}",
+      editNameTitle: "Alterar nome e avatar",
+      progressSummaryAria: "Seu progresso",
+      soundAria: "Ativar ou desativar som",
+      soundOnTitle: "Som ativado (clique para silenciar)",
+      soundOffTitle: "Som silenciado (clique para ativar)",
+      themeLight: "Claro",
+      themeDark: "Escuro",
+      themeBlue: "Conforto azul",
+      themeTitle: "Tema: {label} (clique para mudar para {next})",
+      themeAriaState: "Tema atual: {label}. Mudar para {next}",
+      langAria: "Idioma da interface",
+      langTitle: "Idioma",
+      topProgressAria: "Progresso geral do curso",
+      topProgressTitle: "Progresso geral: {done}/{total} módulos ({pct}%)",
+      updateBannerDefault: "Uma nova versão do OtterHTML está disponível.",
+      updateNow: "Atualizar agora",
+      updateLater: "Mais tarde",
+      checkingUpdates: "Verificando…",
+      checkUpdates: "Buscar atualizações",
+      updateDesktopOnly: "O atualizador automático só está disponível no app desktop.",
+      updateAvailable: "Nova versão disponível: OtterHTML v{version}{note}",
+      updateLatest: "Você já tem a versão mais recente do OtterHTML.",
+      updateError: "Não foi possível verificar atualizações (offline?). {msg}",
+      greetingNamed: "Olá, {name}! · 100% local e offline",
+      greetingDefault: "Edição para iniciantes · 100% local e offline",
+      heroTitle: "Aprenda HTML, CSS e JavaScript sem medo.",
+      heroLead: "Cada módulo tem dois passos simples: primeiro você aprende com analogias do dia a dia e depois pratica em um editor ao vivo verificado no próprio dispositivo, sem internet nem API.",
+      btnStartModule1: "Começar Módulo 1",
+      btnContinueModule: "Continuar: Módulo {order}",
+      btnReviewModule1: "Revisar Módulo 1",
+      btnOpenDailyHero: "Desafio diário (10 hoje)",
+      btnOpenSandbox: "Laboratório livre",
+      journeyAria: "Progresso geral",
+      journeyLabel: "Seu progresso no rio",
+      journeyPercent: "{pct}% concluído",
+      logicEyebrow: "Passo 0 · Antes de decorar tags",
+      logicTitle: "A lógica por trás do HTML",
+      logicSubtitle: "Ao entender estas três ideias, todo o resto (tags, CSS e JavaScript) faz sentido.",
+      logicStep1: "1 · Estrutura em árvore",
+      logicCard1Title: "Caixas dentro de caixas (DOM)",
+      logicCard1Body: "O navegador transforma suas tags em uma árvore de pais e filhos. Feche as caixas na ordem inversa.",
+      logicStep2: "2 · Significado",
+      logicCard2Title: "Primeiro o que é, depois como aparece",
+      logicCard2Body: "O HTML descreve o propósito (título, lista, link, formulário) para leitores de tela, buscadores e seu código.",
+      logicStep3: "3 · Três camadas separadas",
+      logicCard3Title: "HTML + CSS + JavaScript",
+      logicCard3Body: "HTML dá a estrutura, CSS define cores e espaço, e JS responde às ações do usuário.",
+      logicFlowLabel: "Como o navegador lê:",
+      logicPill1: "1. Lê o arquivo",
+      logicPill2: "2. Monta a árvore DOM",
+      logicPill3: "3. Aplica o CSS",
+      logicPill4: "4. Executa o JavaScript",
+      modulesHeading: "Os 21 módulos: HTML5, CSS3 e JavaScript",
+      modulesSub: "Siga em ordem ou filtre por trilha. Aprenda com analogias e depois pratique ao vivo.",
+      trackFilterAria: "Filtrar módulos por tema",
+      trackAll: "Todos (21)",
+      trackHtml: "HTML5 (9)",
+      trackCss: "CSS3 (6)",
+      trackJs: "JavaScript (6)",
+      contentNoticeModules: "Nota: a interface está traduzida para português, enquanto o conteúdo educativo dos módulos e as perguntas estão em espanhol.",
+      contentNoticeDaily: "Nota: a interface está traduzida para português, enquanto as perguntas e explicações estão em espanhol.",
+      certCompletedTitle: "Trilha concluída!",
+      certCompletedDesc: "Baixe seu comprovante pessoal de estudo em HTML imprimível.",
+      certDownload: "Baixar comprovante",
+      certDownloadTrack: "Baixar comprovante ({track})",
+      btnBackHome: "← Voltar à trilha",
+      tabLearn: "Aprender",
+      tabPractice: "Praticar",
+      analogyHeading: "Analogia rápida do Oli",
+      mistakeHeading: "Atenção! Erro comum de iniciantes",
+      compareBad: "Evite",
+      compareGood: "Faça assim",
+      quizHeading: "Checagem rápida antes de praticar",
+      readyPractice: "Pronto para colocar a mão no código real?",
+      btnGoPractice: "Ir para a prática →",
+      practiceGoalTitle: "Desafio prático",
+      editorPaneTitle: "Editor HTML · CSS · JS",
+      btnResetStarter: "Reiniciar",
+      btnResetStarterTitle: "Restaurar código inicial",
+      btnCheckCode: "Verificar meu código ✓",
+      btnShowHint: "Dar uma dica",
+      btnShowSolution: "Ver solução",
+      previewPaneTitle: "Prévia ao vivo",
+      vpDesktop: "Desktop",
+      vpMobile: "Celular",
+      dailyEyebrow: "10 novas perguntas por dia · 310 no total",
+      dailyTitleDefault: "Perguntas rápidas do dia",
+      dailyTitleNamed: "Perguntas rápidas de {name}",
+      dailySubtitle: "Responda às 10 perguntas de hoje sobre HTML5, CSS3 e JavaScript. Elas mudam diariamente sem repetições no mês.",
+      dailyProgressToday: "{done}/10 hoje",
+      dailyDayOf: "Dia {day} de 31",
+      dailyStreakOne: "Sequência: {n} dia",
+      dailyStreakMany: "Sequência: {n} dias",
+      dailyBankCount: "{n} perguntas",
+      btnReview: "Revisar ({n})",
+      btnNotesOpen: "Notas / Marcadas ({n})",
+      examTrackLabel: "Trilha do simulado",
+      examTrackAll: "Trilha: Todas",
+      examTrackHtml: "Trilha: HTML",
+      examTrackCss: "Trilha: CSS",
+      examTrackJs: "Trilha: JS",
+      btnExamStart: "Simulado (20 perguntas · 15 min)",
+      btnExamFinish: "Finalizar simulado",
+      btnExamExit: "← Voltar ao desafio diário",
+      dailyProgressAria: "Progresso do desafio diário",
+      dailyDotsAria: "Perguntas de hoje",
+      btnStarOff: "☆ Marcar",
+      btnStarOn: "★ Marcada",
+      btnStarTitle: "Marcar pergunta com estrela",
+      btnNote: "Nota",
+      btnNoteSaved: "Nota ✓",
+      btnNoteTitle: "Salvar uma nota curta",
+      dailyQCounter: "Pergunta {i} de {n}",
+      reviewQCounter: "Revisão {i} de {n}",
+      btnRepasoExit: "← Voltar ao desafio diário",
+      noteEditorLabel: "Sua nota pessoal para esta pergunta:",
+      noteEditorPlaceholder: "Escreva um lembrete ou dica para lembrar esta resposta...",
+      btnNoteDelete: "Excluir nota",
+      btnNoteCancel: "Cancelar",
+      btnNoteSave: "Salvar nota",
+      btnPrev: "← Anterior",
+      btnNext: "Próxima →",
+      reportLinkText: "Reportar erro nesta pergunta",
+      reportLinkTitle: "Abre um relato preenchido no GitHub Issues (requer conta GitHub)",
+      weakPointsTitle: "Pontos fracos por tema",
+      weakPointsSub: "Baseado apenas nas respostas do Desafio Diário",
+      weakPointsNotEnough: "Dados insuficientes ainda",
+      examAnswered: "{done}/{total} respondidas",
+      examLabel: "Simulado: {track}",
+      sandboxEyebrow: "Sem regras, só criatividade",
+      sandboxTitle: "Laboratório livre",
+      sandboxSub: "Experimente HTML5, CSS3 e JavaScript livremente e valide tags, chaves CSS, JS e acessibilidade quando quiser.",
+      templatesHeading: "Modelos guiados",
+      templatePortfolio: "Portfólio minimal",
+      templateLanding: "Landing de produto",
+      templateTable: "Tabela responsiva",
+      templateContact: "Formulário de contato",
+      btnLoadTemplate: "Carregar modelo",
+      challengesHeading: "Desafios práticos",
+      btnCheckChallenge: "Verificar desafio",
+      sandboxEditorTitle: "Seu arquivo index.html",
+      btnClear: "Limpar",
+      btnClearTitle: "Esvaziar editor",
+      btnLoadExample: "Carregar exemplo",
+      btnValidateCode: "Validar código",
+      btnDownloadHtml: "Baixar .html ↓",
+      a11yClean: "✓ Acessibilidade básica: sem avisos",
+      a11yWarnOne: "⚠ Acessibilidade básica (1 aviso)",
+      a11yWarnMany: "⚠ Acessibilidade básica ({n} avisos)",
+      cheatEyebrow: "Referência de bolso",
+      cheatTitle: "Comandos: HTML5, CSS3 e JS",
+      cheatSub: "Busque qualquer tag HTML ou propriedade CSS, ou filtre por categoria.",
+      cheatSearchLabel: "Buscar tag HTML ou propriedade CSS",
+      cheatSearchPlaceholder: "Buscar tag, CSS ou JS (ex: flex, const, click, form...)",
+      nameModalTitle: "Olá! Qual é o seu nome?",
+      nameModalSub: "Escolha um ícone e digite seu nome para salvar o progresso neste dispositivo.",
+      nameModalPlaceholder: "Digite seu nome aqui...",
+      avatarPickerLabel: "Escolha seu avatar:",
+      nameModalSave: "Salvar meu nome",
+      nameModalSkip: "Agora não",
+      notesModalTitle: "Notas e perguntas marcadas",
+      notesModalSub: "Seus lembretes pessoais salvos localmente neste dispositivo.",
+      btnCloseNotes: "Fechar",
+      footerText: "OtterHTML · App 100% local e offline para aprender HTML5, CSS3 e JavaScript passo a passo.",
+      btnExport: "Exportar progresso",
+      btnImport: "Importar progresso",
+      btnResetAll: "Reiniciar progresso",
+      importTooBig: "O arquivo excede o limite de 10 MB. Seu progresso não foi alterado.",
+      importReadError: "Não foi possível ler o arquivo. Seu progresso não foi alterado.",
+      importInvalidJson: "O arquivo está corrompido ou não é JSON válido. Seu progresso não foi alterado.",
+      importErrorPrefix: "Não foi possível importar: {msg} Seu progresso atual não foi alterado.",
+      importConfirm: "Substituir seu progresso atual pelo do arquivo?\n\nApp: OtterHTML\nXP no arquivo: {xp} XP\nMódulos concluídos: {mods}",
+      importSaveError: "Não foi possível salvar no armazenamento local.",
+      resetConfirm: "Tem certeza de que deseja apagar todo o seu progresso e XP local?"
+    },
+    fr: {
+      pageTitle: "OtterHTML — Apprendre HTML5, CSS3 et JavaScript pas à pas",
+      brandSubtitle: "Cahier de pratique",
+      navAria: "Navigation principale",
+      navHome: "Parcours",
+      navDaily: "Défi du jour",
+      navSandbox: "Laboratoire",
+      navCheat: "Référence",
+      userNameDefault: "Votre nom",
+      userHello: "Salut, {name}",
+      editNameTitle: "Changer votre nom et avatar",
+      progressSummaryAria: "Votre progression",
+      soundAria: "Activer ou couper le son",
+      soundOnTitle: "Son activé (cliquer pour couper)",
+      soundOffTitle: "Son coupé (cliquer pour activer)",
+      themeLight: "Clair",
+      themeDark: "Sombre",
+      themeBlue: "Confort bleu",
+      themeTitle: "Thème : {label} (cliquer pour passer à {next})",
+      themeAriaState: "Thème actuel : {label}. Passer à {next}",
+      langAria: "Langue de l'interface",
+      langTitle: "Langue",
+      topProgressAria: "Progression générale du cours",
+      topProgressTitle: "Progression : {done}/{total} modules ({pct}%)",
+      updateBannerDefault: "Une nouvelle version d'OtterHTML est disponible.",
+      updateNow: "Mettre à jour",
+      updateLater: "Plus tard",
+      checkingUpdates: "Recherche…",
+      checkUpdates: "Vérifier les mises à jour",
+      updateDesktopOnly: "La mise à jour automatique est uniquement disponible dans l'app desktop.",
+      updateAvailable: "Nouvelle version disponible : OtterHTML v{version}{note}",
+      updateLatest: "Vous avez déjà la dernière version d'OtterHTML.",
+      updateError: "Impossible de vérifier les mises à jour (hors ligne ?). {msg}",
+      greetingNamed: "Salut, {name} ! · 100% local et hors ligne",
+      greetingDefault: "Édition débutant · 100% local et hors ligne",
+      heroTitle: "Apprenez HTML, CSS et JavaScript sans peur.",
+      heroLead: "Chaque module suit deux étapes simples : apprenez avec des analogies du quotidien, puis pratiquez dans un éditeur en direct vérifié localement, sans internet ni API.",
+      btnStartModule1: "Commencer le Module 1",
+      btnContinueModule: "Continuer : Module {order}",
+      btnReviewModule1: "Revoir le Module 1",
+      btnOpenDailyHero: "Défi du jour (10)",
+      btnOpenSandbox: "Laboratoire libre",
+      journeyAria: "Avancement général",
+      journeyLabel: "Votre avancée sur la rivière",
+      journeyPercent: "{pct}% terminé",
+      logicEyebrow: "Étape 0 · Avant de mémoriser les balises",
+      logicTitle: "La logique derrière HTML",
+      logicSubtitle: "Si vous comprenez ces trois idées, tout le reste (balises, CSS et JavaScript) s'emboîte naturellement.",
+      logicStep1: "1 · Structure en arbre",
+      logicCard1Title: "Boîtes dans des boîtes (DOM)",
+      logicCard1Body: "Le navigateur transforme vos balises en arbre parents-enfants. Fermez les boîtes imbriquées dans l'ordre inverse.",
+      logicStep2: "2 · Signification",
+      logicCard2Title: "D'abord ce que c'est, ensuite l'apparence",
+      logicCard2Body: "HTML décrit le rôle (titre, liste, lien, formulaire) pour les lecteurs d'écran, moteurs de recherche et votre code.",
+      logicStep3: "3 · Trois couches séparées",
+      logicCard3Title: "HTML + CSS + JavaScript",
+      logicCard3Body: "HTML donne la structure, CSS gère les couleurs et l'espace, et JS réagit aux actions de l'utilisateur.",
+      logicFlowLabel: "Comment le navigateur lit :",
+      logicPill1: "1. Lit votre fichier",
+      logicPill2: "2. Construit le DOM",
+      logicPill3: "3. Applique le CSS",
+      logicPill4: "4. Exécute JavaScript",
+      modulesHeading: "Les 21 modules : HTML5, CSS3 et JavaScript",
+      modulesSub: "Avancez dans l'ordre ou filtrez par parcours.",
+      trackFilterAria: "Filtrer les modules par thème",
+      trackAll: "Tous (21)",
+      trackHtml: "HTML5 (9)",
+      trackCss: "CSS3 (6)",
+      trackJs: "JavaScript (6)",
+      contentNoticeModules: "Note : l'interface est traduite en français, tandis que le contenu des modules et les questions sont actuellement en espagnol.",
+      contentNoticeDaily: "Note : l'interface est traduite en français, tandis que les questions et explications sont actuellement en espagnol.",
+      certCompletedTitle: "Parcours terminé !",
+      certCompletedDesc: "Téléchargez votre attestation personnelle d'étude au format HTML imprimable.",
+      certDownload: "Télécharger l'attestation",
+      certDownloadTrack: "Télécharger l'attestation ({track})",
+      btnBackHome: "← Retour au parcours",
+      tabLearn: "Apprendre",
+      tabPractice: "Pratiquer",
+      analogyHeading: "Analogie rapide d'Oli",
+      mistakeHeading: "Attention ! Erreur fréquente",
+      compareBad: "À éviter",
+      compareGood: "Faites ainsi",
+      quizHeading: "Vérification rapide",
+      readyPractice: "Prêt à écrire du vrai code ?",
+      btnGoPractice: "Passer à la pratique →",
+      practiceGoalTitle: "Défi pratique",
+      editorPaneTitle: "Éditeur HTML · CSS · JS",
+      btnResetStarter: "Réinitialiser",
+      btnResetStarterTitle: "Restaurer le code de départ",
+      btnCheckCode: "Vérifier mon code ✓",
+      btnShowHint: "Un indice",
+      btnShowSolution: "Voir la solution",
+      previewPaneTitle: "Aperçu en direct",
+      vpDesktop: "Bureau",
+      vpMobile: "Mobile",
+      dailyEyebrow: "10 nouvelles questions par jour · 310 au total",
+      dailyTitleDefault: "Questions rapides du jour",
+      dailyTitleNamed: "Questions rapides de {name}",
+      dailySubtitle: "Répondez aux 10 questions du jour sur HTML5, CSS3 et JavaScript sans répétition durant tout le mois.",
+      dailyProgressToday: "{done}/10 aujourd'hui",
+      dailyDayOf: "Jour {day} sur 31",
+      dailyStreakOne: "Série : {n} jour",
+      dailyStreakMany: "Série : {n} jours",
+      dailyBankCount: "{n} questions",
+      btnReview: "Revoir ({n})",
+      btnNotesOpen: "Notes / Marquées ({n})",
+      examTrackLabel: "Parcours de l'examen",
+      examTrackAll: "Parcours : Tous",
+      examTrackHtml: "Parcours : HTML",
+      examTrackCss: "Parcours : CSS",
+      examTrackJs: "Parcours : JS",
+      btnExamStart: "Examen blanc (20 q. · 15 min)",
+      btnExamFinish: "Terminer l'examen",
+      btnExamExit: "← Retour au défi du jour",
+      dailyProgressAria: "Progression du défi quotidien",
+      dailyDotsAria: "Questions d'aujourd'hui",
+      btnStarOff: "☆ Marquer",
+      btnStarOn: "★ Marquée",
+      btnStarTitle: "Marquer cette question",
+      btnNote: "Note",
+      btnNoteSaved: "Note ✓",
+      btnNoteTitle: "Enregistrer une note courte",
+      dailyQCounter: "Question {i} sur {n}",
+      reviewQCounter: "Révision {i} sur {n}",
+      btnRepasoExit: "← Retour au défi du jour",
+      noteEditorLabel: "Votre note personnelle :",
+      noteEditorPlaceholder: "Écrivez un rappel ou une astuce...",
+      btnNoteDelete: "Supprimer",
+      btnNoteCancel: "Annuler",
+      btnNoteSave: "Enregistrer",
+      btnPrev: "← Précédent",
+      btnNext: "Suivant →",
+      reportLinkText: "Signaler une erreur dans cette question",
+      reportLinkTitle: "Ouvre un rapport pré-rempli sur GitHub Issues (compte GitHub requis)",
+      weakPointsTitle: "Points faibles par thème",
+      weakPointsSub: "Basé uniquement sur vos réponses du défi quotidien",
+      weakPointsNotEnough: "Pas encore assez de données",
+      examAnswered: "{done}/{total} répondues",
+      examLabel: "Examen : {track}",
+      sandboxEyebrow: "Sans règles, juste de la créativité",
+      sandboxTitle: "Laboratoire libre",
+      sandboxSub: "Expérimentez librement avec HTML5, CSS3 et JavaScript et vérifiez balises, CSS, JS et accessibilité.",
+      templatesHeading: "Modèles guidés",
+      templatePortfolio: "Portfolio minimal",
+      templateLanding: "Landing produit",
+      templateTable: "Tableau responsive",
+      templateContact: "Formulaire de contact",
+      btnLoadTemplate: "Charger le modèle",
+      challengesHeading: "Défis pratiques",
+      btnCheckChallenge: "Vérifier le défi",
+      sandboxEditorTitle: "Votre fichier index.html",
+      btnClear: "Effacer",
+      btnClearTitle: "Vider l'éditeur",
+      btnLoadExample: "Charger un exemple",
+      btnValidateCode: "Valider le code",
+      btnDownloadHtml: "Télécharger .html ↓",
+      a11yClean: "✓ Accessibilité de base : aucun avertissement",
+      a11yWarnOne: "⚠ Accessibilité de base (1 avertissement)",
+      a11yWarnMany: "⚠ Accessibilité de base ({n} avertissements)",
+      cheatEyebrow: "Aide-mémoire de poche",
+      cheatTitle: "Commandes : HTML5, CSS3 et JS",
+      cheatSub: "Recherchez une balise HTML ou propriété CSS, ou filtrez par catégorie.",
+      cheatSearchLabel: "Rechercher une balise HTML ou propriété CSS",
+      cheatSearchPlaceholder: "Rechercher balise, CSS ou JS (ex : flex, const, click...)",
+      nameModalTitle: "Salut ! Comment vous appelez-vous ?",
+      nameModalSub: "Choisissez un avatar et saisissez votre nom pour enregistrer votre progression localement.",
+      nameModalPlaceholder: "Votre nom ici...",
+      avatarPickerLabel: "Choisissez votre avatar :",
+      nameModalSave: "Enregistrer",
+      nameModalSkip: "Pas maintenant",
+      notesModalTitle: "Notes et questions marquées",
+      notesModalSub: "Vos rappels personnels enregistrés sur cet appareil.",
+      btnCloseNotes: "Fermer",
+      footerText: "OtterHTML · App 100% locale et hors ligne pour apprendre HTML5, CSS3 et JavaScript pas à pas.",
+      btnExport: "Exporter la progression",
+      btnImport: "Importer la progression",
+      btnResetAll: "Réinitialiser",
+      importTooBig: "Le fichier dépasse 10 Mo. Votre progression n'a pas été modifiée.",
+      importReadError: "Impossible de lire le fichier. Votre progression n'a pas été modifiée.",
+      importInvalidJson: "Fichier corrompu ou JSON invalide. Votre progression n'a pas été modifiée.",
+      importErrorPrefix: "Import impossible : {msg} Votre progression n'a pas été modifiée.",
+      importConfirm: "Remplacer votre progression actuelle ?\n\nApp : OtterHTML\nXP : {xp} XP\nModules terminés : {mods}",
+      importSaveError: "Impossible d'enregistrer dans le stockage local.",
+      resetConfirm: "Voulez-vous vraiment effacer toute votre progression et vos XP ?"
+    },
+    de: {
+      pageTitle: "OtterHTML — HTML5, CSS3 und JavaScript Schritt für Schritt lernen",
+      brandSubtitle: "Übungsheft",
+      navAria: "Hauptnavigation",
+      navHome: "Lernpfad",
+      navDaily: "Tagesquiz",
+      navSandbox: "Labor",
+      navCheat: "Befehle",
+      userNameDefault: "Dein Name",
+      userHello: "Hallo, {name}",
+      editNameTitle: "Name und Avatar ändern",
+      progressSummaryAria: "Dein Fortschritt",
+      soundAria: "Ton umschalten",
+      soundOnTitle: "Ton an (klicken zum Stummschalten)",
+      soundOffTitle: "Ton aus (klicken zum Aktivieren)",
+      themeLight: "Hell",
+      themeDark: "Dunkel",
+      themeBlue: "Blau-Komfort",
+      themeTitle: "Design: {label} (wechseln zu {next})",
+      themeAriaState: "Aktuelles Design: {label}. Wechseln zu {next}",
+      langAria: "Sprache der Oberfläche",
+      langTitle: "Sprache",
+      topProgressAria: "Gesamtfortschritt des Kurses",
+      topProgressTitle: "Fortschritt: {done}/{total} Module ({pct}%)",
+      updateBannerDefault: "Eine neue Version von OtterHTML ist verfügbar.",
+      updateNow: "Jetzt aktualisieren",
+      updateLater: "Später",
+      checkingUpdates: "Suche…",
+      checkUpdates: "Nach Updates suchen",
+      updateDesktopOnly: "Der Auto-Updater ist nur in der Desktop-App verfügbar.",
+      updateAvailable: "Neue Version verfügbar: OtterHTML v{version}{note}",
+      updateLatest: "Du nutzt bereits die neueste Version von OtterHTML.",
+      updateError: "Updates konnten nicht geprüft werden (offline?). {msg}",
+      greetingNamed: "Hallo, {name}! · 100% lokal & offline",
+      greetingDefault: "Einsteiger-Edition · 100% lokal & offline",
+      heroTitle: "Lerne HTML, CSS und JavaScript ohne Angst.",
+      heroLead: "Jedes Modul hat zwei einfache Schritte: erst mit Alltagsanalogien lernen, dann direkt lokal im Live-Editor üben — ohne Internet oder API.",
+      btnStartModule1: "Modul 1 starten",
+      btnContinueModule: "Weiter: Modul {order}",
+      btnReviewModule1: "Modul 1 wiederholen",
+      btnOpenDailyHero: "Tagesquiz (10 heute)",
+      btnOpenSandbox: "Freies Labor",
+      journeyAria: "Gesamtfortschritt",
+      journeyLabel: "Dein Fortschritt am Fluss",
+      journeyPercent: "{pct}% abgeschlossen",
+      logicEyebrow: "Schritt 0 · Bevor du Tags auswendig lernst",
+      logicTitle: "Die Logik hinter HTML",
+      logicSubtitle: "Mit diesen drei Ideen ergibt alles Weitere (Tags, CSS und JS) automatisch Sinn.",
+      logicStep1: "1 · Baumstruktur",
+      logicCard1Title: "Boxen in Boxen (DOM)",
+      logicCard1Body: "Der Browser baut aus deinen Tags einen Eltern-Kind-Baum. Schließe verschachtelte Boxen in umgekehrter Reihenfolge.",
+      logicStep2: "2 · Bedeutung",
+      logicCard2Title: "Erst was es ist, dann wie es aussieht",
+      logicCard2Body: "HTML beschreibt den Zweck (Titel, Liste, Link, Formular) für Screenreader, Suchmaschinen und deinen Code.",
+      logicStep3: "3 · Drei getrennte Ebenen",
+      logicCard3Title: "HTML + CSS + JavaScript",
+      logicCard3Body: "HTML gibt die Struktur, CSS Farben und Layout, JS reagiert auf Benutzeraktionen.",
+      logicFlowLabel: "So liest der Browser:",
+      logicPill1: "1. Liest deine Datei",
+      logicPill2: "2. Baut den DOM-Baum",
+      logicPill3: "3. Wendet CSS an",
+      logicPill4: "4. Führt JS aus",
+      modulesHeading: "Die 21 Module: HTML5, CSS3 und JavaScript",
+      modulesSub: "Gehe der Reihe nach vor oder filtere nach Track.",
+      trackFilterAria: "Module nach Thema filtern",
+      trackAll: "Alle (21)",
+      trackHtml: "HTML5 (9)",
+      trackCss: "CSS3 (6)",
+      trackJs: "JavaScript (6)",
+      contentNoticeModules: "Hinweis: Die Oberfläche ist auf Deutsch übersetzt, die Modulinhalte und Fragen sind derzeit auf Spanisch.",
+      contentNoticeDaily: "Hinweis: Die Oberfläche ist auf Deutsch übersetzt, die Quizfragen und Erklärungen sind derzeit auf Spanisch.",
+      certCompletedTitle: "Pfad abgeschlossen!",
+      certCompletedDesc: "Lade deinen persönlichen Lernnachweis als druckbare HTML-Datei herunter.",
+      certDownload: "Nachweis herunterladen",
+      certDownloadTrack: "Nachweis herunterladen ({track})",
+      btnBackHome: "← Zurück zum Pfad",
+      tabLearn: "Lernen",
+      tabPractice: "Üben",
+      analogyHeading: "Olis schnelle Analogie",
+      mistakeHeading: "Achtung! Häufiger Anfängerfehler",
+      compareBad: "Vermeiden",
+      compareGood: "So geht's",
+      quizHeading: "Kurzer Check vor dem Üben",
+      readyPractice: "Bereit für echten Code?",
+      btnGoPractice: "Zur Praxis →",
+      practiceGoalTitle: "Praxisaufgabe",
+      editorPaneTitle: "HTML · CSS · JS Editor",
+      btnResetStarter: "Zurücksetzen",
+      btnResetStarterTitle: "Startcode wiederherstellen",
+      btnCheckCode: "Code prüfen ✓",
+      btnShowHint: "Tipp anzeigen",
+      btnShowSolution: "Lösung zeigen",
+      previewPaneTitle: "Live-Vorschau",
+      vpDesktop: "Desktop",
+      vpMobile: "Mobil",
+      dailyEyebrow: "10 neue Fragen pro Tag · 310 gesamt",
+      dailyTitleDefault: "Schnelle Fragen des Tages",
+      dailyTitleNamed: "Schnelle Fragen für {name}",
+      dailySubtitle: "Beantworte deine 10 Fragen heute zu HTML5, CSS3 und JavaScript — ohne Wiederholungen im Monat.",
+      dailyProgressToday: "{done}/10 heute",
+      dailyDayOf: "Tag {day} von 31",
+      dailyStreakOne: "Serie: {n} Tag",
+      dailyStreakMany: "Serie: {n} Tage",
+      dailyBankCount: "{n} Fragen",
+      btnReview: "Wiederholen ({n})",
+      btnNotesOpen: "Notizen / Markiert ({n})",
+      examTrackLabel: "Prüfungstrack",
+      examTrackAll: "Track: Alle",
+      examTrackHtml: "Track: HTML",
+      examTrackCss: "Track: CSS",
+      examTrackJs: "Track: JS",
+      btnExamStart: "Probeprüfung (20 Fr. · 15 Min)",
+      btnExamFinish: "Prüfung beenden",
+      btnExamExit: "← Zurück zum Tagesquiz",
+      dailyProgressAria: "Fortschritt Tagesquiz",
+      dailyDotsAria: "Heutige Fragen",
+      btnStarOff: "☆ Merken",
+      btnStarOn: "★ Gemerkt",
+      btnStarTitle: "Frage mit Stern markieren",
+      btnNote: "Notiz",
+      btnNoteSaved: "Notiz ✓",
+      btnNoteTitle: "Kurze Notiz speichern",
+      dailyQCounter: "Frage {i} von {n}",
+      reviewQCounter: "Wiederholung {i} von {n}",
+      btnRepasoExit: "← Zurück zum Tagesquiz",
+      noteEditorLabel: "Deine persönliche Notiz:",
+      noteEditorPlaceholder: "Erinnerung oder Eselsbrücke notieren...",
+      btnNoteDelete: "Löschen",
+      btnNoteCancel: "Abbrechen",
+      btnNoteSave: "Speichern",
+      btnPrev: "← Zurück",
+      btnNext: "Weiter →",
+      reportLinkText: "Fehler in dieser Frage melden",
+      reportLinkTitle: "Öffnet einen vorausgefüllten Bericht in GitHub Issues (GitHub-Konto nötig)",
+      weakPointsTitle: "Schwachstellen nach Thema",
+      weakPointsSub: "Nur basierend auf deinen Tagesquiz-Antworten",
+      weakPointsNotEnough: "Noch nicht genug Daten",
+      examAnswered: "{done}/{total} beantwortet",
+      examLabel: "Prüfung: {track}",
+      sandboxEyebrow: "Keine Regeln, nur Kreativität",
+      sandboxTitle: "Freies Labor",
+      sandboxSub: "Experimentiere frei mit HTML5, CSS3 und JavaScript und prüfe Tags, CSS, JS und Barrierefreiheit.",
+      templatesHeading: "Geführte Vorlagen",
+      templatePortfolio: "Minimal-Portfolio",
+      templateLanding: "Produkt-Landing",
+      templateTable: "Responsive Tabelle",
+      templateContact: "Kontaktformular",
+      btnLoadTemplate: "Vorlage laden",
+      challengesHeading: "Praxis-Challenges",
+      btnCheckChallenge: "Challenge prüfen",
+      sandboxEditorTitle: "Deine index.html",
+      btnClear: "Leeren",
+      btnClearTitle: "Editor leeren",
+      btnLoadExample: "Beispiel laden",
+      btnValidateCode: "Code validieren",
+      btnDownloadHtml: ".html herunterladen ↓",
+      a11yClean: "✓ Basis-Barrierefreiheit: keine Hinweise",
+      a11yWarnOne: "⚠ Basis-Barrierefreiheit (1 Hinweis)",
+      a11yWarnMany: "⚠ Basis-Barrierefreiheit ({n} Hinweise)",
+      cheatEyebrow: "Kurzreferenz",
+      cheatTitle: "Befehle: HTML5, CSS3 und JS",
+      cheatSub: "Suche nach HTML-Tags oder CSS-Eigenschaften oder filtere nach Kategorie.",
+      cheatSearchLabel: "HTML-Tag oder CSS-Eigenschaft suchen",
+      cheatSearchPlaceholder: "Tag, CSS oder JS suchen (z. B. flex, const, click...)",
+      nameModalTitle: "Hallo! Wie heißt du?",
+      nameModalSub: "Wähle einen Avatar und gib deinen Namen ein, um deinen Fortschritt lokal zu speichern.",
+      nameModalPlaceholder: "Dein Name...",
+      avatarPickerLabel: "Wähle deinen Avatar:",
+      nameModalSave: "Speichern",
+      nameModalSkip: "Jetzt nicht",
+      notesModalTitle: "Notizen & markierte Fragen",
+      notesModalSub: "Deine lokalen Erinnerungen auf diesem Gerät.",
+      btnCloseNotes: "Schließen",
+      footerText: "OtterHTML · 100% lokale Offline-App zum Lernen von HTML5, CSS3 und JavaScript.",
+      btnExport: "Fortschritt exportieren",
+      btnImport: "Fortschritt importieren",
+      btnResetAll: "Alles zurücksetzen",
+      importTooBig: "Die Datei ist größer als 10 MB. Dein Fortschritt wurde nicht geändert.",
+      importReadError: "Datei konnte nicht gelesen werden. Dein Fortschritt wurde nicht geändert.",
+      importInvalidJson: "Beschädigte Datei oder ungültiges JSON. Dein Fortschritt wurde nicht geändert.",
+      importErrorPrefix: "Import fehlgeschlagen: {msg} Dein aktueller Fortschritt blieb unverändert.",
+      importConfirm: "Aktuellen Fortschritt durch die Datei ersetzen?\n\nApp: OtterHTML\nXP: {xp} XP\nModule abgeschlossen: {mods}",
+      importSaveError: "Speichern im lokalen Speicher fehlgeschlagen.",
+      resetConfirm: "Möchtest du wirklich deinen gesamten lokalen Fortschritt und deine XP löschen?"
+    },
+    it: {
+      pageTitle: "OtterHTML — Impara HTML5, CSS3 e JavaScript passo dopo passo",
+      brandSubtitle: "Quaderno di pratica",
+      navAria: "Navigazione principale",
+      navHome: "Percorso",
+      navDaily: "Sfida del giorno",
+      navSandbox: "Laboratorio",
+      navCheat: "Comandi",
+      userNameDefault: "Il tuo nome",
+      userHello: "Ciao, {name}",
+      editNameTitle: "Cambia nome e avatar",
+      progressSummaryAria: "I tuoi progressi",
+      soundAria: "Attiva o disattiva audio",
+      soundOnTitle: "Audio attivo (clic per silenziare)",
+      soundOffTitle: "Audio disattivato (clic per attivare)",
+      themeLight: "Chiaro",
+      themeDark: "Scuro",
+      themeBlue: "Comfort blu",
+      themeTitle: "Tema: {label} (clic per passare a {next})",
+      themeAriaState: "Tema attuale: {label}. Passa a {next}",
+      langAria: "Lingua dell'interfaccia",
+      langTitle: "Lingua",
+      topProgressAria: "Progresso generale del corso",
+      topProgressTitle: "Progresso generale: {done}/{total} moduli ({pct}%)",
+      updateBannerDefault: "È disponibile una nuova versione di OtterHTML.",
+      updateNow: "Aggiorna ora",
+      updateLater: "Più tardi",
+      checkingUpdates: "Ricerca…",
+      checkUpdates: "Cerca aggiornamenti",
+      updateDesktopOnly: "L'aggiornamento automatico è disponibile solo nell'app desktop.",
+      updateAvailable: "Nuova versione disponibile: OtterHTML v{version}{note}",
+      updateLatest: "Hai già l'ultima versione di OtterHTML.",
+      updateError: "Impossibile verificare aggiornamenti (offline?). {msg}",
+      greetingNamed: "Ciao, {name}! · 100% locale e offline",
+      greetingDefault: "Edizione principianti · 100% locale e offline",
+      heroTitle: "Impara HTML, CSS e JavaScript senza paura.",
+      heroLead: "Ogni modulo ha due passi semplici: prima impari con analogie quotidiane, poi pratichi in un editor live verificato sul tuo computer, senza internet né API.",
+      btnStartModule1: "Inizia Modulo 1",
+      btnContinueModule: "Continua: Modulo {order}",
+      btnReviewModule1: "Ripassa Modulo 1",
+      btnOpenDailyHero: "Sfida del giorno (10)",
+      btnOpenSandbox: "Laboratorio libero",
+      journeyAria: "Avanzamento generale",
+      journeyLabel: "I tuoi progressi sul fiume",
+      journeyPercent: "{pct}% completato",
+      logicEyebrow: "Passo 0 · Prima di memorizzare i tag",
+      logicTitle: "La logica dietro HTML",
+      logicSubtitle: "Capite queste tre idee, tutto il resto (tag, CSS e JavaScript) diventa chiaro.",
+      logicStep1: "1 · Struttura ad albero",
+      logicCard1Title: "Scatole dentro scatole (DOM)",
+      logicCard1Body: "Il browser trasforma i tag in un albero padre-figlio. Chiudi le scatole nell'ordine inverso.",
+      logicStep2: "2 · Significato",
+      logicCard2Title: "Prima cos'è, poi come appare",
+      logicCard2Body: "HTML descrive lo scopo (titolo, lista, link, modulo) per screen reader, motori di ricerca e il tuo codice.",
+      logicStep3: "3 · Tre livelli separati",
+      logicCard3Title: "HTML + CSS + JavaScript",
+      logicCard3Body: "HTML crea la struttura, CSS gestisce colori e layout, JS risponde alle azioni dell'utente.",
+      logicFlowLabel: "Come legge il browser:",
+      logicPill1: "1. Legge il file",
+      logicPill2: "2. Crea l'albero DOM",
+      logicPill3: "3. Applica CSS",
+      logicPill4: "4. Esegue JS",
+      modulesHeading: "I 21 moduli: HTML5, CSS3 e JavaScript",
+      modulesSub: "Segui l'ordine o filtra per percorso.",
+      trackFilterAria: "Filtra moduli per tema",
+      trackAll: "Tutti (21)",
+      trackHtml: "HTML5 (9)",
+      trackCss: "CSS3 (6)",
+      trackJs: "JavaScript (6)",
+      contentNoticeModules: "Nota: l'interfaccia è tradotta in italiano, mentre i contenuti dei moduli e le domande sono attualmente in spagnolo.",
+      contentNoticeDaily: "Nota: l'interfaccia è tradotta in italiano, mentre le domande e spiegazioni sono attualmente in spagnolo.",
+      certCompletedTitle: "Percorso completato!",
+      certCompletedDesc: "Scarica il tuo attestato personale di studio in HTML stampabile.",
+      certDownload: "Scarica attestato",
+      certDownloadTrack: "Scarica attestato ({track})",
+      btnBackHome: "← Torna al percorso",
+      tabLearn: "Impara",
+      tabPractice: "Pratica",
+      analogyHeading: "Analogia rapida di Oli",
+      mistakeHeading: "Attenzione! Errore comune",
+      compareBad: "Evitalo",
+      compareGood: "Fai così",
+      quizHeading: "Verifica rapida",
+      readyPractice: "Pronto a scrivere codice reale?",
+      btnGoPractice: "Vai alla pratica →",
+      practiceGoalTitle: "Sfida pratica",
+      editorPaneTitle: "Editor HTML · CSS · JS",
+      btnResetStarter: "Ripristina",
+      btnResetStarterTitle: "Ripristina codice iniziale",
+      btnCheckCode: "Controlla codice ✓",
+      btnShowHint: "Dammi un indizio",
+      btnShowSolution: "Mostra soluzione",
+      previewPaneTitle: "Anteprima live",
+      vpDesktop: "Desktop",
+      vpMobile: "Mobile",
+      dailyEyebrow: "10 nuove domande al giorno · 310 totali",
+      dailyTitleDefault: "Domande rapide del giorno",
+      dailyTitleNamed: "Domande rapide di {name}",
+      dailySubtitle: "Rispondi alle 10 domande di oggi su HTML5, CSS3 e JavaScript senza ripetizioni per tutto il mese.",
+      dailyProgressToday: "{done}/10 oggi",
+      dailyDayOf: "Giorno {day} di 31",
+      dailyStreakOne: "Serie: {n} giorno",
+      dailyStreakMany: "Serie: {n} giorni",
+      dailyBankCount: "{n} domande",
+      btnReview: "Ripassa ({n})",
+      btnNotesOpen: "Note / Segnate ({n})",
+      examTrackLabel: "Percorso simulazione",
+      examTrackAll: "Percorso: Tutti",
+      examTrackHtml: "Percorso: HTML",
+      examTrackCss: "Percorso: CSS",
+      examTrackJs: "Percorso: JS",
+      btnExamStart: "Simulazione (20 dom. · 15 min)",
+      btnExamFinish: "Termina simulazione",
+      btnExamExit: "← Torna alla sfida",
+      dailyProgressAria: "Progresso sfida quotidiana",
+      dailyDotsAria: "Domande di oggi",
+      btnStarOff: "☆ Segna",
+      btnStarOn: "★ Segnata",
+      btnStarTitle: "Segna domanda con stella",
+      btnNote: "Nota",
+      btnNoteSaved: "Nota ✓",
+      btnNoteTitle: "Salva una nota breve",
+      dailyQCounter: "Domanda {i} di {n}",
+      reviewQCounter: "Ripasso {i} di {n}",
+      btnRepasoExit: "← Torna alla sfida",
+      noteEditorLabel: "La tua nota personale:",
+      noteEditorPlaceholder: "Scrivi un promemoria o un trucco...",
+      btnNoteDelete: "Elimina",
+      btnNoteCancel: "Annulla",
+      btnNoteSave: "Salva",
+      btnPrev: "← Precedente",
+      btnNext: "Avanti →",
+      reportLinkText: "Segnala errore in questa domanda",
+      reportLinkTitle: "Apre un report precompilato su GitHub Issues (account GitHub richiesto)",
+      weakPointsTitle: "Punti deboli per tema",
+      weakPointsSub: "Basato solo sulle risposte della Sfida del Giorno",
+      weakPointsNotEnough: "Dati ancora insufficienti",
+      examAnswered: "{done}/{total} risposte",
+      examLabel: "Simulazione: {track}",
+      sandboxEyebrow: "Nessuna regola, solo creatività",
+      sandboxTitle: "Laboratorio libero",
+      sandboxSub: "Sperimenta liberamente con HTML5, CSS3 e JavaScript e controlla tag, CSS, JS e accessibilità.",
+      templatesHeading: "Modelli guidati",
+      templatePortfolio: "Portfolio minimal",
+      templateLanding: "Landing prodotto",
+      templateTable: "Tabella responsive",
+      templateContact: "Modulo contatti",
+      btnLoadTemplate: "Carica modello",
+      challengesHeading: "Sfide pratiche",
+      btnCheckChallenge: "Verifica sfida",
+      sandboxEditorTitle: "Il tuo index.html",
+      btnClear: "Pulisci",
+      btnClearTitle: "Svuota editor",
+      btnLoadExample: "Carica esempio",
+      btnValidateCode: "Valida codice",
+      btnDownloadHtml: "Scarica .html ↓",
+      a11yClean: "✓ Accessibilità di base: nessun avviso",
+      a11yWarnOne: "⚠ Accessibilità di base (1 avviso)",
+      a11yWarnMany: "⚠ Accessibilità di base ({n} avvisi)",
+      cheatEyebrow: "Riferimento tascabile",
+      cheatTitle: "Comandi: HTML5, CSS3 e JS",
+      cheatSub: "Cerca un tag HTML o proprietà CSS, oppure filtra per categoria.",
+      cheatSearchLabel: "Cerca tag HTML o proprietà CSS",
+      cheatSearchPlaceholder: "Cerca tag, CSS o JS (es: flex, const, click...)",
+      nameModalTitle: "Ciao! Come ti chiami?",
+      nameModalSub: "Scegli un avatar e inserisci il tuo nome per salvare i progressi localmente.",
+      nameModalPlaceholder: "Il tuo nome qui...",
+      avatarPickerLabel: "Scegli il tuo avatar:",
+      nameModalSave: "Salva",
+      nameModalSkip: "Non ora",
+      notesModalTitle: "Note e domande segnate",
+      notesModalSub: "I tuoi promemoria personali salvati su questo dispositivo.",
+      btnCloseNotes: "Chiudi",
+      footerText: "OtterHTML · App 100% locale e offline per imparare HTML5, CSS3 e JavaScript.",
+      btnExport: "Esporta progressi",
+      btnImport: "Importa progressi",
+      btnResetAll: "Reimposta tutto",
+      importTooBig: "Il file supera i 10 MB. I tuoi progressi non sono stati modificati.",
+      importReadError: "Impossibile leggere il file. I tuoi progressi non sono stati modificati.",
+      importInvalidJson: "File danneggiato o JSON non valido. I tuoi progressi non sono stati modificati.",
+      importErrorPrefix: "Importazione fallita: {msg} I tuoi progressi non sono stati modificati.",
+      importConfirm: "Sostituire i progressi attuali?\n\nApp: OtterHTML\nXP nel file: {xp} XP\nModuli completati: {mods}",
+      importSaveError: "Impossibile salvare nella memoria locale.",
+      resetConfirm: "Vuoi davvero cancellare tutti i progressi e gli XP locali?"
+    },
+    ja: {
+      pageTitle: "OtterHTML — HTML5・CSS3・JavaScriptをステップバイステップで学ぶ",
+      brandSubtitle: "練習ノート",
+      navAria: "メインナビゲーション",
+      navHome: "コース",
+      navDaily: "デイリー",
+      navSandbox: "ラボ",
+      navCheat: "リファレンス",
+      userNameDefault: "名前",
+      userHello: "{name} さん",
+      editNameTitle: "名前とアバターを変更",
+      progressSummaryAria: "学習の進捗",
+      soundAria: "サウンド切り替え",
+      soundOnTitle: "サウンドON（クリックで消音）",
+      soundOffTitle: "サウンドOFF（クリックで有効）",
+      themeLight: "ライト",
+      themeDark: "ダーク",
+      themeBlue: "ブルー",
+      themeTitle: "テーマ: {label}（{next}に切替）",
+      themeAriaState: "現在のテーマ: {label}。{next}に切替",
+      langAria: "表示言語",
+      langTitle: "言語",
+      topProgressAria: "コース全体の進捗",
+      topProgressTitle: "全体の進捗: {done}/{total} モジュール ({pct}%)",
+      updateBannerDefault: "OtterHTMLの新しいバージョンがあります。",
+      updateNow: "今すぐ更新",
+      updateLater: "後で",
+      checkingUpdates: "確認中…",
+      checkUpdates: "更新を確認",
+      updateDesktopOnly: "自動更新はデスクトップ版でのみ利用できます。",
+      updateAvailable: "新バージョンあり: OtterHTML v{version}{note}",
+      updateLatest: "最新バージョンのOtterHTMLをお使いです。",
+      updateError: "更新を確認できませんでした（オフライン？）。{msg}",
+      greetingNamed: "こんにちは、{name} さん！ · 100%ローカル＆オフライン",
+      greetingDefault: "初心者向け · 100%ローカル＆オフライン",
+      heroTitle: "HTML・CSS・JavaScriptを安心して学ぼう。",
+      heroLead: "各モジュールは2ステップ：身近なたとえで学び、インターネットやAPI不要のローカルエディタですぐに練習・確認できます。",
+      btnStartModule1: "モジュール1を始める",
+      btnContinueModule: "続ける: モジュール {order}",
+      btnReviewModule1: "モジュール1を復習",
+      btnOpenDailyHero: "デイリー問題 (今日10問)",
+      btnOpenSandbox: "自由ラボ",
+      journeyAria: "全体の進捗",
+      journeyLabel: "川の進捗",
+      journeyPercent: "{pct}% 完了",
+      logicEyebrow: "ステップ0 · タグを暗記する前に",
+      logicTitle: "HTMLの基本的な考え方",
+      logicSubtitle: "この3つを理解すれば、タグ・CSS・JavaScriptが自然につながります。",
+      logicStep1: "1 · ツリー構造",
+      logicCard1Title: "箱の中の箱 (DOM)",
+      logicCard1Body: "ブラウザはタグを親子ツリーとして解釈します。入れ子の箱は逆順で閉じましょう。",
+      logicStep2: "2 · 意味",
+      logicCard2Title: "見た目より先に役割",
+      logicCard2Body: "HTMLは見出し・リスト・リンク・フォームなどの目的を示します。",
+      logicStep3: "3 · 3つの分離された層",
+      logicCard3Title: "HTML + CSS + JavaScript",
+      logicCard3Body: "HTMLが構造、CSSが見た目、JSが動きを担当します。",
+      logicFlowLabel: "ブラウザの読み込み順:",
+      logicPill1: "1. ファイルを読む",
+      logicPill2: "2. DOMツリー作成",
+      logicPill3: "3. CSSを適用",
+      logicPill4: "4. JSを実行",
+      modulesHeading: "全21モジュール: HTML5・CSS3・JavaScript",
+      modulesSub: "順番に進めることも、トラック別に絞り込むこともできます。",
+      trackFilterAria: "テーマでモジュールを絞り込み",
+      trackAll: "すべて (21)",
+      trackHtml: "HTML5 (9)",
+      trackCss: "CSS3 (6)",
+      trackJs: "JavaScript (6)",
+      contentNoticeModules: "注意：UIは日本語に翻訳されていますが、教材本文と問題は現在スペイン語です。",
+      contentNoticeDaily: "注意：UIは日本語に翻訳されていますが、クイズ問題と解説は現在スペイン語です。",
+      certCompletedTitle: "コース完了！",
+      certCompletedDesc: "印刷可能なHTML形式の学習記録をダウンロードできます。",
+      certDownload: "学習記録をダウンロード",
+      certDownloadTrack: "学習記録をダウンロード ({track})",
+      btnBackHome: "← コースに戻る",
+      tabLearn: "学ぶ",
+      tabPractice: "練習",
+      analogyHeading: "オリのたとえ話",
+      mistakeHeading: "注意！よくあるミス",
+      compareBad: "避ける例",
+      compareGood: "良い例",
+      quizHeading: "練習前のクイックチェック",
+      readyPractice: "実際のコードを書いてみましょう！",
+      btnGoPractice: "練習へ進む →",
+      practiceGoalTitle: "実践チャレンジ",
+      editorPaneTitle: "HTML · CSS · JS エディタ",
+      btnResetStarter: "リセット",
+      btnResetStarterTitle: "初期コードに戻す",
+      btnCheckCode: "コードを確認 ✓",
+      btnShowHint: "ヒントを見る",
+      btnShowSolution: "解答を見る",
+      previewPaneTitle: "ライブプレビュー",
+      vpDesktop: "PC",
+      vpMobile: "スマホ",
+      dailyEyebrow: "毎日10問 · 全310問",
+      dailyTitleDefault: "今日のクイック問題",
+      dailyTitleNamed: "{name} さんのクイック問題",
+      dailySubtitle: "HTML5・CSS3・JavaScriptから毎日10問。1か月間重複せず出題されます。",
+      dailyProgressToday: "今日 {done}/10",
+      dailyDayOf: "{day} / 31日目",
+      dailyStreakOne: "連続: {n}日",
+      dailyStreakMany: "連続: {n}日",
+      dailyBankCount: "全{n}問",
+      btnReview: "復習 ({n})",
+      btnNotesOpen: "メモ / ブックマーク ({n})",
+      examTrackLabel: "模擬試験トラック",
+      examTrackAll: "トラック: すべて",
+      examTrackHtml: "トラック: HTML",
+      examTrackCss: "トラック: CSS",
+      examTrackJs: "トラック: JS",
+      btnExamStart: "模擬試験 (20問 · 15分)",
+      btnExamFinish: "試験を終了",
+      btnExamExit: "← デイリーに戻る",
+      dailyProgressAria: "デイリーの進捗",
+      dailyDotsAria: "今日の問題",
+      btnStarOff: "☆ マーク",
+      btnStarOn: "★ マーク済",
+      btnStarTitle: "この問題に星を付ける",
+      btnNote: "メモ",
+      btnNoteSaved: "メモ ✓",
+      btnNoteTitle: "短いメモを保存",
+      dailyQCounter: "問題 {i} / {n}",
+      reviewQCounter: "復習 {i} / {n}",
+      btnRepasoExit: "← デイリーに戻る",
+      noteEditorLabel: "この問題への個人メモ:",
+      noteEditorPlaceholder: "覚え方やヒントを記入...",
+      btnNoteDelete: "削除",
+      btnNoteCancel: "キャンセル",
+      btnNoteSave: "保存",
+      btnPrev: "← 前へ",
+      btnNext: "次へ →",
+      reportLinkText: "この問題の誤りを報告",
+      reportLinkTitle: "GitHub Issuesで報告フォームを開きます（GitHubアカウントが必要）",
+      weakPointsTitle: "テーマ別の弱点",
+      weakPointsSub: "デイリー問題の回答のみをもとに集計",
+      weakPointsNotEnough: "まだデータが不足しています",
+      examAnswered: "{done}/{total} 回答済",
+      examLabel: "模擬試験: {track}",
+      sandboxEyebrow: "ルールなし、自由に試そう",
+      sandboxTitle: "自由ラボ",
+      sandboxSub: "HTML5・CSS3・JavaScriptを自由に実験し、タグ・CSS・JS・アクセシビリティを即時確認できます。",
+      templatesHeading: "テンプレート",
+      templatePortfolio: "ミニマルポートフォリオ",
+      templateLanding: "製品ランディング",
+      templateTable: "レスポンシブ表",
+      templateContact: "お問い合わせフォーム",
+      btnLoadTemplate: "読み込む",
+      challengesHeading: "実践チャレンジ",
+      btnCheckChallenge: "チャレンジ確認",
+      sandboxEditorTitle: "あなたの index.html",
+      btnClear: "クリア",
+      btnClearTitle: "エディタを空にする",
+      btnLoadExample: "例を読み込む",
+      btnValidateCode: "コードを検証",
+      btnDownloadHtml: ".html を保存 ↓",
+      a11yClean: "✓ 基本アクセシビリティ: 警告なし",
+      a11yWarnOne: "⚠ 基本アクセシビリティ (1件)",
+      a11yWarnMany: "⚠ 基本アクセシビリティ ({n}件)",
+      cheatEyebrow: "ポケットリファレンス",
+      cheatTitle: "コマンド: HTML5・CSS3・JS",
+      cheatSub: "タグやCSSプロパティを検索、またはカテゴリで絞り込めます。",
+      cheatSearchLabel: "HTMLタグまたはCSSプロパティを検索",
+      cheatSearchPlaceholder: "タグ・CSS・JSを検索 (例: flex, const, click...)",
+      nameModalTitle: "こんにちは！お名前は？",
+      nameModalSub: "アイコンを選んで名前を入力すると、進捗をこの端末に保存できます。",
+      nameModalPlaceholder: "お名前を入力...",
+      avatarPickerLabel: "アバターを選択:",
+      nameModalSave: "保存する",
+      nameModalSkip: "今はしない",
+      notesModalTitle: "メモとマーク済みの問題",
+      notesModalSub: "この端末に保存されている個人メモです。",
+      btnCloseNotes: "閉じる",
+      footerText: "OtterHTML · HTML5・CSS3・JavaScriptを学べる100%ローカル・オフラインアプリ。",
+      btnExport: "進捗を書き出す",
+      btnImport: "進捗を読み込む",
+      btnResetAll: "進捗をリセット",
+      importTooBig: "ファイルが10 MBを超えています。進捗は変更されませんでした。",
+      importReadError: "ファイルを読み込めませんでした。進捗は変更されませんでした。",
+      importInvalidJson: "ファイルが破損しているか無効なJSONです。",
+      importErrorPrefix: "インポート失敗: {msg}",
+      importConfirm: "現在の進捗をファイルの内容で置き換えますか？\n\nApp: OtterHTML\nXP: {xp} XP\n完了モジュール: {mods}",
+      importSaveError: "ローカルストレージに保存できませんでした。",
+      resetConfirm: "ローカルの進捗とXPをすべて消去しますか？"
+    },
+    zh: {
+      pageTitle: "OtterHTML — 循序渐进学习 HTML5、CSS3 和 JavaScript",
+      brandSubtitle: "练习手册",
+      navAria: "主导航",
+      navHome: "路线",
+      navDaily: "每日挑战",
+      navSandbox: "实验室",
+      navCheat: "速查表",
+      userNameDefault: "你的名字",
+      userHello: "你好，{name}",
+      editNameTitle: "修改姓名和头像",
+      progressSummaryAria: "你的进度",
+      soundAria: "切换声音",
+      soundOnTitle: "声音已开启（点击静音）",
+      soundOffTitle: "声音已静音（点击开启）",
+      themeLight: "浅色",
+      themeDark: "深色",
+      themeBlue: "护眼蓝",
+      themeTitle: "主题：{label}（点击切换为{next}）",
+      themeAriaState: "当前主题：{label}。切换为{next}",
+      langAria: "界面语言",
+      langTitle: "语言",
+      topProgressAria: "课程总进度",
+      topProgressTitle: "总进度：{done}/{total} 模块（{pct}%）",
+      updateBannerDefault: "有新版本的 OtterHTML 可用。",
+      updateNow: "立即更新",
+      updateLater: "稍后",
+      checkingUpdates: "检查中…",
+      checkUpdates: "检查更新",
+      updateDesktopOnly: "自动更新仅在桌面应用中可用。",
+      updateAvailable: "发现新版本：OtterHTML v{version}{note}",
+      updateLatest: "你已安装最新版本的 OtterHTML。",
+      updateError: "无法检查更新（离线？）。{msg}",
+      greetingNamed: "你好，{name}！· 100% 本地离线",
+      greetingDefault: "初学者版 · 100% 本地离线",
+      heroTitle: "轻松学习 HTML、CSS 和 JavaScript。",
+      heroLead: "每个模块包含两个简单步骤：先通过日常类比理解，再在无需联网或 API 的本地实时编辑器中练习。",
+      btnStartModule1: "开始第 1 模块",
+      btnContinueModule: "继续：第 {order} 模块",
+      btnReviewModule1: "复习第 1 模块",
+      btnOpenDailyHero: "每日挑战（今日 10 题）",
+      btnOpenSandbox: "自由实验室",
+      journeyAria: "总体进度",
+      journeyLabel: "你的进度",
+      journeyPercent: "已完成 {pct}%",
+      logicEyebrow: "第 0 步 · 背标签之前",
+      logicTitle: "HTML 背后的逻辑",
+      logicSubtitle: "理解这三个想法后，标签、CSS 和 JavaScript 都会迎刃而解。",
+      logicStep1: "1 · 树形结构",
+      logicCard1Title: "盒子套盒子 (DOM)",
+      logicCard1Body: "浏览器把标签转为父子树结构，嵌套的盒子请按相反顺序闭合。",
+      logicStep2: "2 · 语义",
+      logicCard2Title: "先说明是什么，再决定外观",
+      logicCard2Body: "HTML 描述元素用途（标题、列表、链接、表单），便于无障碍和搜索理解。",
+      logicStep3: "3 · 三层分离",
+      logicCard3Title: "HTML + CSS + JavaScript",
+      logicCard3Body: "HTML 负责结构，CSS 负责样式布局，JS 负责交互。",
+      logicFlowLabel: "浏览器读取顺序：",
+      logicPill1: "1. 读取文件",
+      logicPill2: "2. 构建 DOM 树",
+      logicPill3: "3. 应用 CSS",
+      logicPill4: "4. 运行 JS",
+      modulesHeading: "共 21 个模块：HTML5、CSS3 和 JavaScript",
+      modulesSub: "可按顺序学习，或按轨道筛选。",
+      trackFilterAria: "按主题筛选模块",
+      trackAll: "全部 (21)",
+      trackHtml: "HTML5 (9)",
+      trackCss: "CSS3 (6)",
+      trackJs: "JavaScript (6)",
+      contentNoticeModules: "提示：界面已翻译为中文，课程内容与题目目前为西班牙语。",
+      contentNoticeDaily: "提示：界面已翻译为中文，测验题目与解析目前为西班牙语。",
+      certCompletedTitle: "已完成本轨道！",
+      certCompletedDesc: "下载可打印的 HTML 格式个人学习记录。",
+      certDownload: "下载学习记录",
+      certDownloadTrack: "下载学习记录 ({track})",
+      btnBackHome: "← 返回路线",
+      tabLearn: "学习",
+      tabPractice: "练习",
+      analogyHeading: "Oli 的小类比",
+      mistakeHeading: "注意！初学者常见错误",
+      compareBad: "避免这样",
+      compareGood: "建议这样",
+      quizHeading: "练习前快速检查",
+      readyPractice: "准备好动手写代码了吗？",
+      btnGoPractice: "去练习 →",
+      practiceGoalTitle: "练习挑战",
+      editorPaneTitle: "HTML · CSS · JS 编辑器",
+      btnResetStarter: "重置",
+      btnResetStarterTitle: "恢复初始代码",
+      btnCheckCode: "检查我的代码 ✓",
+      btnShowHint: "查看提示",
+      btnShowSolution: "查看答案",
+      previewPaneTitle: "实时预览",
+      vpDesktop: "桌面",
+      vpMobile: "手机",
+      dailyEyebrow: "每天 10 道新题 · 共 310 题",
+      dailyTitleDefault: "今日快速问答",
+      dailyTitleNamed: "{name} 的快速问答",
+      dailySubtitle: "每天回答 10 道关于 HTML5、CSS3 和 JavaScript 的问题，整月不重复。",
+      dailyProgressToday: "今日 {done}/10",
+      dailyDayOf: "第 {day} / 31 天",
+      dailyStreakOne: "连续：{n} 天",
+      dailyStreakMany: "连续：{n} 天",
+      dailyBankCount: "{n} 道题",
+      btnReview: "复习 ({n})",
+      btnNotesOpen: "笔记 / 收藏 ({n})",
+      examTrackLabel: "模拟考轨道",
+      examTrackAll: "轨道：全部",
+      examTrackHtml: "轨道：HTML",
+      examTrackCss: "轨道：CSS",
+      examTrackJs: "轨道：JS",
+      btnExamStart: "模拟考试（20 题 · 15 分钟）",
+      btnExamFinish: "结束考试",
+      btnExamExit: "← 返回每日挑战",
+      dailyProgressAria: "每日挑战进度",
+      dailyDotsAria: "今日题目",
+      btnStarOff: "☆ 收藏",
+      btnStarOn: "★ 已收藏",
+      btnStarTitle: "星标收藏此题",
+      btnNote: "笔记",
+      btnNoteSaved: "笔记 ✓",
+      btnNoteTitle: "保存简短笔记",
+      dailyQCounter: "第 {i} / {n} 题",
+      reviewQCounter: "复习 {i} / {n}",
+      btnRepasoExit: "← 返回每日挑战",
+      noteEditorLabel: "你的个人笔记：",
+      noteEditorPlaceholder: "写下提醒或记忆技巧...",
+      btnNoteDelete: "删除笔记",
+      btnNoteCancel: "取消",
+      btnNoteSave: "保存笔记",
+      btnPrev: "← 上一题",
+      btnNext: "下一题 →",
+      reportLinkText: "报告此题错误",
+      reportLinkTitle: "在 GitHub Issues 打开预填报告（需要 GitHub 账号）",
+      weakPointsTitle: "各主题薄弱点",
+      weakPointsSub: "仅基于你的每日挑战作答",
+      weakPointsNotEnough: "数据尚不充足",
+      examAnswered: "已答 {done}/{total}",
+      examLabel: "模拟考：{track}",
+      sandboxEyebrow: "自由发挥，无限创意",
+      sandboxTitle: "自由实验室",
+      sandboxSub: "自由实验 HTML5、CSS3 和 JavaScript，随时检查标签、CSS、JS 与无障碍。",
+      templatesHeading: "引导模板",
+      templatePortfolio: "极简作品集",
+      templateLanding: "产品落地页",
+      templateTable: "响应式表格",
+      templateContact: "联系表单",
+      btnLoadTemplate: "加载模板",
+      challengesHeading: "实践挑战",
+      btnCheckChallenge: "检查挑战",
+      sandboxEditorTitle: "你的 index.html",
+      btnClear: "清空",
+      btnClearTitle: "清空编辑器",
+      btnLoadExample: "加载示例",
+      btnValidateCode: "验证代码",
+      btnDownloadHtml: "下载 .html ↓",
+      a11yClean: "✓ 基础无障碍：无警告",
+      a11yWarnOne: "⚠ 基础无障碍（1 条警告）",
+      a11yWarnMany: "⚠ 基础无障碍（{n} 条警告）",
+      cheatEyebrow: "口袋速查",
+      cheatTitle: "命令：HTML5、CSS3 和 JS",
+      cheatSub: "搜索任意 HTML 标签或 CSS 属性，或按分类筛选。",
+      cheatSearchLabel: "搜索 HTML 标签或 CSS 属性",
+      cheatSearchPlaceholder: "搜索标签、CSS 或 JS（如 flex, const, click...）",
+      nameModalTitle: "你好！你叫什么名字？",
+      nameModalSub: "选择头像并输入名字，以在此设备本地保存进度。",
+      nameModalPlaceholder: "输入你的名字...",
+      avatarPickerLabel: "选择头像：",
+      nameModalSave: "保存",
+      nameModalSkip: "暂不",
+      notesModalTitle: "笔记与收藏题目",
+      notesModalSub: "保存在本设备的个人提醒。",
+      btnCloseNotes: "关闭",
+      footerText: "OtterHTML · 100% 本地离线应用，循序渐进学习 HTML5、CSS3 和 JavaScript。",
+      btnExport: "导出进度",
+      btnImport: "导入进度",
+      btnResetAll: "重置全部进度",
+      importTooBig: "文件超过 10 MB，进度未修改。",
+      importReadError: "无法读取所选文件，进度未修改。",
+      importInvalidJson: "文件损坏或不是有效的 JSON，进度未修改。",
+      importErrorPrefix: "导入失败：{msg} 当前进度未修改。",
+      importConfirm: "用文件中的内容替换当前进度？\n\nApp: OtterHTML\nXP: {xp} XP\n已完成模块：{mods}",
+      importSaveError: "无法保存到本地存储。",
+      resetConfirm: "确定要清除所有本地进度和 XP 吗？"
+    },
+    lt: {
+      pageTitle: "OtterHTML — Mokykis HTML5, CSS3 ir JavaScript žingsnis po žingsnio",
+      brandSubtitle: "Praktikos sąsiuvinis",
+      navAria: "Pagrindinė navigacija",
+      navHome: "Kelias",
+      navDaily: "Dienos iššūkis",
+      navSandbox: "Laboratorija",
+      navCheat: "Komandos",
+      userNameDefault: "Tavo vardas",
+      userHello: "Labas, {name}",
+      editNameTitle: "Keisti vardą ir avatarą",
+      progressSummaryAria: "Tavo pažanga",
+      soundAria: "Įjungti arba išjungti garsą",
+      soundOnTitle: "Garsas įjungtas (spustelėk nutildyti)",
+      soundOffTitle: "Garsas išjungtas (spustelėk įjungti)",
+      themeLight: "Šviesi",
+      themeDark: "Tamsi",
+      themeBlue: "Mėlyna",
+      themeTitle: "Tema: {label} (keisti į {next})",
+      themeAriaState: "Dabartinė tema: {label}. Keisti į {next}",
+      langAria: "Sąsajos kalba",
+      langTitle: "Kalba",
+      topProgressAria: "Bendra kurso pažanga",
+      topProgressTitle: "Pažanga: {done}/{total} moduliai ({pct}%)",
+      updateBannerDefault: "Yra nauja OtterHTML versija.",
+      updateNow: "Atnaujinti dabar",
+      updateLater: "Vėliau",
+      checkingUpdates: "Tikrinama…",
+      checkUpdates: "Tikrinti atnaujinimus",
+      updateDesktopOnly: "Automatinis atnaujinimas veikia tik darbalaukio programoje.",
+      updateAvailable: "Nauja versija: OtterHTML v{version}{note}",
+      updateLatest: "Jau turi naujausią OtterHTML versiją.",
+      updateError: "Nepavyko patikrinti atnaujinimų (neprisijungus?). {msg}",
+      greetingNamed: "Labas, {name}! · 100% lokaliai ir be interneto",
+      greetingDefault: "Pradedančiųjų leidimas · 100% lokaliai ir be interneto",
+      heroTitle: "Mokykis HTML, CSS ir JavaScript be baimės.",
+      heroLead: "Kiekvienas modulis turi du paprastus žingsnius: pirmiausia mokaisi su kasdienėmis analogijomis, paskui praktikuojiesi vietiniame redaktoriuje be interneto ir API.",
+      btnStartModule1: "Pradėti 1 modulį",
+      btnContinueModule: "Tęsti: {order} modulis",
+      btnReviewModule1: "Kartoti 1 modulį",
+      btnOpenDailyHero: "Dienos iššūkis (10)",
+      btnOpenSandbox: "Laisva laboratorija",
+      journeyAria: "Bendra pažanga",
+      journeyLabel: "Tavo pažanga upėje",
+      journeyPercent: "{pct}% atlikta",
+      logicEyebrow: "0 žingsnis · Prieš mokantis žymų",
+      logicTitle: "Logika už HTML",
+      logicSubtitle: "Supratus šias tris idėjas, viskas kita (žymos, CSS ir JS) susidėlioja savaime.",
+      logicStep1: "1 · Medžio struktūra",
+      logicCard1Title: "Dėžutės dėžutėse (DOM)",
+      logicCard1Body: "Naršyklė žymas paverčia tėvų ir vaikų medžiu. Uždaryk įdėtas dėžutes atvirkštine tvarka.",
+      logicStep2: "2 · Prasmė",
+      logicCard2Title: "Pirma kas tai, paskui kaip atrodo",
+      logicCard2Body: "HTML aprašo paskirtį (antraštė, sąrašas, nuoroda, forma) ekrano skaitytuvams ir paieškai.",
+      logicStep3: "3 · Trys atskiri sluoksniai",
+      logicCard3Title: "HTML + CSS + JavaScript",
+      logicCard3Body: "HTML kuria struktūrą, CSS – spalvas ir išdėstymą, o JS reaguoja į naudotoją.",
+      logicFlowLabel: "Kaip skaito naršyklė:",
+      logicPill1: "1. Skaito failą",
+      logicPill2: "2. Sukuria DOM medį",
+      logicPill3: "3. Pritaiko CSS",
+      logicPill4: "4. Vykdo JS",
+      modulesHeading: "21 modulis: HTML5, CSS3 ir JavaScript",
+      modulesSub: "Eik iš eilės arba filtruok pagal sritį.",
+      trackFilterAria: "Filtruoti modulius pagal temą",
+      trackAll: "Visi (21)",
+      trackHtml: "HTML5 (9)",
+      trackCss: "CSS3 (6)",
+      trackJs: "JavaScript (6)",
+      contentNoticeModules: "Pastaba: sąsaja išversta į lietuvių kalbą, o mokomasis turinys ir klausimai šiuo metu yra ispanų kalba.",
+      contentNoticeDaily: "Pastaba: sąsaja išversta į lietuvių kalbą, o klausimai ir paaiškinimai šiuo metu yra ispanų kalba.",
+      certCompletedTitle: "Kelias baigtas!",
+      certCompletedDesc: "Atsisiųsk savo asmeninį studijų įrašą spausdinamu HTML formatu.",
+      certDownload: "Atsisiųsti pažymą",
+      certDownloadTrack: "Atsisiųsti pažymą ({track})",
+      btnBackHome: "← Atgal į kelią",
+      tabLearn: "Mokytis",
+      tabPractice: "Praktikuotis",
+      analogyHeading: "Greita Oli analogija",
+      mistakeHeading: "Dėmesio! Dažna klaida",
+      compareBad: "Venk",
+      compareGood: "Daryk taip",
+      quizHeading: "Greitas patikrinimas",
+      readyPractice: "Pasiruošęs rašyti tikrą kodą?",
+      btnGoPractice: "Eiti į praktiką →",
+      practiceGoalTitle: "Praktinė užduotis",
+      editorPaneTitle: "HTML · CSS · JS redaktorius",
+      btnResetStarter: "Atkurti",
+      btnResetStarterTitle: "Atkurti pradinį kodą",
+      btnCheckCode: "Patikrinti kodą ✓",
+      btnShowHint: "Užuomina",
+      btnShowSolution: "Rodyti sprendimą",
+      previewPaneTitle: "Tiesioginė peržiūra",
+      vpDesktop: "Kompiuteris",
+      vpMobile: "Telefonas",
+      dailyEyebrow: "10 naujų klausimų kasdien · 310 iš viso",
+      dailyTitleDefault: "Dienos greitieji klausimai",
+      dailyTitleNamed: "{name} greitieji klausimai",
+      dailySubtitle: "Atsakyk į 10 šiandienos klausimų apie HTML5, CSS3 ir JavaScript be pasikartojimų visą mėnesį.",
+      dailyProgressToday: "{done}/10 šiandien",
+      dailyDayOf: "{day} diena iš 31",
+      dailyStreakOne: "Serija: {n} diena",
+      dailyStreakMany: "Serija: {n} d.",
+      dailyBankCount: "{n} klausimų",
+      btnReview: "Kartoti ({n})",
+      btnNotesOpen: "Pastabos / Pažymėti ({n})",
+      examTrackLabel: "Bandomojo egzamino sritis",
+      examTrackAll: "Sritis: Visi",
+      examTrackHtml: "Sritis: HTML",
+      examTrackCss: "Sritis: CSS",
+      examTrackJs: "Sritis: JS",
+      btnExamStart: "Simuliacija (20 kl. · 15 min)",
+      btnExamFinish: "Baigti egzaminą",
+      btnExamExit: "← Atgal į dienos iššūkį",
+      dailyProgressAria: "Dienos iššūkio pažanga",
+      dailyDotsAria: "Šiandienos klausimai",
+      btnStarOff: "☆ Žymėti",
+      btnStarOn: "★ Pažymėta",
+      btnStarTitle: "Pažymėti klausimą žvaigždute",
+      btnNote: "Pastaba",
+      btnNoteSaved: "Pastaba ✓",
+      btnNoteTitle: "Išsaugoti trumpą pastabą",
+      dailyQCounter: "Klausimas {i} iš {n}",
+      reviewQCounter: "Kartojimas {i} iš {n}",
+      btnRepasoExit: "← Atgal į dienos iššūkį",
+      noteEditorLabel: "Tavo asmeninė pastaba:",
+      noteEditorPlaceholder: "Įrašyk priminimą ar patarimą...",
+      btnNoteDelete: "Ištrinti",
+      btnNoteCancel: "Atšaukti",
+      btnNoteSave: "Išsaugoti",
+      btnPrev: "← Ankstesnis",
+      btnNext: "Kitas →",
+      reportLinkText: "Pranešti apie klaidą klausime",
+      reportLinkTitle: "Atidaro užpildytą pranešimą GitHub Issues (reikalinga GitHub paskyra)",
+      weakPointsTitle: "Silpnosios vietos pagal temą",
+      weakPointsSub: "Tik pagal Dienos iššūkio atsakymus",
+      weakPointsNotEnough: "Dar nepakanka duomenų",
+      examAnswered: "Atsakyta {done}/{total}",
+      examLabel: "Simuliacija: {track}",
+      sandboxEyebrow: "Be taisyklių, tik kūryba",
+      sandboxTitle: "Laisva laboratorija",
+      sandboxSub: "Eksperimentuok su HTML5, CSS3 ir JavaScript ir tikrink žymas, CSS, JS bei prieinamumą.",
+      templatesHeading: "Šablonai",
+      templatePortfolio: "Minimalus portfolio",
+      templateLanding: "Produkto puslapis",
+      templateTable: "Pritaikoma lentelė",
+      templateContact: "Kontaktų forma",
+      btnLoadTemplate: "Įkelti šabloną",
+      challengesHeading: "Praktiniai iššūkiai",
+      btnCheckChallenge: "Tikrinti iššūkį",
+      sandboxEditorTitle: "Tavo index.html",
+      btnClear: "Išvalyti",
+      btnClearTitle: "Išvalyti redaktorių",
+      btnLoadExample: "Įkelti pavyzdį",
+      btnValidateCode: "Tikrinti kodą",
+      btnDownloadHtml: "Atsisiųsti .html ↓",
+      a11yClean: "✓ Bazinis prieinamumas: įspėjimų nėra",
+      a11yWarnOne: "⚠ Bazinis prieinamumas (1 įspėjimas)",
+      a11yWarnMany: "⚠ Bazinis prieinamumas ({n} įspėjimai)",
+      cheatEyebrow: "Kišeninė nuoroda",
+      cheatTitle: "Komandos: HTML5, CSS3 ir JS",
+      cheatSub: "Ieškok HTML žymų ar CSS savybių arba filtruok pagal kategoriją.",
+      cheatSearchLabel: "Ieškoti HTML žymos arba CSS savybės",
+      cheatSearchPlaceholder: "Ieškoti žymos, CSS ar JS (pvz., flex, const, click...)",
+      nameModalTitle: "Labas! Kuo tu vardu?",
+      nameModalSub: "Pasirink ikoną ir įrašyk vardą, kad pažanga būtų išsaugota šiame įrenginyje.",
+      nameModalPlaceholder: "Įrašyk savo vardą...",
+      avatarPickerLabel: "Pasirink avatarą:",
+      nameModalSave: "Išsaugoti",
+      nameModalSkip: "Ne dabar",
+      notesModalTitle: "Pastabos ir pažymėti klausimai",
+      notesModalSub: "Tavo asmeniniai priminimai, saugomi šiame įrenginyje.",
+      btnCloseNotes: "Uždaryti",
+      footerText: "OtterHTML · 100% vietinė programa be interneto mokytis HTML5, CSS3 ir JavaScript.",
+      btnExport: "Eksportuoti pažangą",
+      btnImport: "Importuoti pažangą",
+      btnResetAll: "Iš naujo nustatyti",
+      importTooBig: "Failas viršija 10 MB. Pažanga nepakeista.",
+      importReadError: "Nepavyko perskaityti failo. Pažanga nepakeista.",
+      importInvalidJson: "Failas sugadintas arba neteisingas JSON.",
+      importErrorPrefix: "Nepavyko importuoti: {msg}",
+      importConfirm: "Pakeisti dabartinę pažangą failo duomenimis?\n\nApp: OtterHTML\nXP: {xp} XP\nBaigti moduliai: {mods}",
+      importSaveError: "Nepavyko išsaugoti vietinėje atmintyje.",
+      resetConfirm: "Ar tikrai nori ištrinti visą vietinę pažangą ir XP?"
+    },
+    hi: {
+      pageTitle: "OtterHTML — HTML5, CSS3 और JavaScript चरण दर चरण सीखें",
+      brandSubtitle: "अभ्यास पुस्तिका",
+      navAria: "मुख्य नेविगेशन",
+      navHome: "पथ",
+      navDaily: "दैनिक चुनौती",
+      navSandbox: "लैब",
+      navCheat: "संदर्भ",
+      userNameDefault: "आपका नाम",
+      userHello: "नमस्ते, {name}",
+      editNameTitle: "नाम और अवतार बदलें",
+      progressSummaryAria: "आपकी प्रगति",
+      soundAria: "ध्वनि चालू या बंद करें",
+      soundOnTitle: "ध्वनि चालू (म्यूट करने के लिए क्लिक करें)",
+      soundOffTitle: "ध्वनि बंद (चालू करने के लिए क्लिक करें)",
+      themeLight: "हल्का",
+      themeDark: "गहरा",
+      themeBlue: "नीला आराम",
+      themeTitle: "थीम: {label} ({next} पर बदलें)",
+      themeAriaState: "वर्तमान थीम: {label}। {next} पर बदलें",
+      langAria: "इंटरफ़ेस भाषा",
+      langTitle: "भाषा",
+      topProgressAria: "कोर्स की कुल प्रगति",
+      topProgressTitle: "कुल प्रगति: {done}/{total} मॉड्यूल ({pct}%)",
+      updateBannerDefault: "OtterHTML का नया संस्करण उपलब्ध है।",
+      updateNow: "अभी अपडेट करें",
+      updateLater: "बाद में",
+      checkingUpdates: "जांच हो रही है…",
+      checkUpdates: "अपडेट जांचें",
+      updateDesktopOnly: "ऑटो-अपडेटर केवल डेस्कटॉप ऐप में उपलब्ध है।",
+      updateAvailable: "नया संस्करण उपलब्ध: OtterHTML v{version}{note}",
+      updateLatest: "आपके पास पहले से नवीनतम संस्करण है।",
+      updateError: "अपडेट की जांच नहीं हो सकी (ऑफ़लाइन?)। {msg}",
+      greetingNamed: "नमस्ते, {name}! · 100% लोकल व ऑफ़लाइन",
+      greetingDefault: "शुरुआती संस्करण · 100% लोकल व ऑफ़लाइन",
+      heroTitle: "बिना डर HTML, CSS और JavaScript सीखें।",
+      heroLead: "हर मॉड्यूल में दो सरल चरण हैं: पहले रोज़मर्रा के उदाहरणों से सीखें, फिर बिना इंटरनेट या API के स्थानीय लाइव एडिटर में अभ्यास करें।",
+      btnStartModule1: "मॉड्यूल 1 शुरू करें",
+      btnContinueModule: "जारी रखें: मॉड्यूल {order}",
+      btnReviewModule1: "मॉड्यूल 1 दोहराएँ",
+      btnOpenDailyHero: "दैनिक चुनौती (आज 10)",
+      btnOpenSandbox: "फ़्री लैब",
+      journeyAria: "कुल प्रगति",
+      journeyLabel: "नदी में आपकी प्रगति",
+      journeyPercent: "{pct}% पूर्ण",
+      logicEyebrow: "चरण 0 · टैग याद करने से पहले",
+      logicTitle: "HTML के पीछे का तर्क",
+      logicSubtitle: "इन तीन विचारों को समझते ही टैग, CSS और JavaScript सब आसान हो जाते हैं।",
+      logicStep1: "1 · ट्री संरचना",
+      logicCard1Title: "बॉक्स के अंदर बॉक्स (DOM)",
+      logicCard1Body: "ब्राउज़र आपके टैग को पैरेंट-चाइल्ड ट्री में बदलता है। नेस्टेड बॉक्स को उल्टे क्रम में बंद करें।",
+      logicStep2: "2 · अर्थ",
+      logicCard2Title: "पहले क्या है, फिर कैसा दिखे",
+      logicCard2Body: "HTML उद्देश्य बताता है (शीर्षक, सूची, लिंक, फ़ॉर्म) ताकि स्क्रीन रीडर और सर्च इंजन समझ सकें।",
+      logicStep3: "3 · तीन अलग परतें",
+      logicCard3Title: "HTML + CSS + JavaScript",
+      logicCard3Body: "HTML संरचना देता है, CSS रंग व लेआउट, और JS यूज़र क्रियाओं का जवाब देता है।",
+      logicFlowLabel: "ब्राउज़र कैसे पढ़ता है:",
+      logicPill1: "1. फ़ाइल पढ़ता है",
+      logicPill2: "2. DOM ट्री बनाता है",
+      logicPill3: "3. CSS लागू करता है",
+      logicPill4: "4. JS चलाता है",
+      modulesHeading: "सभी 21 मॉड्यूल: HTML5, CSS3 और JavaScript",
+      modulesSub: "क्रम से सीखें या विषय अनुसार फ़िल्टर करें।",
+      trackFilterAria: "विषय के अनुसार मॉड्यूल फ़िल्टर करें",
+      trackAll: "सभी (21)",
+      trackHtml: "HTML5 (9)",
+      trackCss: "CSS3 (6)",
+      trackJs: "JavaScript (6)",
+      contentNoticeModules: "नोट: इंटरफ़ेस हिंदी में अनुवादित है, जबकि मॉड्यूल सामग्री और प्रश्न वर्तमान में स्पैनिश में हैं।",
+      contentNoticeDaily: "नोट: इंटरफ़ेस हिंदी में अनुवादित है, जबकि क्विज़ प्रश्न और व्याख्या वर्तमान में स्पैनिश में हैं।",
+      certCompletedTitle: "पथ पूर्ण!",
+      certCompletedDesc: "प्रिंट करने योग्य HTML फ़ॉर्मेट में अपना अध्ययन रिकॉर्ड डाउनलोड करें।",
+      certDownload: "प्रमाणपत्र डाउनलोड करें",
+      certDownloadTrack: "प्रमाणपत्र डाउनलोड करें ({track})",
+      btnBackHome: "← पथ पर लौटें",
+      tabLearn: "सीखें",
+      tabPractice: "अभ्यास",
+      analogyHeading: "ओली की झटपट उपमा",
+      mistakeHeading: "ध्यान दें! आम गलती",
+      compareBad: "इससे बचें",
+      compareGood: "ऐसे करें",
+      quizHeading: "अभ्यास से पहले त्वरित जांच",
+      readyPractice: "असली कोड लिखने के लिए तैयार?",
+      btnGoPractice: "अभ्यास पर जाएँ →",
+      practiceGoalTitle: "अभ्यास चुनौती",
+      editorPaneTitle: "HTML · CSS · JS एडिटर",
+      btnResetStarter: "रीसेट",
+      btnResetStarterTitle: "शुरुआती कोड वापस लाएँ",
+      btnCheckCode: "मेरा कोड जांचें ✓",
+      btnShowHint: "संकेत दें",
+      btnShowSolution: "समाधान देखें",
+      previewPaneTitle: "लाइव प्रीव्यू",
+      vpDesktop: "डेस्कटॉप",
+      vpMobile: "मोबाइल",
+      dailyEyebrow: "हर दिन 10 नए प्रश्न · कुल 310",
+      dailyTitleDefault: "आज के त्वरित प्रश्न",
+      dailyTitleNamed: "{name} के त्वरित प्रश्न",
+      dailySubtitle: "HTML5, CSS3 और JavaScript पर आज के 10 प्रश्नों के उत्तर दें — पूरे महीने कोई दोहराव नहीं।",
+      dailyProgressToday: "आज {done}/10",
+      dailyDayOf: "दिन {day} / 31",
+      dailyStreakOne: "लगातार: {n} दिन",
+      dailyStreakMany: "लगातार: {n} दिन",
+      dailyBankCount: "{n} प्रश्न",
+      btnReview: "दोहराएँ ({n})",
+      btnNotesOpen: "नोट्स / चिह्नित ({n})",
+      examTrackLabel: "मॉक परीक्षा पथ",
+      examTrackAll: "पथ: सभी",
+      examTrackHtml: "पथ: HTML",
+      examTrackCss: "पथ: CSS",
+      examTrackJs: "पथ: JS",
+      btnExamStart: "मॉक परीक्षा (20 प्रश्न · 15 मि)",
+      btnExamFinish: "परीक्षा समाप्त करें",
+      btnExamExit: "← दैनिक चुनौती पर लौटें",
+      dailyProgressAria: "दैनिक चुनौती प्रगति",
+      dailyDotsAria: "आज के प्रश्न",
+      btnStarOff: "☆ चिह्नित करें",
+      btnStarOn: "★ चिह्नित",
+      btnStarTitle: "प्रश्न को तारे से चिह्नित करें",
+      btnNote: "नोट",
+      btnNoteSaved: "नोट ✓",
+      btnNoteTitle: "छोटा नोट सहेजें",
+      dailyQCounter: "प्रश्न {i} / {n}",
+      reviewQCounter: "पुनरावलोकन {i} / {n}",
+      btnRepasoExit: "← दैनिक चुनौती पर लौटें",
+      noteEditorLabel: "आपका व्यक्तिगत नोट:",
+      noteEditorPlaceholder: "याद रखने के लिए कोई संकेत लिखें...",
+      btnNoteDelete: "हटाएँ",
+      btnNoteCancel: "रद्द करें",
+      btnNoteSave: "सहेजें",
+      btnPrev: "← पिछला",
+      btnNext: "अगला →",
+      reportLinkText: "इस प्रश्न में त्रुटि रिपोर्ट करें",
+      reportLinkTitle: "GitHub Issues पर पूर्व-भरा रिपोर्ट खोलता है (GitHub खाता आवश्यक)",
+      weakPointsTitle: "विषयवार कमजोर क्षेत्र",
+      weakPointsSub: "केवल दैनिक चुनौती के उत्तरों पर आधारित",
+      weakPointsNotEnough: "अभी पर्याप्त डेटा नहीं है",
+      examAnswered: "{done}/{total} उत्तरित",
+      examLabel: "मॉक परीक्षा: {track}",
+      sandboxEyebrow: "कोई नियम नहीं, केवल रचनात्मकता",
+      sandboxTitle: "फ़्री लैब",
+      sandboxSub: "HTML5, CSS3 और JavaScript के साथ खुलकर प्रयोग करें और टैग, CSS, JS व एक्सेसिबिलिटी जांचें।",
+      templatesHeading: "निर्देशित टेम्पलेट",
+      templatePortfolio: "मिनिमल पोर्टफ़ोलियो",
+      templateLanding: "प्रोडक्ट लैंडिंग",
+      templateTable: "रिस्पॉन्सिव तालिका",
+      templateContact: "संपर्क फ़ॉर्म",
+      btnLoadTemplate: "टेम्पलेट लोड करें",
+      challengesHeading: "व्यावहारिक चुनौतियाँ",
+      btnCheckChallenge: "चुनौती जांचें",
+      sandboxEditorTitle: "आपकी index.html फ़ाइल",
+      btnClear: "साफ़ करें",
+      btnClearTitle: "एडिटर खाली करें",
+      btnLoadExample: "उदाहरण लोड करें",
+      btnValidateCode: "कोड सत्यापित करें",
+      btnDownloadHtml: ".html डाउनलोड करें ↓",
+      a11yClean: "✓ बुनियादी एक्सेसिबिलिटी: कोई चेतावनी नहीं",
+      a11yWarnOne: "⚠ बुनियादी एक्सेसिबिलिटी (1 चेतावनी)",
+      a11yWarnMany: "⚠ बुनियादी एक्सेसिबिलिटी ({n} चेतावनियाँ)",
+      cheatEyebrow: "पॉकेट संदर्भ",
+      cheatTitle: "कमांड्स: HTML5, CSS3 और JS",
+      cheatSub: "कोई भी HTML टैग या CSS प्रॉपर्टी खोजें या श्रेणी अनुसार फ़िल्टर करें।",
+      cheatSearchLabel: "HTML टैग या CSS प्रॉपर्टी खोजें",
+      cheatSearchPlaceholder: "टैग, CSS या JS खोजें (जैसे: flex, const, click...)",
+      nameModalTitle: "नमस्ते! आपका नाम क्या है?",
+      nameModalSub: "इस डिवाइस पर प्रगति सहेजने के लिए अवतार चुनें और नाम लिखें।",
+      nameModalPlaceholder: "यहाँ अपना नाम लिखें...",
+      avatarPickerLabel: "अपना अवतार चुनें:",
+      nameModalSave: "सहेजें",
+      nameModalSkip: "अभी नहीं",
+      notesModalTitle: "नोट्स और चिह्नित प्रश्न",
+      notesModalSub: "इस डिवाइस पर सहेजे गए आपके व्यक्तिगत रिमाइंडर।",
+      btnCloseNotes: "बंद करें",
+      footerText: "OtterHTML · HTML5, CSS3 और JavaScript सीखने के लिए 100% लोकल व ऑफ़लाइन ऐप।",
+      btnExport: "प्रगति निर्यात करें",
+      btnImport: "प्रगति आयात करें",
+      btnResetAll: "सब रीसेट करें",
+      importTooBig: "फ़ाइल 10 MB से बड़ी है। प्रगति नहीं बदली गई।",
+      importReadError: "फ़ाइल पढ़ी नहीं जा सकी। प्रगति नहीं बदली गई।",
+      importInvalidJson: "फ़ाइल खराब है या अमान्य JSON है।",
+      importErrorPrefix: "आयात विफल: {msg}",
+      importConfirm: "वर्तमान प्रगति को फ़ाइल से बदलें?\n\nApp: OtterHTML\nXP: {xp} XP\nपूर्ण मॉड्यूल: {mods}",
+      importSaveError: "लोकल स्टोरेज में सहेजा नहीं जा सका।",
+      resetConfirm: "क्या आप वाकई अपनी सारी स्थानीय प्रगति और XP मिटाना चाहते हैं?"
+    }
+  };
+
+  function getSavedLang() {
+    try {
+      const v = localStorage.getItem(LANG_STORAGE_KEY);
+      if (v && SUPPORTED_LANGS.includes(v)) return v;
+    } catch (_) {}
+    return "es";
+  }
+
+  let currentLang = getSavedLang();
+  let updateCheckScheduled = false;
+
+  function t(key, vars) {
+    const dict = OTTER_I18N[currentLang] || OTTER_I18N.es;
+    let str = Object.prototype.hasOwnProperty.call(dict, key)
+      ? dict[key]
+      : (OTTER_I18N.es[key] || key);
+    if (vars && typeof vars === "object") {
+      Object.keys(vars).forEach((k) => {
+        str = str.replaceAll(`{${k}}`, String(vars[k]));
+      });
+    }
+    return str;
+  }
+
+  function setText(selector, key, vars) {
+    const el = document.querySelector(selector);
+    if (el) el.textContent = t(key, vars);
+  }
+
+  function setAttr(selector, attr, key, vars) {
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute(attr, t(key, vars));
+  }
+
+  function applyStaticI18n() {
+    document.documentElement.lang = currentLang;
+    document.title = t("pageTitle");
+
+    const langSelect = $("lang-select");
+    if (langSelect) {
+      langSelect.value = currentLang;
+      langSelect.setAttribute("aria-label", t("langAria"));
+      langSelect.title = t("langTitle");
+    }
+
+    setText(".brand-text small", "brandSubtitle");
+    setAttr("nav.main-nav", "aria-label", "navAria");
+    setText("#nav-home", "navHome");
+    setText("#nav-daily", "navDaily");
+    setText("#nav-sandbox", "navSandbox");
+    setText("#nav-cheatsheet", "navCheat");
+    setAttr("#btn-edit-name", "title", "editNameTitle");
+    setAttr(".progress-summary", "aria-label", "progressSummaryAria");
+    setAttr("#btn-toggle-sound", "aria-label", "soundAria");
+    setAttr("#top-progress-track", "aria-label", "topProgressAria");
+    setText("#btn-install-update", "updateNow");
+    setText("#btn-dismiss-update", "updateLater");
+
+    setText("#home-title", "heroTitle");
+    setText(".hero-lead", "heroLead");
+    setText("#btn-open-daily-hero", "btnOpenDailyHero");
+    setText("#btn-open-sandbox", "btnOpenSandbox");
+    setAttr(".journey-bar-wrap", "aria-label", "journeyAria");
+    const jLabel = document.querySelector(".journey-bar-meta span:first-child");
+    if (jLabel) jLabel.textContent = t("journeyLabel");
+
+    setText("#html-logic-section .logic-header .eyebrow", "logicEyebrow");
+    setText("#html-logic-heading", "logicTitle");
+    setText("#html-logic-section .logic-header > p:last-child", "logicSubtitle");
+    const lCards = document.querySelectorAll("#html-logic-section .logic-card");
+    if (lCards[0]) {
+      const s = lCards[0].querySelector(".logic-step"); if (s) s.textContent = t("logicStep1");
+      const h = lCards[0].querySelector("h3"); if (h) h.textContent = t("logicCard1Title");
+      const p = lCards[0].querySelector("p"); if (p) p.textContent = t("logicCard1Body");
+    }
+    if (lCards[1]) {
+      const s = lCards[1].querySelector(".logic-step"); if (s) s.textContent = t("logicStep2");
+      const h = lCards[1].querySelector("h3"); if (h) h.textContent = t("logicCard2Title");
+      const p = lCards[1].querySelector("p"); if (p) p.textContent = t("logicCard2Body");
+    }
+    if (lCards[2]) {
+      const s = lCards[2].querySelector(".logic-step"); if (s) s.textContent = t("logicStep3");
+      const h = lCards[2].querySelector("h3"); if (h) h.textContent = t("logicCard3Title");
+      const p = lCards[2].querySelector("p"); if (p) p.textContent = t("logicCard3Body");
+    }
+    setText(".logic-flow strong", "logicFlowLabel");
+    const pills = document.querySelectorAll(".logic-flow .logic-pill");
+    if (pills[0]) pills[0].textContent = t("logicPill1");
+    if (pills[1]) pills[1].textContent = t("logicPill2");
+    if (pills[2]) pills[2].textContent = t("logicPill3");
+    if (pills[3]) pills[3].textContent = t("logicPill4");
+
+    setText("#modules-heading", "modulesHeading");
+    setText(".modules-section .section-head > p", "modulesSub");
+    setAttr(".track-filter-bar", "aria-label", "trackFilterAria");
+    setText('.track-btn[data-track="all"]', "trackAll");
+    setText('.track-btn[data-track="html"]', "trackHtml");
+    setText('.track-btn[data-track="css"]', "trackCss");
+    setText('.track-btn[data-track="js"]', "trackJs");
+
+    const noticeMod = $("modules-lang-notice");
+    if (noticeMod) {
+      const msg = currentLang !== "es" ? t("contentNoticeModules") : "";
+      noticeMod.textContent = msg;
+      noticeMod.hidden = !msg;
+    }
+    const noticeDaily = $("daily-lang-notice");
+    if (noticeDaily) {
+      const msg = currentLang !== "es" ? t("contentNoticeDaily") : "";
+      noticeDaily.textContent = msg;
+      noticeDaily.hidden = !msg;
+    }
+
+    setText("#btn-back-home", "btnBackHome");
+    const tl = $("tab-learn");
+    if (tl) {
+      tl.textContent = "";
+      const sn = document.createElement("span");
+      sn.className = "step-num";
+      sn.textContent = "1";
+      tl.appendChild(sn);
+      tl.appendChild(document.createTextNode(" " + t("tabLearn")));
+    }
+    const tp = $("tab-practice");
+    if (tp) {
+      tp.textContent = "";
+      const sn = document.createElement("span");
+      sn.className = "step-num";
+      sn.textContent = "2";
+      tp.appendChild(sn);
+      tp.appendChild(document.createTextNode(" " + t("tabPractice")));
+    }
+    setText("#lesson-analogy-box strong", "analogyHeading");
+    setText("#lesson-mistake-panel h3", "mistakeHeading");
+    setText(".compare-bad .compare-label", "compareBad");
+    setText(".compare-good .compare-label", "compareGood");
+    setText("#lesson-quiz-card h3", "quizHeading");
+    setText(".phase-footer-cta p", "readyPractice");
+    setText("#btn-go-practice", "btnGoPractice");
+    setText("#practice-goal-title", "practiceGoalTitle");
+    setText("#phase-practice .editor-column .pane-title", "editorPaneTitle");
+    setText("#btn-reset-starter", "btnResetStarter");
+    setAttr("#btn-reset-starter", "title", "btnResetStarterTitle");
+    setText("#btn-check-code", "btnCheckCode");
+    setText("#btn-show-hint", "btnShowHint");
+    setText("#btn-show-solution", "btnShowSolution");
+    setText("#phase-practice .preview-column .pane-title", "previewPaneTitle");
+    document.querySelectorAll('.vp-btn[data-mode="desktop"]').forEach((b) => { b.textContent = t("vpDesktop"); });
+    document.querySelectorAll('.vp-btn[data-mode="mobile"]').forEach((b) => { b.textContent = t("vpMobile"); });
+
+    setText("#daily-eyebrow", "dailyEyebrow");
+    setText("#daily-subtitle", "dailySubtitle");
+    setText('label[for="exam-track-select"]', "examTrackLabel");
+    setAttr("#exam-track-select", "aria-label", "examTrackLabel");
+    setText('#exam-track-select option[value="ALL"]', "examTrackAll");
+    setText('#exam-track-select option[value="html"]', "examTrackHtml");
+    setText('#exam-track-select option[value="css"]', "examTrackCss");
+    setText('#exam-track-select option[value="js"]', "examTrackJs");
+    setText("#btn-exam-start", "btnExamStart");
+    setText("#btn-exam-finish", "btnExamFinish");
+    setText("#btn-exam-exit", "btnExamExit");
+    setAttr(".daily-progress-track", "aria-label", "dailyProgressAria");
+    setAttr("#daily-dots", "aria-label", "dailyDotsAria");
+    setAttr("#btn-question-star", "title", "btnStarTitle");
+    setAttr("#btn-question-note", "title", "btnNoteTitle");
+    setText("#btn-repaso-exit", "btnRepasoExit");
+    setText('label[for="question-note-input"]', "noteEditorLabel");
+    setAttr("#question-note-input", "placeholder", "noteEditorPlaceholder");
+    setText("#btn-note-delete", "btnNoteDelete");
+    setText("#btn-note-cancel", "btnNoteCancel");
+    setText("#btn-note-save", "btnNoteSave");
+    setText("#btn-daily-prev", "btnPrev");
+    setText("#btn-daily-next", "btnNext");
+    setText("#daily-report-link", "reportLinkText");
+    setAttr("#daily-report-link", "title", "reportLinkTitle");
+
+    setText("#view-sandbox .section-head .eyebrow", "sandboxEyebrow");
+    setText("#sandbox-title", "sandboxTitle");
+    setText("#view-sandbox .section-head > p:last-child", "sandboxSub");
+    const sbCards = document.querySelectorAll(".sandbox-tool-card h2");
+    if (sbCards[0]) sbCards[0].textContent = t("templatesHeading");
+    if (sbCards[1]) sbCards[1].textContent = t("challengesHeading");
+    setText('#sandbox-template-select option[value="portfolio"]', "templatePortfolio");
+    setText('#sandbox-template-select option[value="landing"]', "templateLanding");
+    setText('#sandbox-template-select option[value="table"]', "templateTable");
+    setText('#sandbox-template-select option[value="contact"]', "templateContact");
+    setText("#btn-sandbox-load-template", "btnLoadTemplate");
+    setText("#btn-sandbox-check-challenge", "btnCheckChallenge");
+    setText("#view-sandbox .editor-column .pane-title", "sandboxEditorTitle");
+    setText("#btn-sandbox-clear", "btnClear");
+    setAttr("#btn-sandbox-clear", "title", "btnClearTitle");
+    setText("#btn-sandbox-template", "btnLoadExample");
+    setText("#btn-sandbox-check", "btnValidateCode");
+    setText("#btn-sandbox-download", "btnDownloadHtml");
+    setText("#view-sandbox .preview-column .pane-title", "previewPaneTitle");
+
+    setText("#view-cheatsheet .section-head .eyebrow", "cheatEyebrow");
+    setText("#cheat-title", "cheatTitle");
+    setText("#view-cheatsheet .section-head > p:last-child", "cheatSub");
+    setText('label[for="cheat-search"]', "cheatSearchLabel");
+    setAttr("#cheat-search", "placeholder", "cheatSearchPlaceholder");
+
+    setText("#name-modal-title", "nameModalTitle");
+    setText("#name-modal .name-modal > p", "nameModalSub");
+    setAttr("#user-name-input", "placeholder", "nameModalPlaceholder");
+    setText(".avatar-picker-label", "avatarPickerLabel");
+    setText('#name-form button[type="submit"]', "nameModalSave");
+    setText("#btn-skip-name", "nameModalSkip");
+    setText("#notes-modal-title", "notesModalTitle");
+    setText("#notes-modal-sub", "notesModalSub");
+    setText("#btn-close-notes", "btnCloseNotes");
+
+    setText(".footer-inner > p", "footerText");
+    setText("#btn-check-updates", "checkUpdates");
+    setText("#btn-export-progress", "btnExport");
+    setText("#btn-import-progress", "btnImport");
+    setText("#btn-reset-all-progress", "btnResetAll");
+  }
+
+  function setLanguage(lang) {
+    const valid = SUPPORTED_LANGS.includes(lang) ? lang : "es";
+    currentLang = valid;
+    try { localStorage.setItem(LANG_STORAGE_KEY, valid); } catch (_) {}
+    applyStaticI18n();
+    renderProgressHeader();
+    renderTrackCertBanner();
+    const sbEd = $("sandbox-editor");
+    if (sbEd) renderA11yLinter(sbEd.value);
+    updateNotesCountButton();
+    if (state.examActive) {
+      renderExamView();
+    } else {
+      renderDailyQuiz();
+    }
+    renderWeakPoints();
+  }
+
   const LOGO_URI = window.OTTER_LOGO_URI || "";
   const VOID_TAGS = new Set([
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
@@ -3249,14 +5393,14 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     btn.textContent = on ? "🔊" : "🔇";
     btn.classList.toggle("muted", !on);
     btn.setAttribute("aria-pressed", String(on));
-    btn.title = on ? "Sonido activado (clic para silenciar)" : "Sonido silenciado (clic para activar)";
+    btn.title = on ? t("soundOnTitle") : t("soundOffTitle");
   }
 
   const THEME_ORDER = ["light", "dark", "blue"];
   const THEME_META = {
-    light: { icon: "☀️", label: "Claro", next: "Oscuro" },
-    dark: { icon: "🌙", label: "Oscuro", next: "Descanso visual azul" },
-    blue: { icon: "💧", label: "Descanso azul", next: "Claro" },
+    light: { icon: "☀️", labelKey: "themeLight", nextKey: "themeDark" },
+    dark: { icon: "🌙", labelKey: "themeDark", nextKey: "themeBlue" },
+    blue: { icon: "💧", labelKey: "themeBlue", nextKey: "themeLight" },
   };
 
   function applyTheme(theme) {
@@ -3265,9 +5409,11 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const btn = $("btn-toggle-theme");
     if (btn) {
       const m = THEME_META[valid];
+      const label = t(m.labelKey);
+      const next = t(m.nextKey);
       btn.textContent = m.icon;
-      btn.title = `Tema: ${m.label} (clic para cambiar a ${m.next})`;
-      btn.setAttribute("aria-label", `Tema actual: ${m.label}. Cambiar a ${m.next}`);
+      btn.title = t("themeTitle", { label, next });
+      btn.setAttribute("aria-label", t("themeAriaState", { label, next }));
     }
   }
 
@@ -3296,7 +5442,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     text.textContent = message;
     installBtn.hidden = !showInstallBtn;
     installBtn.disabled = false;
-    installBtn.textContent = "Actualizar ahora";
+    installBtn.textContent = t("updateNow");
     banner.hidden = false;
   }
 
@@ -3315,31 +5461,31 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const btn = $("btn-check-updates");
     if (manual && btn) {
       btn.disabled = true;
-      btn.textContent = "Buscando…";
+      btn.textContent = t("checkingUpdates");
     }
     try {
       const p = tauriInvoke("check_for_update");
       if (!p) {
-        if (manual) showUpdateBanner("El autoactualizador solo está disponible en la app de escritorio.", false);
+        if (manual) showUpdateBanner(t("updateDesktopOnly"), false);
         return;
       }
       const res = await p;
       if (res && res.available) {
         pendingUpdateVersion = res.version || "";
         const note = res.body ? ` — ${res.body.split("\n")[0].slice(0, 90)}` : "";
-        showUpdateBanner(`Nueva versión disponible: OtterHTML v${pendingUpdateVersion}${note}`, true);
+        showUpdateBanner(t("updateAvailable", { version: pendingUpdateVersion, note }), true);
       } else if (manual) {
-        showUpdateBanner("Ya tienes la última versión de OtterHTML instalada.", false);
+        showUpdateBanner(t("updateLatest"), false);
       }
     } catch (err) {
       if (manual) {
         const msg = String(err || "").slice(0, 120);
-        showUpdateBanner(`No se pudo comprobar actualizaciones (¿sin conexión?). ${msg}`, false);
+        showUpdateBanner(t("updateError", { msg }), false);
       }
     } finally {
       if (manual && btn) {
         btn.disabled = false;
-        btn.textContent = "Buscar actualizaciones";
+        btn.textContent = t("checkUpdates");
       }
     }
   }
@@ -3952,7 +6098,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const name = (state.progress.user_name || "").trim();
     const nameSpan = $("header-user-name");
     if (nameSpan) {
-      nameSpan.textContent = name ? `Hola, ${name}` : "Tu nombre";
+      nameSpan.textContent = name ? t("userHello", { name }) : t("userNameDefault");
     }
     const avImg = $("header-user-avatar");
     const av = getAvatarById(state.progress.user_avatar);
@@ -3970,14 +6116,14 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const greeting = $("home-greeting");
     if (greeting) {
       greeting.textContent = name
-        ? `¡Hola, ${name}! · 100% local y sin internet`
-        : "Edición para principiantes · 100% local y sin internet";
+        ? t("greetingNamed", { name })
+        : t("greetingDefault");
     }
     const dailyTitle = $("daily-title");
     if (dailyTitle) {
       dailyTitle.textContent = name
-        ? `Preguntas rápidas de ${name}`
-        : "Preguntas rápidas del día";
+        ? t("dailyTitleNamed", { name })
+        : t("dailyTitleDefault");
     }
   }
 
@@ -3988,24 +6134,27 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const pct = Math.round((done / total) * 100);
     $("xp-display").textContent = `${state.progress.xp} XP`;
     $("modules-done-display").textContent = `${done}/${total}`;
-    $("journey-percent").textContent = `${pct}% completado`;
+    $("journey-percent").textContent = t("journeyPercent", { pct });
     $("journey-bar-fill").style.width = `${pct}%`;
     const topFill = $("top-progress-fill");
     const topTrack = $("top-progress-track");
     if (topFill && topTrack) {
       topFill.style.width = `${pct}%`;
       topTrack.setAttribute("aria-valuenow", String(pct));
-      topTrack.title = `Progreso general: ${done}/${total} módulos (${pct}%)`;
+      topTrack.title = t("topProgressTitle", { done, total, pct });
     }
     renderSoundButton();
     applyTheme(state.progress.theme);
     syncAppVersionLabel();
-    setTimeout(() => checkForUpdates(false), 2500);
+    if (!updateCheckScheduled) {
+      updateCheckScheduled = true;
+      setTimeout(() => checkForUpdates(false), 2500);
+    }
 
     const nextMod = state.modules.find((m) => !state.progress.completed_modules.includes(m.id));
     $("btn-start-journey").textContent = nextMod
-      ? (done === 0 ? "Empezar Módulo 1" : `Continuar: Módulo ${nextMod.order}`)
-      : "Repasar Módulo 1";
+      ? (done === 0 ? t("btnStartModule1") : t("btnContinueModule", { order: nextMod.order }))
+      : t("btnReviewModule1");
   }
 
   const TRACK_CERT_LABELS = {
@@ -4217,8 +6366,8 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     }
     banner.hidden = false;
     banner.innerHTML = `<div class="cert-banner-text">
-      <strong>¡Ruta completada!</strong>
-      <span>Descarga tu constancia de estudio personal en formato HTML imprimible.</span>
+      <strong>${escapeHtml(t("certCompletedTitle"))}</strong>
+      <span>${escapeHtml(t("certCompletedDesc"))}</span>
     </div>
     <div class="cert-banner-actions"></div>`;
     const actions = banner.querySelector(".cert-banner-actions");
@@ -4227,8 +6376,8 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       btn.type = "button";
       btn.className = "btn btn-primary";
       btn.textContent = completedTracks.length === 1
-        ? "Descargar constancia"
-        : `Descargar constancia (${TRACK_CERT_LABELS[tr] || tr})`;
+        ? t("certDownload")
+        : t("certDownloadTrack", { track: TRACK_CERT_LABELS[tr] || tr });
       btn.addEventListener("click", () => downloadCertificate(tr));
       actions.appendChild(btn);
     });
@@ -4613,7 +6762,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         return `<div class="weak-point-row">
           <span class="weak-point-name">${escapeHtml(r.label)}</span>
           <div class="weak-point-bar"><div class="weak-point-fill" style="width:0%"></div></div>
-          <span class="weak-point-val">Aún sin datos suficientes</span>
+          <span class="weak-point-val">${escapeHtml(t("weakPointsNotEnough"))}</span>
         </div>`;
       }
       const cls = r.pct < 50 ? " low" : r.pct < 80 ? " mid" : "";
@@ -4624,8 +6773,8 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       </div>`;
     }).join("");
     panel.innerHTML = `<div class="weak-points-head">
-      <h2>Puntos débiles por tema</h2>
-      <span>Basado únicamente en tus respuestas del Reto Diario</span>
+      <h2>${escapeHtml(t("weakPointsTitle"))}</h2>
+      <span>${escapeHtml(t("weakPointsSub"))}</span>
     </div>
     <div class="weak-points-list">${listHtml}</div>`;
   }
@@ -4675,7 +6824,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
   function updateNotesCountButton() {
     const btn = $("btn-open-notes");
     if (!btn) return;
-    btn.textContent = `Notas / Marcadas (${getSavedNotesAndMarksCount()})`;
+    btn.textContent = t("btnNotesOpen", { n: getSavedNotesAndMarksCount() });
   }
 
   function getActiveDailyOrExamQuestion() {
@@ -4711,13 +6860,13 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     if (starBtn) {
       starBtn.hidden = false;
       starBtn.classList.toggle("active", isStarred);
-      starBtn.textContent = isStarred ? "★ Marcada" : "☆ Marcar";
+      starBtn.textContent = isStarred ? t("btnStarOn") : t("btnStarOff");
       starBtn.setAttribute("aria-pressed", String(isStarred));
     }
     if (noteBtn) {
       noteBtn.hidden = false;
       noteBtn.classList.toggle("active", Boolean(existingNote));
-      noteBtn.textContent = existingNote ? "Nota ✓" : "Nota";
+      noteBtn.textContent = existingNote ? t("btnNoteSaved") : t("btnNote");
       noteBtn.setAttribute("aria-expanded", String(state.noteEditorOpen));
     }
     if (editor && input) {
@@ -4976,8 +7125,8 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const answeredCount = queue.filter((_, idx) => state.examAnswers[idx] !== undefined).length;
     const trackLabels = { ALL: "Todas", html: "HTML", css: "CSS", js: "JavaScript" };
 
-    $("daily-progress-chip").textContent = `${answeredCount}/${total} respondidas`;
-    $("daily-day-chip").textContent = `Simulacro: ${trackLabels[state.examTrack] || state.examTrack}`;
+    $("daily-progress-chip").textContent = t("examAnswered", { done: answeredCount, total });
+    $("daily-day-chip").textContent = t("examLabel", { track: trackLabels[state.examTrack] || state.examTrack });
     $("daily-progress-fill").style.width = `${total > 0 ? Math.round((answeredCount / total) * 100) : 0}%`;
 
     // Dots
@@ -5158,7 +7307,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     renderWeakPoints();
 
     if (repasoBtn) {
-      repasoBtn.textContent = `Repasar (${dueList.length})`;
+      repasoBtn.textContent = t("btnReview", { n: dueList.length });
       repasoBtn.disabled = dueList.length === 0;
       repasoBtn.hidden = state.repasoActive;
     }
@@ -5175,10 +7324,10 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       }
     });
 
-    $("daily-progress-chip").textContent = `${answeredCount}/10 hoy`;
-    $("daily-day-chip").textContent = `Día ${dayNumber} de 31`;
-    $("daily-streak-chip").textContent = `Racha: ${dq.streak} ${dq.streak === 1 ? "día" : "días"}`;
-    $("daily-bank-chip").textContent = `${state.dailyQuestions.length} preguntas`;
+    $("daily-progress-chip").textContent = t("dailyProgressToday", { done: answeredCount });
+    $("daily-day-chip").textContent = t("dailyDayOf", { day: dayNumber });
+    $("daily-streak-chip").textContent = dq.streak === 1 ? t("dailyStreakOne", { n: dq.streak }) : t("dailyStreakMany", { n: dq.streak });
+    $("daily-bank-chip").textContent = t("dailyBankCount", { n: state.dailyQuestions.length });
     $("daily-progress-fill").style.width = `${answeredCount * 10}%`;
 
     if (state.repasoActive) {
@@ -5780,12 +7929,13 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const warnings = runA11yLinter(rawHtml);
     if (warnings.length === 0) {
       panel.className = "a11y-linter-panel clean";
-      panel.innerHTML = `<div class="a11y-linter-head">✓ Accesibilidad básica: sin avisos</div>`;
+      panel.innerHTML = `<div class="a11y-linter-head">${escapeHtml(t("a11yClean"))}</div>`;
       return;
     }
     panel.className = "a11y-linter-panel warn";
     const items = warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join("");
-    panel.innerHTML = `<div class="a11y-linter-head">⚠ Accesibilidad básica (${warnings.length} ${warnings.length === 1 ? "aviso" : "avisos"})</div><ul class="a11y-linter-list">${items}</ul>`;
+    const head = warnings.length === 1 ? t("a11yWarnOne") : t("a11yWarnMany", { n: warnings.length });
+    panel.innerHTML = `<div class="a11y-linter-head">${escapeHtml(head)}</div><ul class="a11y-linter-list">${items}</ul>`;
   }
 
   function renderChallengeResults(challenge, checks) {
@@ -5987,6 +8137,11 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
 
   function bindEvents() {
     $("brand-home").addEventListener("click", (e) => { e.preventDefault(); switchView("home"); });
+    const langSel = $("lang-select");
+    if (langSel) {
+      langSel.value = currentLang;
+      langSel.addEventListener("change", (e) => setLanguage(e.target.value));
+    }
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
@@ -6454,13 +8609,13 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       if (!file) return;
       if (file.size > IMPORT_MAX_BYTES) {
         importFileInput.value = "";
-        alert("El archivo supera el tamaño máximo permitido (10 MB). No se modificó tu progreso.");
+        alert(t("importTooBig"));
         return;
       }
       const reader = new FileReader();
       reader.onerror = () => {
         importFileInput.value = "";
-        alert("No se pudo leer el archivo seleccionado. No se modificó tu progreso.");
+        alert(t("importReadError"));
       };
       reader.onload = () => {
         importFileInput.value = "";
@@ -6468,19 +8623,19 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         try {
           parsed = JSON.parse(String(reader.result || ""));
         } catch (_) {
-          alert("El archivo está dañado o no es un JSON válido. No se modificó tu progreso.");
+          alert(t("importInvalidJson"));
           return;
         }
         let validated;
         try {
           validated = validateImportedProgress(parsed);
         } catch (err) {
-          alert(`No se pudo importar el progreso: ${err.message} No se modificó tu progreso actual.`);
+          alert(t("importErrorPrefix", { msg: err.message }));
           return;
         }
         const xpVal = validated.progreso.xp;
         const modsCount = validated.progreso.completed_modules.length;
-        if (!confirm(`¿Reemplazar tu progreso actual con el del archivo?\n\nApp: OtterHTML\nXP en el archivo: ${xpVal} XP\nMódulos completados: ${modsCount}`)) {
+        if (!confirm(t("importConfirm", { xp: xpVal, mods: modsCount }))) {
           return;
         }
         importingReload = true;
@@ -6495,7 +8650,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
           }
         } catch (_) {
           importingReload = false;
-          alert("No se pudo guardar el progreso en el almacenamiento local.");
+          alert(t("importSaveError"));
           return;
         }
         location.reload();
@@ -6504,7 +8659,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     });
 
     $("btn-reset-all-progress").addEventListener("click", () => {
-      if (!confirm("¿Seguro que quieres borrar todo tu progreso y XP local?")) return;
+      if (!confirm(t("resetConfirm"))) return;
       const keepName = state.progress.user_name;
       const keepAvatar = state.progress.user_avatar;
       const keepSound = state.progress.sound_enabled;
@@ -6531,6 +8686,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
   }
 
   bindEvents();
+  applyStaticI18n();
   renderProgressHeader();
   renderModulesGrid();
   renderDailyQuiz();
