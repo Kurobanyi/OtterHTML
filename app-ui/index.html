@@ -1737,6 +1737,80 @@ h3 {
   color: var(--ink-secondary);
 }
 
+/* Puntos débiles por tema */
+.weak-points-panel {
+  margin-top: 1.25rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+}
+.weak-points-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.weak-points-head h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+.weak-points-head span {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+.weak-points-list {
+  display: grid;
+  gap: 0.65rem;
+}
+.weak-point-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 140px) 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+.weak-point-name {
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.weak-point-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  overflow: hidden;
+}
+.weak-point-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--teal, #0d9488);
+  transition: width 0.25s ease;
+}
+.weak-point-fill.low {
+  background: #c2410c;
+}
+.weak-point-fill.mid {
+  background: var(--amber, #d97706);
+}
+.weak-point-val {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .weak-point-row {
+    grid-template-columns: 1fr auto;
+  }
+  .weak-point-bar {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
 
 /* User Avatar Picker & Header Mini Avatar */
 .user-pill-avatar {
@@ -2317,6 +2391,7 @@ JS   → Cerebro (qué hace)</code></pre>
             <button type="button" class="btn btn-primary" id="btn-daily-next">Siguiente →</button>
           </div>
         </article>
+        <div id="daily-weak-points" class="weak-points-panel" aria-live="polite"></div>
       </section>
 
       <!-- Vista Laboratorio Libre -->
@@ -2466,6 +2541,40 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
 
   const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
+  function isPlainObject(v) {
+    return v !== null && typeof v === "object" && !Array.isArray(v);
+  }
+
+  function sanitizeStatsMap(raw, strict) {
+    if (!isPlainObject(raw)) {
+      if (strict) throw new Error("'stats' debe ser un objeto válido.");
+      return {};
+    }
+    const out = {};
+    for (const key of Object.keys(raw)) {
+      if (BAD_KEYS.has(key)) {
+        if (strict) throw new Error("'stats' contiene una clave no permitida.");
+        continue;
+      }
+      const entry = raw[key];
+      if (!isPlainObject(entry)) {
+        if (strict) throw new Error("'stats' contiene una entrada con formato inválido.");
+        continue;
+      }
+      const { ok, total } = entry;
+      if (
+        typeof ok !== "number" || !Number.isFinite(ok) || !Number.isInteger(ok) || ok < 0 ||
+        typeof total !== "number" || !Number.isFinite(total) || !Number.isInteger(total) || total < 0 ||
+        ok > total
+      ) {
+        if (strict) throw new Error("'stats' contiene valores inválidos (ok y total deben ser enteros >= 0 con ok <= total).");
+        continue;
+      }
+      out[key] = { ok, total };
+    }
+    return out;
+  }
+
   function isValidDateKey(str) {
     if (typeof str !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
     const [y, m, d] = str.split("-").map(Number);
@@ -2553,6 +2662,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       theme: "light",
       daily_quiz: defaultDailyState(),
       repaso: {},
+      stats: {},
     };
   }
 
@@ -2582,6 +2692,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
           last_completed_date: typeof dq.last_completed_date === "string" ? dq.last_completed_date : "",
         },
         repaso: sanitizeRepasoMap(parsed.repaso, false),
+        stats: sanitizeStatsMap(parsed.stats, false),
       };
     } catch (_) {
       return defaultProgress();
@@ -3743,6 +3854,53 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     renderDailyQuiz();
   }
 
+  function renderWeakPoints() {
+    const panel = $("daily-weak-points");
+    if (!panel) return;
+    const labels = { html: "HTML", css: "CSS", js: "JavaScript" };
+    const stats = isPlainObject(state.progress.stats) ? state.progress.stats : {};
+    const tracks = new Set(["html", "css", "js"]);
+    for (const k of Object.keys(stats)) {
+      if (!BAD_KEYS.has(k)) tracks.add(k);
+    }
+    const rows = Array.from(tracks).map((tr) => {
+      const entry = stats[tr];
+      const ok = entry && Number.isInteger(entry.ok) && entry.ok >= 0 ? entry.ok : 0;
+      const total = entry && Number.isInteger(entry.total) && entry.total >= 0 && ok <= entry.total ? entry.total : 0;
+      const enough = total >= 5;
+      const pct = enough ? Math.round((ok / total) * 100) : null;
+      return { tr, label: labels[tr] || tr, ok, total, enough, pct };
+    });
+    rows.sort((a, b) => {
+      if (a.enough !== b.enough) return a.enough ? -1 : 1;
+      if (a.enough && b.enough) {
+        const diff = (a.ok / a.total) - (b.ok / b.total);
+        if (diff !== 0) return diff;
+      }
+      return a.label.localeCompare(b.label);
+    });
+    const listHtml = rows.map((r) => {
+      if (!r.enough) {
+        return `<div class="weak-point-row">
+          <span class="weak-point-name">${escapeHtml(r.label)}</span>
+          <div class="weak-point-bar"><div class="weak-point-fill" style="width:0%"></div></div>
+          <span class="weak-point-val">Aún sin datos suficientes</span>
+        </div>`;
+      }
+      const cls = r.pct < 50 ? " low" : r.pct < 80 ? " mid" : "";
+      return `<div class="weak-point-row">
+        <span class="weak-point-name">${escapeHtml(r.label)}</span>
+        <div class="weak-point-bar"><div class="weak-point-fill${cls}" style="width:${r.pct}%"></div></div>
+        <span class="weak-point-val">${r.pct}% (${r.ok}/${r.total})</span>
+      </div>`;
+    }).join("");
+    panel.innerHTML = `<div class="weak-points-head">
+      <h2>Puntos débiles por tema</h2>
+      <span>Basado únicamente en tus respuestas del Reto Diario</span>
+    </div>
+    <div class="weak-points-list">${listHtml}</div>`;
+  }
+
   function renderDailyQuiz() {
     if (state.dailyQuestions.length < 310) return;
     const now = new Date();
@@ -3751,6 +3909,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const repasoBtn = $("btn-repaso-start");
     const repasoExitBtn = $("btn-repaso-exit");
     const dueList = getRepasoDueList(dateKey);
+    renderWeakPoints();
 
     if (repasoBtn) {
       repasoBtn.textContent = `Repasar (${dueList.length})`;
@@ -3963,6 +4122,14 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
           dq.answered[current.qIdx] = optIdx;
           const newCount = alreadyDone + 1;
           let completedDailySet = false;
+          if (!isPlainObject(state.progress.stats)) state.progress.stats = {};
+          const prevStat = state.progress.stats[current.track];
+          const sOk = prevStat && Number.isInteger(prevStat.ok) && prevStat.ok >= 0 ? prevStat.ok : 0;
+          const sTotal = prevStat && Number.isInteger(prevStat.total) && prevStat.total >= 0 ? prevStat.total : 0;
+          state.progress.stats[current.track] = {
+            ok: sOk + (opt.isCorrect ? 1 : 0),
+            total: sTotal + 1,
+          };
           if (opt.isCorrect) {
             state.progress.xp += 10;
           } else {
@@ -4319,10 +4486,6 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       }
     });
 
-    function isPlainObject(v) {
-      return v !== null && typeof v === "object" && !Array.isArray(v);
-    }
-
     function formatLocalDate(d = new Date()) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
@@ -4414,6 +4577,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       }
 
       const repaso = p.repaso === undefined ? {} : sanitizeRepasoMap(p.repaso, true);
+      const stats = p.stats === undefined ? {} : sanitizeStatsMap(p.stats, true);
 
       return {
         progreso: {
@@ -4434,6 +4598,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
             last_completed_date: dq.last_completed_date,
           },
           repaso,
+          stats,
         },
         borrador: data.borrador,
       };
