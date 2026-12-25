@@ -1811,6 +1811,37 @@ h3 {
   }
 }
 
+/* Banner de constancia por ruta */
+.cert-banner {
+  margin-bottom: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--teal, #0d9488);
+  background: var(--bg-paper);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.cert-banner[hidden] {
+  display: none;
+}
+.cert-banner-text strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--ink-primary);
+}
+.cert-banner-text span {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+.cert-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 
 /* User Avatar Picker & Header Mini Avatar */
 .user-pill-avatar {
@@ -2193,6 +2224,7 @@ JS   → Cerebro (qué hace)</code></pre>
               <button type="button" class="track-btn" data-track="js">JavaScript (6)</button>
             </div>
           </div>
+          <div id="track-cert-banner" class="cert-banner" hidden aria-live="polite"></div>
           <div class="modules-grid" id="modules-grid"></div>
         </section>
       </section>
@@ -3506,7 +3538,234 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       : "Repasar Módulo 1";
   }
 
+  const TRACK_CERT_LABELS = {
+    html: "Ruta HTML5",
+    css: "Ruta CSS3",
+    js: "Ruta JavaScript",
+  };
+
+  function formatLocalDateHuman(d = new Date()) {
+    const months = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+    ];
+    return `${d.getDate()} de ${months[d.getMonth()]} de ${d.getFullYear()}`;
+  }
+
+  function formatLocalDateFile(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function buildCertificateHtml(track, opts = {}) {
+    const now = opts.date || new Date();
+    const rawName = (opts.name !== undefined ? opts.name : (state.progress.user_name || "")).trim();
+    const studentName = escapeHtml(rawName || "Estudiante");
+    const routeTitle = escapeHtml(TRACK_CERT_LABELS[track] || track);
+    const trackMods = (opts.modules || state.modules).filter((m) => (m.track || "html") === track);
+    const itemsHtml = trackMods
+      .map((m) => `<li>${escapeHtml(m.title)}</li>`)
+      .join("\n        ");
+    const issueDate = escapeHtml(formatLocalDateHuman(now));
+
+    return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constancia · ${routeTitle} · OtterHTML</title>
+  <style>
+    @page { size: A4 landscape; margin: 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4f1ea;
+      color: #1f2937;
+    }
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 8px solid #0f766e;
+      outline: 2px solid #d97706;
+      outline-offset: -14px;
+      padding: 2.5rem 3rem;
+      text-align: center;
+    }
+    .brand {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0f766e;
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      margin: 0 0 0.5rem;
+      color: #111827;
+    }
+    .subtitle {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.98rem;
+      color: #4b5563;
+      margin: 0 0 1.4rem;
+    }
+    .student {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f766e;
+      border-bottom: 2px solid #d97706;
+      display: inline-block;
+      padding: 0 1.2rem 0.25rem;
+      margin: 0.25rem 0 1.1rem;
+    }
+    .route {
+      font-size: 1.2rem;
+      margin: 0 0 1.25rem;
+      color: #1f2937;
+    }
+    .mods-box {
+      text-align: left;
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #fafaf9;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+    }
+    .mods-box h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #374151;
+      margin: 0 0 0.5rem;
+    }
+    .mods-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.25rem 1rem;
+    }
+    .date {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      color: #374151;
+      margin: 0 0 1rem;
+    }
+    .disclaimer {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 0.85rem;
+      margin: 1rem 0 0;
+    }
+    .actions {
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+    .btn-print {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.65rem 1.4rem;
+      border: none;
+      border-radius: 6px;
+      background: #0f766e;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .sheet { border-width: 6px; max-width: none; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <p class="brand">OtterHTML · Estudio Local</p>
+    <h1>Constancia de estudio</h1>
+    <p class="subtitle">Se otorga la presente constancia personal a</p>
+    <div class="student">${studentName}</div>
+    <p class="route">por completar todos los módulos de la <strong>${routeTitle}</strong> (${trackMods.length} módulos).</p>
+    <section class="mods-box">
+      <h2>Módulos completados</h2>
+      <ul>
+        ${itemsHtml}
+      </ul>
+    </section>
+    <p class="date">Fecha de emisión: ${issueDate}</p>
+    <p class="disclaimer">Constancia de estudio personal. No es una certificación oficial.</p>
+  </main>
+  <div class="actions no-print">
+    <button type="button" class="btn-print" id="btn-print-cert">Imprimir o guardar como PDF</button>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("btn-print-cert");
+      if (btn) btn.addEventListener("click", function () { window.print(); });
+    })();
+  <\/script>
+</body>
+</html>`;
+  }
+
+  function downloadCertificate(track) {
+    const html = buildCertificateHtml(track);
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `OtterHTML-constancia-${track}-${formatLocalDateFile()}.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderTrackCertBanner() {
+    const banner = $("track-cert-banner");
+    if (!banner) return;
+    const candidateTracks = ["html", "css", "js"].includes(state.activeTrack)
+      ? [state.activeTrack]
+      : ["html", "css", "js"];
+    const completedTracks = candidateTracks.filter((tr) => {
+      const mods = state.modules.filter((m) => (m.track || "html") === tr);
+      return mods.length > 0 && mods.every((m) => state.progress.completed_modules.includes(m.id));
+    });
+    if (completedTracks.length === 0) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      return;
+    }
+    banner.hidden = false;
+    banner.innerHTML = `<div class="cert-banner-text">
+      <strong>¡Ruta completada!</strong>
+      <span>Descarga tu constancia de estudio personal en formato HTML imprimible.</span>
+    </div>
+    <div class="cert-banner-actions"></div>`;
+    const actions = banner.querySelector(".cert-banner-actions");
+    completedTracks.forEach((tr) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-primary";
+      btn.textContent = completedTracks.length === 1
+        ? "Descargar constancia"
+        : `Descargar constancia (${TRACK_CERT_LABELS[tr] || tr})`;
+      btn.addEventListener("click", () => downloadCertificate(tr));
+      actions.appendChild(btn);
+    });
+  }
+
   function renderModulesGrid() {
+    renderTrackCertBanner();
     const grid = $("modules-grid");
     grid.innerHTML = "";
     const filtered = state.modules.filter((m) => state.activeTrack === "all" || (m.track || "html") === state.activeTrack);
