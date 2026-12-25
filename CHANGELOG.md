@@ -2,6 +2,17 @@
 
 Todos los cambios notables de **OtterHTML** se documentan en este archivo.
 
+## [Sin publicar]
+
+### Agregado
+- **Historial de simulacros con gráfica visual de evolución (`progress.sim_history`):** guarda automáticamente hasta los 20 simulacros más recientes (`{ fecha, ruta, ok, total, pct, seg }`) con validación estricta al cargar e importar respaldos (compatible con respaldos anteriores sin `sim_history`), acompañado de una mini gráfica de barras con umbral visual del `70%` (verde `>=70%` / acento `<70%`) y tabla compacta.
+- **Atajos de teclado en Reto Diario, Repaso y Simulacro:** listener global `keydown` que ignora campos editables (`INPUT`, `TEXTAREA`, `SELECT`, `[contenteditable]`) y teclas modificadoras (`Ctrl`/`Alt`/`Meta`), permitiendo elegir opciones con `1`–`4`, avanzar con `Enter` tras responder y alternar marcador con `S`, junto a una leyenda discreta (`1–4 · Enter · S`).
+- **3 mini-proyectos guiados combinados (HTML + CSS + JS) en el Laboratorio:** nuevo panel **Proyectos guiados** con *Lista de tareas interactiva*, *Calculadora básica* y *Filtro de búsqueda en vivo*, listos para abrir en el editor, verificar requisitos mediante checklist automática + prueba en `<iframe sandbox="allow-scripts">` y descargar como `.html` único.
+- **Contenido introductorio en inglés (`OTTER_EN_MODULES`):** traducciones completas al inglés para el bloque **Paso 0 (La lógica detrás de HTML)** (incluyendo los diagramas) y los títulos y resúmenes breves de los **21 módulos** cuando el idioma seleccionado es `en`, manteniendo intacto el banco de 310 preguntas en español y su aviso informativo.
+
+### Modificado
+- Diccionario `OTTER_I18N` ampliado con paridad exacta en los **10 idiomas** (`es, en, pt, fr, de, it, ja, zh, lt, hi`) para todas las etiquetas nuevas.
+
 ## [v1.6.0] - 2026-12-25
 
 ### Agregado

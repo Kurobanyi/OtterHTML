@@ -2584,6 +2584,222 @@ h3 {
   }
 }
 
+/* --- Atajos de teclado en Quiz / Simulacro --- */
+.daily-report-row {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.daily-kbd-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.daily-kbd-legend kbd {
+  display: inline-block;
+  padding: 0.1rem 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-secondary);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  box-shadow: 0 1px 0 var(--border-warm);
+}
+
+/* --- Historial de simulacros con gráfica de evolución --- */
+.sim-history-panel {
+  margin-top: 1.25rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+}
+.sim-history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.sim-history-head h2 {
+  font-size: 1rem;
+  margin: 0;
+  color: var(--ink-primary);
+}
+.sim-history-meta {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+.sim-history-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.65rem;
+}
+.sim-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+.sim-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.sim-legend-dot.pass {
+  background: var(--moss);
+}
+.sim-legend-dot.low {
+  background: var(--otter);
+}
+.sim-history-empty {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+.sim-chart-wrap {
+  position: relative;
+  padding: 0.65rem 0.65rem 0.45rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.85rem;
+  overflow-x: auto;
+}
+.sim-chart-plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  min-height: 136px;
+  padding-top: 1.15rem;
+  padding-bottom: 0.25rem;
+}
+.sim-chart-threshold {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(0.25rem + 18px + 64px);
+  border-top: 1px dashed var(--border-strong);
+  pointer-events: none;
+}
+.sim-chart-threshold-lbl {
+  position: absolute;
+  right: 0;
+  top: -0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  background: var(--bg-surface);
+  padding: 0 0.25rem;
+}
+.sim-chart-col {
+  flex: 1 1 26px;
+  min-width: 24px;
+  max-width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  position: relative;
+  z-index: 1;
+}
+.sim-bar-val {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.sim-bar-track {
+  width: 100%;
+  height: 92px;
+  background: var(--bg-inset);
+  border-radius: 5px 5px 2px 2px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.sim-bar-fill {
+  width: 100%;
+  min-height: 4px;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.25s ease;
+}
+.sim-bar-fill.pass {
+  background: var(--moss);
+}
+.sim-bar-fill.low {
+  background: var(--otter);
+}
+.sim-bar-idx {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+.sim-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+.sim-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.sim-table th,
+.sim-table td {
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-warm);
+  white-space: nowrap;
+}
+.sim-table th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  background: var(--bg-inset);
+}
+.sim-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.sim-pct-pill {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.sim-pct-pill.pass {
+  background: var(--moss-soft);
+  color: var(--moss);
+}
+.sim-pct-pill.low {
+  background: var(--otter-soft);
+  color: var(--otter);
+}
+
+/* --- Proyectos guiados combinados (Sandbox) --- */
+.sandbox-project-actions {
+  margin-top: 0.45rem;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-spread {
@@ -3028,6 +3244,13 @@ JS   → Cerebro (qué hace)</code></pre>
             <button type="button" class="btn btn-primary" id="btn-daily-next">Siguiente →</button>
           </div>
           <div class="daily-report-row">
+            <div class="daily-kbd-legend" id="daily-kbd-legend" aria-label="Atajos de teclado disponibles">
+              <kbd>1–4</kbd> <span id="kbd-lbl-choose">elegir</span>
+              <span aria-hidden="true">·</span>
+              <kbd>Enter</kbd> <span id="kbd-lbl-next">siguiente</span>
+              <span aria-hidden="true">·</span>
+              <kbd>S</kbd> <span id="kbd-lbl-star">marcar</span>
+            </div>
             <a
               id="daily-report-link"
               class="daily-report-link"
@@ -3039,6 +3262,7 @@ JS   → Cerebro (qué hace)</code></pre>
           </div>
         </article>
         <div id="daily-weak-points" class="weak-points-panel" aria-live="polite"></div>
+        <section id="sim-history-panel" class="sim-history-panel" aria-live="polite"></section>
       </section>
 
       <!-- Vista Laboratorio Libre -->
@@ -3074,6 +3298,19 @@ JS   → Cerebro (qué hace)</code></pre>
               <button type="button" class="btn btn-primary" id="btn-sandbox-check-challenge">Comprobar reto</button>
             </div>
             <p class="sandbox-challenge-desc" id="sandbox-challenge-desc"></p>
+          </div>
+          <div class="sandbox-tool-card" id="sandbox-projects-card">
+            <h2 id="sandbox-projects-heading">Proyectos guiados</h2>
+            <div class="sandbox-tool-row">
+              <label for="sandbox-project-select" class="sr-only">Proyectos guiados</label>
+              <select id="sandbox-project-select" class="sandbox-select" aria-label="Proyectos guiados"></select>
+            </div>
+            <div class="sandbox-tool-row sandbox-project-actions">
+              <button type="button" class="btn-tiny" id="btn-sandbox-load-project">Abrir en editor</button>
+              <button type="button" class="btn btn-primary" id="btn-sandbox-check-project">Comprobar</button>
+              <button type="button" class="btn-tiny" id="btn-sandbox-download-project">Descargar .html</button>
+            </div>
+            <p class="sandbox-challenge-desc" id="sandbox-project-desc"></p>
           </div>
         </div>
 
@@ -3516,7 +3753,36 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       cssInspCopy: "Copiar CSS",
       cssInspCopied: "CSS copiado",
       cssInspInsert: "Insertar en el editor",
-      cssInspInserted: "Insertado"
+      cssInspInserted: "Insertado",
+      simHistoryTitle: "Historial de simulacros",
+      simHistoryEmpty: "Aún no hay simulacros guardados. Completa un simulacro para ver tu evolución aquí.",
+      simHistoryMeta: "Últimos {n} intentos · Promedio: {avg}% · Aprobados: {passed}/{n}",
+      simHistoryLegendPass: "≥ 70% aprobado",
+      simHistoryLegendLow: "< 70% por mejorar",
+      simColDate: "Fecha",
+      simColTrack: "Ruta",
+      simColScore: "Puntaje",
+      simColPct: "%",
+      simColTime: "Tiempo",
+      simTrackAllShort: "Todas",
+      kbdLegendAria: "Atajos de teclado disponibles",
+      kbdLegendChoose: "elegir",
+      kbdLegendNext: "siguiente",
+      kbdLegendStar: "marcar",
+      projectsHeading: "Proyectos guiados",
+      projectTodoTitle: "1. Lista de tareas interactiva",
+      projectTodoDesc: "HTML + CSS + JS: campo de texto, botón agregar, lista <ul>, marcar completada y eliminar.",
+      projectCalcTitle: "2. Calculadora básica",
+      projectCalcDesc: "HTML + CSS + JS: dos números, selector de operación (+, −, ×, ÷), botón calcular y resultado.",
+      projectFilterTitle: "3. Filtro de búsqueda en vivo",
+      projectFilterDesc: "HTML + CSS + JS: buscador con evento input que filtra una lista de tarjetas en tiempo real.",
+      btnLoadProject: "Abrir en editor",
+      btnCheckProject: "Comprobar",
+      btnDownloadProject: "Descargar .html",
+      projectPassed: "¡Superado!",
+      modDone: "✓ Completado",
+      modMetaLearnPractice: "Aprende + Practica",
+      lessonEyebrow: "Módulo {order} de {total} · {min} min"
     },
     en: {
       pageTitle: "OtterHTML — Learn HTML5, CSS3 and JavaScript step by step",
@@ -3587,7 +3853,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       trackHtml: "HTML5 (9)",
       trackCss: "CSS3 (6)",
       trackJs: "JavaScript (6)",
-      contentNoticeModules: "Note: the interface is translated into English, while educational module content and questions are currently in Spanish.",
+      contentNoticeModules: "Note: Step 0 and the 21 module titles & summaries are translated into English; detailed lesson bodies and the 310-question bank remain in Spanish.",
       contentNoticeDaily: "Note: the interface is translated into English, while the quiz questions and explanations are currently in Spanish.",
       certCompletedTitle: "Track completed!",
       certCompletedDesc: "Download your personal study record as a printable HTML file.",
@@ -3719,7 +3985,36 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       cssInspCopy: "Copy CSS",
       cssInspCopied: "CSS copied",
       cssInspInsert: "Insert into editor",
-      cssInspInserted: "Inserted"
+      cssInspInserted: "Inserted",
+      simHistoryTitle: "Mock exam history",
+      simHistoryEmpty: "No saved mock exams yet. Complete a mock exam to track your progress here.",
+      simHistoryMeta: "Last {n} attempts · Average: {avg}% · Passed: {passed}/{n}",
+      simHistoryLegendPass: "≥ 70% passed",
+      simHistoryLegendLow: "< 70% needs work",
+      simColDate: "Date",
+      simColTrack: "Track",
+      simColScore: "Score",
+      simColPct: "%",
+      simColTime: "Time",
+      simTrackAllShort: "All",
+      kbdLegendAria: "Available keyboard shortcuts",
+      kbdLegendChoose: "choose",
+      kbdLegendNext: "next",
+      kbdLegendStar: "star",
+      projectsHeading: "Guided projects",
+      projectTodoTitle: "1. Interactive to-do list",
+      projectTodoDesc: "HTML + CSS + JS: text input, add button, <ul> list, toggle complete and delete.",
+      projectCalcTitle: "2. Basic calculator",
+      projectCalcDesc: "HTML + CSS + JS: two numbers, operation selector (+, −, ×, ÷), calculate button and result.",
+      projectFilterTitle: "3. Live search filter",
+      projectFilterDesc: "HTML + CSS + JS: search input filtering a list of cards in real time.",
+      btnLoadProject: "Open in editor",
+      btnCheckProject: "Check",
+      btnDownloadProject: "Download .html",
+      projectPassed: "Passed!",
+      modDone: "✓ Completed",
+      modMetaLearnPractice: "Learn + Practice",
+      lessonEyebrow: "Module {order} of {total} · {min} min"
     },
     pt: {
       pageTitle: "OtterHTML — Aprenda HTML5, CSS3 e JavaScript passo a passo",
@@ -3922,7 +4217,36 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       cssInspCopy: "Copiar CSS",
       cssInspCopied: "CSS copiado",
       cssInspInsert: "Inserir no editor",
-      cssInspInserted: "Inserido"
+      cssInspInserted: "Inserido",
+      simHistoryTitle: "Histórico de simulados",
+      simHistoryEmpty: "Ainda não há simulados salvos. Conclua um simulado para ver sua evolução aqui.",
+      simHistoryMeta: "Últimas {n} tentativas · Média: {avg}% · Aprovados: {passed}/{n}",
+      simHistoryLegendPass: "≥ 70% aprovado",
+      simHistoryLegendLow: "< 70% a melhorar",
+      simColDate: "Data",
+      simColTrack: "Trilha",
+      simColScore: "Pontuação",
+      simColPct: "%",
+      simColTime: "Tempo",
+      simTrackAllShort: "Todas",
+      kbdLegendAria: "Atalhos de teclado disponíveis",
+      kbdLegendChoose: "escolher",
+      kbdLegendNext: "próxima",
+      kbdLegendStar: "marcar",
+      projectsHeading: "Projetos guiados",
+      projectTodoTitle: "1. Lista de tarefas interativa",
+      projectTodoDesc: "HTML + CSS + JS: campo de texto, botão adicionar, lista <ul>, marcar concluída e excluir.",
+      projectCalcTitle: "2. Calculadora básica",
+      projectCalcDesc: "HTML + CSS + JS: dois números, seletor de operação (+, −, ×, ÷), botão calcular e resultado.",
+      projectFilterTitle: "3. Filtro de busca ao vivo",
+      projectFilterDesc: "HTML + CSS + JS: campo de busca filtrando uma lista de cartões em tempo real.",
+      btnLoadProject: "Abrir no editor",
+      btnCheckProject: "Verificar",
+      btnDownloadProject: "Baixar .html",
+      projectPassed: "Concluído!",
+      modDone: "✓ Concluído",
+      modMetaLearnPractice: "Aprenda + Pratique",
+      lessonEyebrow: "Módulo {order} de {total} · {min} min"
     },
     fr: {
       pageTitle: "OtterHTML — Apprendre HTML5, CSS3 et JavaScript pas à pas",
@@ -4125,7 +4449,36 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       cssInspCopy: "Copier le CSS",
       cssInspCopied: "CSS copié",
       cssInspInsert: "Insérer dans l'éditeur",
-      cssInspInserted: "Inséré"
+      cssInspInserted: "Inséré",
+      simHistoryTitle: "Historique des examens blancs",
+      simHistoryEmpty: "Aucun examen blanc enregistré. Terminez un examen pour suivre votre évolution ici.",
+      simHistoryMeta: "{n} derniers essais · Moyenne : {avg}% · Réussis : {passed}/{n}",
+      simHistoryLegendPass: "≥ 70% réussi",
+      simHistoryLegendLow: "< 70% à améliorer",
+      simColDate: "Date",
+      simColTrack: "Parcours",
+      simColScore: "Score",
+      simColPct: "%",
+      simColTime: "Temps",
+      simTrackAllShort: "Tous",
+      kbdLegendAria: "Raccourcis clavier disponibles",
+      kbdLegendChoose: "choisir",
+      kbdLegendNext: "suivante",
+      kbdLegendStar: "favori",
+      projectsHeading: "Projets guidés",
+      projectTodoTitle: "1. Liste de tâches interactive",
+      projectTodoDesc: "HTML + CSS + JS : champ texte, bouton ajouter, liste <ul>, cocher et supprimer.",
+      projectCalcTitle: "2. Calculatrice basique",
+      projectCalcDesc: "HTML + CSS + JS : deux nombres, sélecteur d'opération (+, −, ×, ÷), bouton calculer et résultat.",
+      projectFilterTitle: "3. Filtre de recherche en direct",
+      projectFilterDesc: "HTML + CSS + JS : champ de recherche filtrant une liste de cartes en temps réel.",
+      btnLoadProject: "Ouvrir dans l'éditeur",
+      btnCheckProject: "Vérifier",
+      btnDownloadProject: "Télécharger .html",
+      projectPassed: "Réussi !",
+      modDone: "✓ Terminé",
+      modMetaLearnPractice: "Apprendre + Pratiquer",
+      lessonEyebrow: "Module {order} sur {total} · {min} min"
     },
     de: {
       pageTitle: "OtterHTML — HTML5, CSS3 und JavaScript Schritt für Schritt lernen",
@@ -4328,7 +4681,36 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       cssInspCopy: "CSS kopieren",
       cssInspCopied: "CSS kopiert",
       cssInspInsert: "In Editor einfügen",
-      cssInspInserted: "Eingefügt"
+      cssInspInserted: "Eingefügt",
+      simHistoryTitle: "Probeprüfungs-Verlauf",
+      simHistoryEmpty: "Noch keine Probeprüfungen gespeichert. Schließe eine Prüfung ab, um deinen Verlauf zu sehen.",
+      simHistoryMeta: "Letzte {n} Versuche · Schnitt: {avg}% · Bestanden: {passed}/{n}",
+      simHistoryLegendPass: "≥ 70% bestanden",
+      simHistoryLegendLow: "< 70% ausbaufähig",
+      simColDate: "Datum",
+      simColTrack: "Pfad",
+      simColScore: "Punkte",
+      simColPct: "%",
+      simColTime: "Zeit",
+      simTrackAllShort: "Alle",
+      kbdLegendAria: "Verfügbare Tastenkürzel",
+      kbdLegendChoose: "wählen",
+      kbdLegendNext: "weiter",
+      kbdLegendStar: "merken",
+      projectsHeading: "Geführte Projekte",
+      projectTodoTitle: "1. Interaktive Aufgabenliste",
+      projectTodoDesc: "HTML + CSS + JS: Textfeld, Hinzufügen-Button, <ul>-Liste, Abhaken und Löschen.",
+      projectCalcTitle: "2. Einfacher Taschenrechner",
+      projectCalcDesc: "HTML + CSS + JS: zwei Zahlen, Rechenart (+, −, ×, ÷), Berechnen-Button und Ergebnis.",
+      projectFilterTitle: "3. Live-Suchfilter",
+      projectFilterDesc: "HTML + CSS + JS: Suchfeld, das eine Kartenliste in Echtzeit filtert.",
+      btnLoadProject: "Im Editor öffnen",
+      btnCheckProject: "Prüfen",
+      btnDownloadProject: ".html herunterladen",
+      projectPassed: "Bestanden!",
+      modDone: "✓ Abgeschlossen",
+      modMetaLearnPractice: "Lernen + Üben",
+      lessonEyebrow: "Modul {order} von {total} · {min} Min."
     },
     it: {
       pageTitle: "OtterHTML — Impara HTML5, CSS3 e JavaScript passo dopo passo",
@@ -4531,7 +4913,36 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       cssInspCopy: "Copia CSS",
       cssInspCopied: "CSS copiato",
       cssInspInsert: "Inserisci nell'editor",
-      cssInspInserted: "Inserito"
+      cssInspInserted: "Inserito",
+      simHistoryTitle: "Cronologia simulazioni",
+      simHistoryEmpty: "Nessuna simulazione salvata. Completa una simulazione per vedere i tuoi progressi qui.",
+      simHistoryMeta: "Ultimi {n} tentativi · Media: {avg}% · Superati: {passed}/{n}",
+      simHistoryLegendPass: "≥ 70% superato",
+      simHistoryLegendLow: "< 70% da migliorare",
+      simColDate: "Data",
+      simColTrack: "Percorso",
+      simColScore: "Punteggio",
+      simColPct: "%",
+      simColTime: "Tempo",
+      simTrackAllShort: "Tutti",
+      kbdLegendAria: "Scorciatoie da tastiera disponibili",
+      kbdLegendChoose: "scegli",
+      kbdLegendNext: "avanti",
+      kbdLegendStar: "segno",
+      projectsHeading: "Progetti guidati",
+      projectTodoTitle: "1. Lista attività interattiva",
+      projectTodoDesc: "HTML + CSS + JS: campo di testo, pulsante aggiungi, lista <ul>, spunta e rimuovi.",
+      projectCalcTitle: "2. Calcolatrice base",
+      projectCalcDesc: "HTML + CSS + JS: due numeri, selettore operazione (+, −, ×, ÷), calcola e risultato.",
+      projectFilterTitle: "3. Filtro di ricerca dal vivo",
+      projectFilterDesc: "HTML + CSS + JS: barra di ricerca che filtra una lista di schede in tempo reale.",
+      btnLoadProject: "Apri nell'editor",
+      btnCheckProject: "Verifica",
+      btnDownloadProject: "Scarica .html",
+      projectPassed: "Superato!",
+      modDone: "✓ Completato",
+      modMetaLearnPractice: "Impara + Pratica",
+      lessonEyebrow: "Modulo {order} di {total} · {min} min"
     },
     ja: {
       pageTitle: "OtterHTML — HTML5・CSS3・JavaScriptをステップバイステップで学ぶ",
@@ -4734,7 +5145,36 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       cssInspCopy: "CSSをコピー",
       cssInspCopied: "コピーしました",
       cssInspInsert: "エディターに挿入",
-      cssInspInserted: "挿入しました"
+      cssInspInserted: "挿入しました",
+      simHistoryTitle: "模擬試験の履歴",
+      simHistoryEmpty: "保存された模擬試験はまだありません。完了すると推移がここに表示されます。",
+      simHistoryMeta: "直近{n}回 · 平均: {avg}% · 合格: {passed}/{n}",
+      simHistoryLegendPass: "≥ 70% 合格",
+      simHistoryLegendLow: "< 70% 要復習",
+      simColDate: "日時",
+      simColTrack: "コース",
+      simColScore: "得点",
+      simColPct: "%",
+      simColTime: "時間",
+      simTrackAllShort: "すべて",
+      kbdLegendAria: "利用可能なキーボードショートカット",
+      kbdLegendChoose: "選択",
+      kbdLegendNext: "次へ",
+      kbdLegendStar: "ブックマーク",
+      projectsHeading: "ガイド付きプロジェクト",
+      projectTodoTitle: "1. インタラクティブToDoリスト",
+      projectTodoDesc: "HTML + CSS + JS：入力欄、追加ボタン、<ul>リスト、完了切替と削除。",
+      projectCalcTitle: "2. 基本電卓",
+      projectCalcDesc: "HTML + CSS + JS：2つの数値、演算子選択（+、−、×、÷）、計算ボタンと結果表示。",
+      projectFilterTitle: "3. リアルタイム検索フィルター",
+      projectFilterDesc: "HTML + CSS + JS：入力に応じてカード一覧を即時絞り込む検索欄。",
+      btnLoadProject: "エディタで開く",
+      btnCheckProject: "要件チェック",
+      btnDownloadProject: ".html保存",
+      projectPassed: "クリア！",
+      modDone: "✓ 完了",
+      modMetaLearnPractice: "学習 + 実践",
+      lessonEyebrow: "モジュール {order} / {total} · {min}分"
     },
     zh: {
       pageTitle: "OtterHTML — 循序渐进学习 HTML5、CSS3 和 JavaScript",
@@ -4937,7 +5377,36 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       cssInspCopy: "复制 CSS",
       cssInspCopied: "已复制 CSS",
       cssInspInsert: "插入编辑器",
-      cssInspInserted: "已插入"
+      cssInspInserted: "已插入",
+      simHistoryTitle: "模拟考试历史",
+      simHistoryEmpty: "暂无模拟考试记录。完成一次模拟考即可在此查看成绩变化。",
+      simHistoryMeta: "最近 {n} 次 · 平均分：{avg}% · 及格：{passed}/{n}",
+      simHistoryLegendPass: "≥ 70% 及格",
+      simHistoryLegendLow: "< 70% 待提升",
+      simColDate: "日期",
+      simColTrack: "路线",
+      simColScore: "得分",
+      simColPct: "%",
+      simColTime: "用时",
+      simTrackAllShort: "全部",
+      kbdLegendAria: "可用键盘快捷键",
+      kbdLegendChoose: "选择",
+      kbdLegendNext: "下一题",
+      kbdLegendStar: "收藏",
+      projectsHeading: "引导式小项目",
+      projectTodoTitle: "1. 交互式待办清单",
+      projectTodoDesc: "HTML + CSS + JS：输入框、添加按钮、<ul>列表、标记完成与删除。",
+      projectCalcTitle: "2. 基础计算器",
+      projectCalcDesc: "HTML + CSS + JS：两个数字、运算符选择（+、−、×、÷）、计算按钮与结果。",
+      projectFilterTitle: "3. 实时搜索筛选器",
+      projectFilterDesc: "HTML + CSS + JS：通过 input 事件实时筛选卡片列表。",
+      btnLoadProject: "在编辑器打开",
+      btnCheckProject: "检查要求",
+      btnDownloadProject: "下载 .html",
+      projectPassed: "已通过！",
+      modDone: "✓ 已完成",
+      modMetaLearnPractice: "学习 + 练习",
+      lessonEyebrow: "第 {order} / {total} 模块 · {min} 分钟"
     },
     lt: {
       pageTitle: "OtterHTML — Mokykis HTML5, CSS3 ir JavaScript žingsnis po žingsnio",
@@ -5140,7 +5609,36 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       cssInspCopy: "Kopijuoti CSS",
       cssInspCopied: "CSS nukopijuotas",
       cssInspInsert: "Įterpti į redaktorių",
-      cssInspInserted: "Įterpta"
+      cssInspInserted: "Įterpta",
+      simHistoryTitle: "Bandomųjų egzaminų istorija",
+      simHistoryEmpty: "Dar nėra išsaugotų bandomųjų egzaminų. Atlikite vieną, kad čia matytumėte pažangą.",
+      simHistoryMeta: "Paskutiniai {n} bandymai · Vidurkis: {avg}% · Išlaikyta: {passed}/{n}",
+      simHistoryLegendPass: "≥ 70% išlaikyta",
+      simHistoryLegendLow: "< 70% tobulinti",
+      simColDate: "Data",
+      simColTrack: "Sritis",
+      simColScore: "Balai",
+      simColPct: "%",
+      simColTime: "Laikas",
+      simTrackAllShort: "Visos",
+      kbdLegendAria: "Galimi klaviatūros spartieji klavišai",
+      kbdLegendChoose: "rinktis",
+      kbdLegendNext: "kitas",
+      kbdLegendStar: "žymėti",
+      projectsHeading: "Vedami projektai",
+      projectTodoTitle: "1. Interaktyvus užduočių sąrašas",
+      projectTodoDesc: "HTML + CSS + JS: teksto laukas, pridėjimo mygtukas, <ul> sąrašas, žymėjimas ir šalinimas.",
+      projectCalcTitle: "2. Paprastas skaičiuotuvas",
+      projectCalcDesc: "HTML + CSS + JS: du skaičiai, veiksmo pasirinkimas (+, −, ×, ÷), skaičiavimo mygtukas ir rezultatas.",
+      projectFilterTitle: "3. Gyvas paieškos filtras",
+      projectFilterDesc: "HTML + CSS + JS: paieškos laukas, realiu laiku filtruojantis kortelių sąrašą.",
+      btnLoadProject: "Atidaryti redaktoriuje",
+      btnCheckProject: "Tikrinti",
+      btnDownloadProject: "Atsisiųsti .html",
+      projectPassed: "Įveikta!",
+      modDone: "✓ Baigta",
+      modMetaLearnPractice: "Mokykitės + Praktikuokitės",
+      lessonEyebrow: "Modulis {order} iš {total} · {min} min"
     },
     hi: {
       pageTitle: "OtterHTML — HTML5, CSS3 और JavaScript चरण दर चरण सीखें",
@@ -5343,7 +5841,164 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       cssInspCopy: "CSS कॉपी करें",
       cssInspCopied: "CSS कॉपी हुआ",
       cssInspInsert: "एडिटर में जोड़ें",
-      cssInspInserted: "जोड़ा गया"
+      cssInspInserted: "जोड़ा गया",
+      simHistoryTitle: "मॉक परीक्षा इतिहास",
+      simHistoryEmpty: "अभी तक कोई मॉक परीक्षा सहेजी नहीं गई। अपनी प्रगति देखने के लिए एक मॉक परीक्षा पूरी करें।",
+      simHistoryMeta: "अंतिम {n} प्रयास · औसत: {avg}% · उत्तीर्ण: {passed}/{n}",
+      simHistoryLegendPass: "≥ 70% उत्तीर्ण",
+      simHistoryLegendLow: "< 70% सुधार आवश्यक",
+      simColDate: "दिनांक",
+      simColTrack: "ट्रैक",
+      simColScore: "अंक",
+      simColPct: "%",
+      simColTime: "समय",
+      simTrackAllShort: "सभी",
+      kbdLegendAria: "उपलब्ध कीबोर्ड शॉर्टकट",
+      kbdLegendChoose: "चुनें",
+      kbdLegendNext: "अगला",
+      kbdLegendStar: "स्टार",
+      projectsHeading: "निर्देशित प्रोजेक्ट्स",
+      projectTodoTitle: "1. इंटरैक्टिव कार्य सूची",
+      projectTodoDesc: "HTML + CSS + JS: टेक्स्ट इनपुट, जोड़ें बटन, <ul> सूची, पूर्ण चिह्नित करें और हटाएं।",
+      projectCalcTitle: "2. बेसिक कैलकुलेटर",
+      projectCalcDesc: "HTML + CSS + JS: दो संख्याएं, ऑपरेटर चयन (+, −, ×, ÷), गणना बटन और परिणाम।",
+      projectFilterTitle: "3. लाइव खोज फ़िल्टर",
+      projectFilterDesc: "HTML + CSS + JS: खोज इनपुट जो कार्ड सूची को रीयल टाइम में फ़िल्टर करता है।",
+      btnLoadProject: "एडिटर में खोलें",
+      btnCheckProject: "जाँचें",
+      btnDownloadProject: ".html डाउनलोड",
+      projectPassed: "सफल!",
+      modDone: "✓ पूर्ण",
+      modMetaLearnPractice: "सीखें + अभ्यास करें",
+      lessonEyebrow: "मॉड्यूल {order} / {total} · {min} मिनट"
+    }
+  };
+
+  const LOGIC_DIAGRAMS_ES = [
+    "<html>\n └─ <body>\n     ├─ <h1>Título</h1>\n     └─ <p>Párrafo</p>",
+    "<h1> → título principal\n<nav> → menú de navegación\n<p>  → párrafo de texto\n<button> → acción tocable",
+    "HTML → Esqueleto (qué hay)\nCSS  → Piel (cómo luce)\nJS   → Cerebro (qué hace)"
+  ];
+
+  const OTTER_EN_MODULES = {
+    step0: {
+      eyebrow: "Step 0 · Before memorizing tags",
+      title: "The logic behind HTML",
+      subtitle: "If you grasp these three ideas, everything else (tags, CSS, and JavaScript) clicks into place.",
+      cards: [
+        {
+          step: "1 · Tree structure",
+          title: "Boxes inside boxes (DOM)",
+          body: "The browser does not read plain text: it turns your tags into a parent-child tree. When you open a box inside another, close it in reverse order.",
+          diagram: "<html>\n └─ <body>\n     ├─ <h1>Heading</h1>\n     └─ <p>Paragraph</p>"
+        },
+        {
+          step: "2 · Meaning",
+          title: "What it is first, how it looks second",
+          body: "HTML describes purpose (heading, list, link, form) so screen readers, search engines, and your own code understand the page.",
+          diagram: "<h1> → main heading\n<nav> → navigation menu\n<p>  → text paragraph\n<button> → clickable action"
+        },
+        {
+          step: "3 · Three separate layers",
+          title: "HTML + CSS + JavaScript",
+          body: "Each technology solves a different problem: HTML gives structure, CSS controls colors and spacing, and JS responds to user actions.",
+          diagram: "HTML → Skeleton (what's there)\nCSS  → Skin (how it looks)\nJS   → Brain (what it does)"
+        }
+      ],
+      flowAria: "How the browser reads a page",
+      flowLabel: "How the browser reads it:",
+      pills: [
+        "1. Reads your file",
+        "2. Builds the DOM tree",
+        "3. Applies CSS",
+        "4. Runs JavaScript"
+      ]
+    },
+    modules: {
+      "estructura": {
+        title: "Your first web page",
+        subtitle: "The core skeleton of every website"
+      },
+      "texto": {
+        title: "Headings, paragraphs, and emphasis",
+        subtitle: "Give clear hierarchy to everything you write"
+      },
+      "listas": {
+        title: "Lists and order",
+        subtitle: "Organize ideas, ingredients, and step-by-step instructions"
+      },
+      "enlaces-imagenes": {
+        title: "Links and accessible images",
+        subtitle: "Connect the web and add images with clear purpose"
+      },
+      "tablas": {
+        title: "Tables for real data",
+        subtitle: "Clear rows, columns, and semantic table headers"
+      },
+      "formularios": {
+        title: "Forms and buttons",
+        subtitle: "Let users interact and send you information"
+      },
+      "semantico": {
+        title: "Semantic HTML5 and accessibility",
+        subtitle: "Say goodbye to <div> soup"
+      },
+      "moderno": {
+        title: "Modern tags and debugging",
+        subtitle: "Built-in interactivity without JavaScript"
+      },
+      "proyecto-final": {
+        title: "HTML5 project: your complete site",
+        subtitle: "Combine all 9 HTML modules before moving on to CSS3"
+      },
+      "css-intro": {
+        title: "Your first CSS style",
+        subtitle: "Bring color and life to your HTML structure"
+      },
+      "css-selectores": {
+        title: "Selectors, classes, and IDs",
+        subtitle: "Target the exact element you want to style"
+      },
+      "css-tipografia": {
+        title: "Typography and comfortable reading",
+        subtitle: "Make your text effortless and pleasant to read"
+      },
+      "css-caja": {
+        title: "The Box Model",
+        subtitle: "Control margins, borders, and inner spacing"
+      },
+      "css-flexbox": {
+        title: "Flexbox: align without pain",
+        subtitle: "Arrange items in rows or columns with ease"
+      },
+      "css-responsive": {
+        title: "Responsive design and Hover",
+        subtitle: "Make your site feel alive on desktop and mobile"
+      },
+      "js-intro": {
+        title: "Your first JS script",
+        subtitle: "Give your web page a brain and memory"
+      },
+      "js-funciones": {
+        title: "Functions and decisions",
+        subtitle: "Reuse steps and branch logic with if / else"
+      },
+      "js-dom": {
+        title: "Connect JS with HTML (DOM)",
+        subtitle: "Update text and styles on your page live"
+      },
+      "js-eventos": {
+        title: "Events: respond to the user",
+        subtitle: "Build buttons that count, toggle, and react"
+      },
+      "js-listas": {
+        title: "Arrays and loops",
+        subtitle: "Turn data lists into dynamic HTML elements"
+      },
+      "js-proyecto": {
+        title: "Final project: to-do list",
+        subtitle: "Combine HTML5, CSS3, and JavaScript into a real mini app"
+      }
     }
   };
 
@@ -5413,31 +6068,39 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const jLabel = document.querySelector(".journey-bar-meta span:first-child");
     if (jLabel) jLabel.textContent = t("journeyLabel");
 
-    setText("#html-logic-section .logic-header .eyebrow", "logicEyebrow");
-    setText("#html-logic-heading", "logicTitle");
-    setText("#html-logic-section .logic-header > p:last-child", "logicSubtitle");
+    const enStep0 = currentLang === "en" ? OTTER_EN_MODULES.step0 : null;
+    const logicEye = document.querySelector("#html-logic-section .logic-header .eyebrow");
+    if (logicEye) logicEye.textContent = enStep0 ? enStep0.eyebrow : t("logicEyebrow");
+    const logicHead = $("html-logic-heading");
+    if (logicHead) logicHead.textContent = enStep0 ? enStep0.title : t("logicTitle");
+    const logicSub = document.querySelector("#html-logic-section .logic-header > p:last-child");
+    if (logicSub) logicSub.textContent = enStep0 ? enStep0.subtitle : t("logicSubtitle");
     const lCards = document.querySelectorAll("#html-logic-section .logic-card");
-    if (lCards[0]) {
-      const s = lCards[0].querySelector(".logic-step"); if (s) s.textContent = t("logicStep1");
-      const h = lCards[0].querySelector("h3"); if (h) h.textContent = t("logicCard1Title");
-      const p = lCards[0].querySelector("p"); if (p) p.textContent = t("logicCard1Body");
+    const cardKeys = [
+      ["logicStep1", "logicCard1Title", "logicCard1Body"],
+      ["logicStep2", "logicCard2Title", "logicCard2Body"],
+      ["logicStep3", "logicCard3Title", "logicCard3Body"],
+    ];
+    cardKeys.forEach(([sk, tk, bk], idx) => {
+      const card = lCards[idx];
+      if (!card) return;
+      const enCard = enStep0 && enStep0.cards[idx];
+      const s = card.querySelector(".logic-step"); if (s) s.textContent = enCard ? enCard.step : t(sk);
+      const h = card.querySelector("h3"); if (h) h.textContent = enCard ? enCard.title : t(tk);
+      const p = card.querySelector("p"); if (p) p.textContent = enCard ? enCard.body : t(bk);
+      const diag = card.querySelector(".logic-diagram code");
+      if (diag) diag.textContent = enCard ? enCard.diagram : LOGIC_DIAGRAMS_ES[idx];
+    });
+    const logicFlow = document.querySelector(".logic-flow");
+    if (logicFlow) {
+      logicFlow.setAttribute("aria-label", enStep0 ? enStep0.flowAria : "Cómo lee una página el navegador");
     }
-    if (lCards[1]) {
-      const s = lCards[1].querySelector(".logic-step"); if (s) s.textContent = t("logicStep2");
-      const h = lCards[1].querySelector("h3"); if (h) h.textContent = t("logicCard2Title");
-      const p = lCards[1].querySelector("p"); if (p) p.textContent = t("logicCard2Body");
-    }
-    if (lCards[2]) {
-      const s = lCards[2].querySelector(".logic-step"); if (s) s.textContent = t("logicStep3");
-      const h = lCards[2].querySelector("h3"); if (h) h.textContent = t("logicCard3Title");
-      const p = lCards[2].querySelector("p"); if (p) p.textContent = t("logicCard3Body");
-    }
-    setText(".logic-flow strong", "logicFlowLabel");
+    const flowLbl = document.querySelector(".logic-flow strong");
+    if (flowLbl) flowLbl.textContent = enStep0 ? enStep0.flowLabel : t("logicFlowLabel");
     const pills = document.querySelectorAll(".logic-flow .logic-pill");
-    if (pills[0]) pills[0].textContent = t("logicPill1");
-    if (pills[1]) pills[1].textContent = t("logicPill2");
-    if (pills[2]) pills[2].textContent = t("logicPill3");
-    if (pills[3]) pills[3].textContent = t("logicPill4");
+    ["logicPill1", "logicPill2", "logicPill3", "logicPill4"].forEach((pk, idx) => {
+      if (pills[idx]) pills[idx].textContent = enStep0 && enStep0.pills[idx] ? enStep0.pills[idx] : t(pk);
+    });
 
     setText("#modules-heading", "modulesHeading");
     setText(".modules-section .section-head > p", "modulesSub");
@@ -5520,6 +6183,10 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     setText("#btn-note-save", "btnNoteSave");
     setText("#btn-daily-prev", "btnPrev");
     setText("#btn-daily-next", "btnNext");
+    setAttr("#daily-kbd-legend", "aria-label", "kbdLegendAria");
+    setText("#kbd-lbl-choose", "kbdLegendChoose");
+    setText("#kbd-lbl-next", "kbdLegendNext");
+    setText("#kbd-lbl-star", "kbdLegendStar");
     setText("#daily-report-link", "reportLinkText");
     setAttr("#daily-report-link", "title", "reportLinkTitle");
 
@@ -5529,6 +6196,12 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const sbCards = document.querySelectorAll(".sandbox-tool-card h2");
     if (sbCards[0]) sbCards[0].textContent = t("templatesHeading");
     if (sbCards[1]) sbCards[1].textContent = t("challengesHeading");
+    setText("#sandbox-projects-heading", "projectsHeading");
+    setText('label[for="sandbox-project-select"]', "projectsHeading");
+    setAttr("#sandbox-project-select", "aria-label", "projectsHeading");
+    setText("#btn-sandbox-load-project", "btnLoadProject");
+    setText("#btn-sandbox-check-project", "btnCheckProject");
+    setText("#btn-sandbox-download-project", "btnDownloadProject");
     setText('#sandbox-template-select option[value="portfolio"]', "templatePortfolio");
     setText('#sandbox-template-select option[value="landing"]', "templateLanding");
     setText('#sandbox-template-select option[value="table"]', "templateTable");
@@ -5589,9 +6262,20 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     try { localStorage.setItem(LANG_STORAGE_KEY, valid); } catch (_) {}
     applyStaticI18n();
     renderProgressHeader();
-    renderTrackCertBanner();
+    renderModulesGrid();
+    if (state.activeModule) {
+      const mod = state.activeModule;
+      const disp = getModuleDisplay(mod);
+      $("lesson-eyebrow").textContent = t("lessonEyebrow", { order: mod.order, total: state.modules.length, min: mod.duration_min });
+      $("lesson-title").textContent = disp.title;
+      $("lesson-subtitle").textContent = disp.subtitle;
+      $("lesson-xp-tag").textContent = state.progress.completed_modules.includes(mod.id)
+        ? t("modDone")
+        : `+${mod.xp} XP`;
+    }
     const sbEd = $("sandbox-editor");
     if (sbEd) renderA11yLinter(sbEd.value);
+    if (typeof refreshGuidedProjectsUI === "function") refreshGuidedProjectsUI();
     updateNotesCountButton();
     if (state.examActive) {
       renderExamView();
@@ -5599,6 +6283,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       renderDailyQuiz();
     }
     renderWeakPoints();
+    renderSimHistory();
   }
 
   const LOGO_URI = window.OTTER_LOGO_URI || "";
@@ -5729,6 +6414,39 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     return out;
   }
 
+  const SIM_HISTORY_MAX = 20;
+  const VALID_SIM_TRACKS = new Set(["ALL", "html", "css", "js"]);
+
+  function sanitizeSimHistory(raw, strict) {
+    if (!Array.isArray(raw)) {
+      if (strict) throw new Error("'sim_history' debe ser una lista válida.");
+      return [];
+    }
+    const out = [];
+    for (const entry of raw) {
+      if (!isPlainObject(entry)) {
+        if (strict) throw new Error("'sim_history' contiene una entrada con formato inválido.");
+        continue;
+      }
+      const fecha = typeof entry.fecha === "string" ? entry.fecha.trim() : "";
+      const ruta = typeof entry.ruta === "string" ? entry.ruta : "";
+      const { ok, total, pct, seg } = entry;
+      const valid =
+        fecha.length > 0 && fecha.length <= 32 &&
+        VALID_SIM_TRACKS.has(ruta) &&
+        typeof ok === "number" && Number.isInteger(ok) && ok >= 0 &&
+        typeof total === "number" && Number.isInteger(total) && total >= 1 && ok <= total &&
+        typeof pct === "number" && Number.isInteger(pct) && pct >= 0 && pct <= 100 &&
+        typeof seg === "number" && Number.isInteger(seg) && seg >= 0 && seg <= 86400;
+      if (!valid) {
+        if (strict) throw new Error("'sim_history' contiene una entrada con valores inválidos.");
+        continue;
+      }
+      out.push({ fecha, ruta, ok, total, pct, seg });
+    }
+    return out.slice(-SIM_HISTORY_MAX);
+  }
+
   const state = {
     modules: window.OTTER_MODULES || [],
     cheatsheet: window.OTTER_CHEATSHEET || [],
@@ -5742,6 +6460,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     cheatLang: "ALL",
     cheatCategory: "Todas",
     activeTrack: "all",
+    activeGuidedProject: "",
     dailyCursor: 0,
     repasoActive: false,
     repasoQueue: [],
@@ -5788,6 +6507,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       stats: {},
       notas: {},
       marcadas: {},
+      sim_history: [],
     };
   }
 
@@ -5820,6 +6540,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         stats: sanitizeStatsMap(parsed.stats, false),
         notas: sanitizeNotasMap(parsed.notas, false),
         marcadas: sanitizeMarcadasMap(parsed.marcadas, false),
+        sim_history: sanitizeSimHistory(parsed.sim_history, false),
       };
     } catch (_) {
       return defaultProgress();
@@ -6864,6 +7585,13 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     });
   }
 
+  function getModuleDisplay(mod) {
+    if (currentLang === "en" && OTTER_EN_MODULES && OTTER_EN_MODULES.modules && OTTER_EN_MODULES.modules[mod.id]) {
+      return OTTER_EN_MODULES.modules[mod.id];
+    }
+    return { title: mod.title, subtitle: mod.subtitle };
+  }
+
   function renderModulesGrid() {
     renderTrackCertBanner();
     const grid = $("modules-grid");
@@ -6875,18 +7603,19 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       const isCss = track === "css";
       const isJs = track === "js";
       const badgeLabel = isJs ? "JS" : isCss ? "CSS" : "HTML";
+      const disp = getModuleDisplay(mod);
       const card = document.createElement("button");
       card.type = "button";
       card.className = `module-card${isDone ? " completed" : ""}${isCss ? " css-card" : ""}${isJs ? " js-card" : ""}`;
       card.innerHTML = `
         <div class="module-card-top">
           <span class="module-num${isCss ? " css" : ""}${isJs ? " js" : ""}">${badgeLabel} · M${mod.order}</span>
-          <span class="module-status">${isDone ? "✓ Completado" : `+${mod.xp} XP`}</span>
+          <span class="module-status">${isDone ? escapeHtml(t("modDone")) : `+${mod.xp} XP`}</span>
         </div>
-        <h3>${escapeHtml(mod.title)}</h3>
-        <p>${escapeHtml(mod.subtitle)}</p>
+        <h3>${escapeHtml(disp.title)}</h3>
+        <p>${escapeHtml(disp.subtitle)}</p>
         <div class="module-card-meta">
-          <span>Aprende + Practica</span>
+          <span>${escapeHtml(t("modMetaLearnPractice"))}</span>
           <span>${mod.duration_min} min</span>
         </div>`;
       card.addEventListener("click", () => openModule(mod.id, "learn"));
@@ -6900,11 +7629,12 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     state.activeModule = mod;
     state.hintIndex = 0;
 
-    $("lesson-eyebrow").textContent = `Módulo ${mod.order} de ${state.modules.length} · ${mod.duration_min} min`;
-    $("lesson-title").textContent = mod.title;
-    $("lesson-subtitle").textContent = mod.subtitle;
+    const disp = getModuleDisplay(mod);
+    $("lesson-eyebrow").textContent = t("lessonEyebrow", { order: mod.order, total: state.modules.length, min: mod.duration_min });
+    $("lesson-title").textContent = disp.title;
+    $("lesson-subtitle").textContent = disp.subtitle;
     $("lesson-xp-tag").textContent = state.progress.completed_modules.includes(mod.id)
-      ? "✓ Completado"
+      ? t("modDone")
       : `+${mod.xp} XP`;
     $("lesson-analogy").textContent = mod.analogy;
 
@@ -7527,6 +8257,167 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     renderDailyQuiz();
   }
 
+  function formatSimTimestamp(d = new Date()) {
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    return `${getLocalDateKey(d)} ${hh}:${mm}`;
+  }
+
+  function formatSimTrackShort(ruta) {
+    if (ruta === "html") return "HTML";
+    if (ruta === "css") return "CSS";
+    if (ruta === "js") return "JS";
+    return t("simTrackAllShort");
+  }
+
+  function renderSimHistory() {
+    const panel = $("sim-history-panel");
+    if (!panel) return;
+    if (state.examActive && !state.examFinished) {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+    panel.textContent = "";
+
+    const history = Array.isArray(state.progress.sim_history) ? state.progress.sim_history : [];
+    const head = document.createElement("div");
+    head.className = "sim-history-head";
+    const h2 = document.createElement("h2");
+    h2.textContent = t("simHistoryTitle");
+    head.appendChild(h2);
+
+    if (history.length > 0) {
+      const avg = Math.round(history.reduce((acc, it) => acc + it.pct, 0) / history.length);
+      const passed = history.filter((it) => it.pct >= 70).length;
+      const meta = document.createElement("span");
+      meta.className = "sim-history-meta";
+      meta.textContent = t("simHistoryMeta", { n: history.length, avg, passed });
+      head.appendChild(meta);
+    }
+    panel.appendChild(head);
+
+    if (history.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "sim-history-empty";
+      empty.textContent = t("simHistoryEmpty");
+      panel.appendChild(empty);
+      return;
+    }
+
+    const legend = document.createElement("div");
+    legend.className = "sim-history-legend";
+    [
+      ["pass", t("simHistoryLegendPass")],
+      ["low", t("simHistoryLegendLow")],
+    ].forEach(([cls, text]) => {
+      const item = document.createElement("span");
+      item.className = "sim-legend-item";
+      const dot = document.createElement("span");
+      dot.className = `sim-legend-dot ${cls}`;
+      dot.setAttribute("aria-hidden", "true");
+      item.appendChild(dot);
+      item.appendChild(document.createTextNode(text));
+      legend.appendChild(item);
+    });
+    panel.appendChild(legend);
+
+    // Mini gráfica de barras (orden cronológico: más antiguo -> más reciente)
+    const chartWrap = document.createElement("div");
+    chartWrap.className = "sim-chart-wrap";
+    const plot = document.createElement("div");
+    plot.className = "sim-chart-plot";
+    plot.setAttribute("role", "img");
+    plot.setAttribute("aria-label", t("simHistoryTitle"));
+
+    const thresh = document.createElement("div");
+    thresh.className = "sim-chart-threshold";
+    thresh.setAttribute("aria-hidden", "true");
+    const threshLbl = document.createElement("span");
+    threshLbl.className = "sim-chart-threshold-lbl";
+    threshLbl.textContent = "70%";
+    thresh.appendChild(threshLbl);
+    plot.appendChild(thresh);
+
+    history.forEach((entry, idx) => {
+      const col = document.createElement("div");
+      col.className = "sim-chart-col";
+      const passCls = entry.pct >= 70 ? "pass" : "low";
+      col.title = `#${idx + 1} · ${entry.fecha} · ${formatSimTrackShort(entry.ruta)} · ${entry.ok}/${entry.total} (${entry.pct}%) · ${formatCountdown(entry.seg)}`;
+
+      const val = document.createElement("span");
+      val.className = "sim-bar-val";
+      val.textContent = `${entry.pct}%`;
+      col.appendChild(val);
+
+      const trackEl = document.createElement("div");
+      trackEl.className = "sim-bar-track";
+      const fill = document.createElement("div");
+      fill.className = `sim-bar-fill ${passCls}`;
+      fill.style.height = `${Math.max(4, Math.min(100, entry.pct))}%`;
+      trackEl.appendChild(fill);
+      col.appendChild(trackEl);
+
+      const idxEl = document.createElement("span");
+      idxEl.className = "sim-bar-idx";
+      idxEl.textContent = `#${idx + 1}`;
+      col.appendChild(idxEl);
+
+      plot.appendChild(col);
+    });
+
+    chartWrap.appendChild(plot);
+    panel.appendChild(chartWrap);
+
+    // Tabla compacta (más reciente primero)
+    const tableWrap = document.createElement("div");
+    tableWrap.className = "sim-table-wrap";
+    const table = document.createElement("table");
+    table.className = "sim-table";
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    ["simColDate", "simColTrack", "simColScore", "simColPct", "simColTime"].forEach((k) => {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = t(k);
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    history.slice().reverse().forEach((entry) => {
+      const tr = document.createElement("tr");
+      const tdDate = document.createElement("td");
+      tdDate.textContent = entry.fecha;
+      tr.appendChild(tdDate);
+
+      const tdTrack = document.createElement("td");
+      tdTrack.textContent = formatSimTrackShort(entry.ruta);
+      tr.appendChild(tdTrack);
+
+      const tdScore = document.createElement("td");
+      tdScore.textContent = `${entry.ok}/${entry.total}`;
+      tr.appendChild(tdScore);
+
+      const tdPct = document.createElement("td");
+      const pill = document.createElement("span");
+      pill.className = `sim-pct-pill ${entry.pct >= 70 ? "pass" : "low"}`;
+      pill.textContent = `${entry.pct}%`;
+      tdPct.appendChild(pill);
+      tr.appendChild(tdPct);
+
+      const tdTime = document.createElement("td");
+      tdTime.textContent = formatCountdown(entry.seg);
+      tr.appendChild(tdTime);
+
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    tableWrap.appendChild(table);
+    panel.appendChild(tableWrap);
+  }
+
   function finishExamSession(timedOut = false) {
     if (!state.examActive || state.examFinished) return;
     stopExamTimer();
@@ -7561,6 +8452,21 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       breakdown,
       wrongIndices,
     };
+    if (total > 0) {
+      if (!Array.isArray(state.progress.sim_history)) state.progress.sim_history = [];
+      state.progress.sim_history.push({
+        fecha: formatSimTimestamp(new Date()),
+        ruta: VALID_SIM_TRACKS.has(state.examTrack) ? state.examTrack : "ALL",
+        ok: correct,
+        total,
+        pct,
+        seg: Math.max(0, Math.floor(state.examTimeUsed)),
+      });
+      if (state.progress.sim_history.length > SIM_HISTORY_MAX) {
+        state.progress.sim_history = state.progress.sim_history.slice(-SIM_HISTORY_MAX);
+      }
+      saveProgress();
+    }
     playChime(pct >= 70 ? "complete" : "step");
     renderDailyQuiz();
   }
@@ -7600,6 +8506,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     if (exitBtn) exitBtn.hidden = false;
     if (summaryBox) summaryBox.hidden = true;
     updateExamTimerChip();
+    renderSimHistory();
 
     const queue = state.examQueue;
     const total = queue.length;
@@ -7786,6 +8693,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     const repasoExitBtn = $("btn-repaso-exit");
     const dueList = getRepasoDueList(dateKey);
     renderWeakPoints();
+    renderSimHistory();
 
     if (repasoBtn) {
       repasoBtn.textContent = t("btnReview", { n: dueList.length });
@@ -8472,16 +9380,305 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     panel.innerHTML = `<div class="a11y-linter-head">${escapeHtml(head)}</div><ul class="a11y-linter-list">${items}</ul>`;
   }
 
+  const SANDBOX_GUIDED_PROJECTS = [
+    {
+      id: "todo",
+      filename: "proyecto-lista-tareas.html",
+      titleKey: "projectTodoTitle",
+      descKey: "projectTodoDesc",
+      asyncCheck: "project-todo",
+      code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de tareas interactiva</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem 1rem; background: #faf6ee; color: #1f2421; }
+    main { max-width: 520px; margin: 0 auto; background: #fffdf8; border: 1px solid #dfd5c2; border-radius: 14px; padding: 1.4rem; }
+    h1 { margin: 0 0 0.85rem; font-size: 1.45rem; }
+    form { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    label { width: 100%; font-size: 0.86rem; font-weight: 600; color: #515a53; }
+    input[type="text"] { flex: 1 1 220px; padding: 0.55rem 0.7rem; border: 1px solid #c8bba2; border-radius: 8px; font-size: 0.95rem; }
+    button { padding: 0.55rem 0.95rem; border: 0; border-radius: 8px; background: #0f6b6e; color: #ffffff; font-weight: 600; cursor: pointer; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+    li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.55rem 0.75rem; background: #f2ecdf; border-radius: 8px; }
+    li.done .task-text { text-decoration: line-through; color: #6e756f; }
+    .task-label { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; flex: 1; }
+    .btn-delete { background: #a23228; padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Mi lista de tareas</h1>
+    <form id="todo-form">
+      <label for="todo-input">Nueva tarea</label>
+      <input id="todo-input" type="text" placeholder="Ej: Repasar Flexbox y eventos JS" required />
+      <button type="submit" id="btn-add-task">Agregar</button>
+    </form>
+    <ul id="todo-list"></ul>
+  </main>
+  <script>
+    const form = document.querySelector("#todo-form");
+    const input = document.querySelector("#todo-input");
+    const list = document.querySelector("#todo-list");
+
+    function createTaskItem(text) {
+      const li = document.createElement("li");
+      const label = document.createElement("label");
+      label.className = "task-label";
+
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.addEventListener("change", () => {
+        li.classList.toggle("done", check.checked);
+      });
+
+      const span = document.createElement("span");
+      span.className = "task-text";
+      span.textContent = text;
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn-delete";
+      delBtn.textContent = "Eliminar";
+      delBtn.addEventListener("click", () => li.remove());
+
+      label.appendChild(check);
+      label.appendChild(span);
+      li.appendChild(label);
+      li.appendChild(delBtn);
+      return li;
+    }
+
+    list.appendChild(createTaskItem("Practicar HTML semántico"));
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      list.appendChild(createTaskItem(text));
+      input.value = "";
+      input.focus();
+    });
+  <\/script>
+</body>
+</html>`,
+      check(doc, rawHtml) {
+        const input = doc.querySelector('input[type="text"], input:not([type])');
+        const addBtn = doc.querySelector("button");
+        const ul = doc.querySelector("ul");
+        const styleText = Array.from(doc.querySelectorAll("style")).map((s) => s.textContent || "").join("\n");
+        const scripts = Array.from(doc.querySelectorAll("script")).map((s) => s.textContent || "").join("\n");
+        const hasToggleOrDel = /(classList\.toggle|checked|remove\s*\(|removeChild)/i.test(scripts);
+        const hasAddHandler = /(addEventListener\s*\(\s*["'](submit|click)["']|\.onclick\s*=|\.onsubmit\s*=)/i.test(rawHtml);
+        return [
+          { ok: Boolean(input), label: "Incluye un campo <input> para escribir la tarea." },
+          { ok: Boolean(addBtn), label: "Incluye un botón <button> para agregar tareas." },
+          { ok: Boolean(ul), label: "Incluye una lista <ul> donde se muestran las tareas." },
+          { ok: /\{[\s\S]*\}/.test(styleText), label: "Define estilos CSS dentro de <style>." },
+          { ok: Boolean(scripts.trim()) && hasAddHandler && hasToggleOrDel, label: "Usa JavaScript para agregar, marcar completada y eliminar tareas." },
+        ];
+      },
+    },
+    {
+      id: "calc",
+      filename: "proyecto-calculadora.html",
+      titleKey: "projectCalcTitle",
+      descKey: "projectCalcDesc",
+      asyncCheck: "project-calc",
+      code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora básica</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem 1rem; background: #faf6ee; color: #1f2421; }
+    main { max-width: 440px; margin: 0 auto; background: #fffdf8; border: 1px solid #dfd5c2; border-radius: 14px; padding: 1.4rem; }
+    h1 { margin: 0 0 1rem; font-size: 1.45rem; }
+    .field { display: grid; gap: 0.3rem; margin-bottom: 0.75rem; }
+    label { font-size: 0.85rem; font-weight: 600; color: #515a53; }
+    input, select { padding: 0.55rem 0.7rem; border: 1px solid #c8bba2; border-radius: 8px; font-size: 0.95rem; background: #ffffff; }
+    button { width: 100%; padding: 0.65rem; border: 0; border-radius: 8px; background: #0f6b6e; color: #ffffff; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+    output { display: block; margin-top: 1rem; padding: 0.8rem; border-radius: 10px; background: #e3f1f0; color: #0a5053; font-weight: 700; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Calculadora básica</h1>
+    <form id="calc-form">
+      <div class="field">
+        <label for="num-a">Primer número</label>
+        <input id="num-a" type="number" step="any" value="12" required />
+      </div>
+      <div class="field">
+        <label for="calc-op">Operación</label>
+        <select id="calc-op">
+          <option value="+">Sumar (+)</option>
+          <option value="-">Restar (−)</option>
+          <option value="*">Multiplicar (×)</option>
+          <option value="/">Dividir (÷)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="num-b">Segundo número</label>
+        <input id="num-b" type="number" step="any" value="3" required />
+      </div>
+      <button type="submit" id="btn-calc">Calcular</button>
+    </form>
+    <output id="calc-result" aria-live="polite">Resultado: 15</output>
+  </main>
+  <script>
+    const form = document.querySelector("#calc-form");
+    const numA = document.querySelector("#num-a");
+    const numB = document.querySelector("#num-b");
+    const opSel = document.querySelector("#calc-op");
+    const resultEl = document.querySelector("#calc-result");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const a = Number(numA.value);
+      const b = Number(numB.value);
+      if (Number.isNaN(a) || Number.isNaN(b)) {
+        resultEl.textContent = "Ingresa dos números válidos.";
+        return;
+      }
+      let res;
+      if (opSel.value === "+") res = a + b;
+      else if (opSel.value === "-") res = a - b;
+      else if (opSel.value === "*") res = a * b;
+      else if (opSel.value === "/") {
+        if (b === 0) {
+          resultEl.textContent = "No se puede dividir entre 0.";
+          return;
+        }
+        res = Number((a / b).toFixed(4));
+      }
+      resultEl.textContent = "Resultado: " + res;
+    });
+  <\/script>
+</body>
+</html>`,
+      check(doc) {
+        const numInputs = doc.querySelectorAll('input[type="number"]');
+        const select = doc.querySelector("select");
+        const optionsCount = select ? select.querySelectorAll("option").length : 0;
+        const btn = doc.querySelector("button");
+        const out = doc.querySelector("output, #calc-result, #resultado, .resultado, [aria-live]");
+        const styleText = Array.from(doc.querySelectorAll("style")).map((s) => s.textContent || "").join("\n");
+        const scripts = Array.from(doc.querySelectorAll("script")).map((s) => s.textContent || "").join("\n");
+        return [
+          { ok: numInputs.length >= 2, label: `Incluye dos campos <input type="number"> (actual: ${numInputs.length}).` },
+          { ok: Boolean(select) && optionsCount >= 4, label: "Incluye un <select> con al menos 4 operaciones (+, −, ×, ÷)." },
+          { ok: Boolean(btn), label: "Incluye un botón <button> para calcular." },
+          { ok: Boolean(out), label: "Incluye un elemento para mostrar el resultado (<output> o aria-live)." },
+          { ok: /\{[\s\S]*\}/.test(styleText) && Boolean(scripts.trim()), label: "Combina CSS en <style> y lógica JS en <script>." },
+        ];
+      },
+    },
+    {
+      id: "filter",
+      filename: "proyecto-filtro-vivo.html",
+      titleKey: "projectFilterTitle",
+      descKey: "projectFilterDesc",
+      asyncCheck: "project-filter",
+      code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filtro de búsqueda en vivo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem 1rem; background: #faf6ee; color: #1f2421; }
+    main { max-width: 720px; margin: 0 auto; }
+    h1 { margin: 0 0 0.75rem; font-size: 1.5rem; }
+    .search-box { display: grid; gap: 0.35rem; margin-bottom: 0.75rem; }
+    label { font-size: 0.86rem; font-weight: 600; color: #515a53; }
+    input[type="search"] { padding: 0.6rem 0.8rem; border: 1px solid #c8bba2; border-radius: 10px; font-size: 0.96rem; background: #fffdf8; }
+    .count { margin: 0 0 1rem; font-size: 0.86rem; color: #515a53; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; }
+    .card { background: #fffdf8; border: 1px solid #dfd5c2; border-radius: 12px; padding: 0.95rem; }
+    .card h2 { margin: 0 0 0.35rem; font-size: 1rem; color: #0f6b6e; }
+    .card p { margin: 0; font-size: 0.88rem; color: #515a53; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Filtro de temas web</h1>
+    <div class="search-box">
+      <label for="search-input">Buscar por palabra clave</label>
+      <input id="search-input" type="search" placeholder="Escribe HTML, CSS, Flexbox, DOM..." />
+    </div>
+    <p class="count" id="search-count" aria-live="polite">Mostrando 6 de 6 tarjetas</p>
+    <section class="cards-grid" aria-label="Tarjetas de estudio">
+      <article class="card"><h2>HTML5 Semántico</h2><p>Usa header, nav, main, article y footer con sentido.</p></article>
+      <article class="card"><h2>CSS Flexbox</h2><p>Alinea elementos en filas y columnas con gap y justify-content.</p></article>
+      <article class="card"><h2>CSS Grid</h2><p>Crea diseños bidimensionales con repeat y fr.</p></article>
+      <article class="card"><h2>JavaScript DOM</h2><p>Selecciona nodos con querySelector y actualiza textContent.</p></article>
+      <article class="card"><h2>Eventos en JS</h2><p>Responde al usuario con addEventListener en click e input.</p></article>
+      <article class="card"><h2>Accesibilidad Web</h2><p>Añade texto alt en imágenes y labels vinculados a inputs.</p></article>
+    </section>
+  </main>
+  <script>
+    const searchInput = document.querySelector("#search-input");
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const countEl = document.querySelector("#search-count");
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = !q || card.textContent.toLowerCase().includes(q);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      countEl.textContent = "Mostrando " + visible + " de " + cards.length + " tarjetas";
+    });
+  <\/script>
+</body>
+</html>`,
+      check(doc, rawHtml) {
+        const input = doc.querySelector('input[type="search"], input[type="text"], input:not([type])');
+        const cards = doc.querySelectorAll("article, .card, .tarjeta");
+        const styleText = Array.from(doc.querySelectorAll("style")).map((s) => s.textContent || "").join("\n");
+        const scripts = Array.from(doc.querySelectorAll("script")).map((s) => s.textContent || "").join("\n");
+        const hasInputEvt = /addEventListener\s*\(\s*["']input["']|\.oninput\s*=|oninput\s*=/i.test(rawHtml);
+        return [
+          { ok: Boolean(input), label: "Incluye un campo <input> de búsqueda." },
+          { ok: cards.length >= 3, label: `Incluye al menos 3 tarjetas (<article> o .card) (actual: ${cards.length}).` },
+          { ok: /\{[\s\S]*\}/.test(styleText), label: "Define estilos CSS dentro de <style>." },
+          { ok: Boolean(scripts.trim()) && hasInputEvt, label: "Escucha el evento 'input' en <script> para filtrar en vivo." },
+        ];
+      },
+    },
+  ];
+
   function renderChallengeResults(challenge, checks) {
     const box = $("sandbox-challenge-results");
     if (!box) return;
     const passedCount = checks.filter((c) => c.ok).length;
     const allOk = passedCount === checks.length;
-    const itemsHtml = checks.map((c) =>
-      `<li class="sandbox-challenge-item ${c.ok ? "ok" : "bad"}"><span>${c.ok ? "✅" : "❌"}</span><span>${escapeHtml(c.label)}</span></li>`
-    ).join("");
+    const titleText = challenge.titleKey ? t(challenge.titleKey) : challenge.title;
     box.hidden = false;
-    box.innerHTML = `<h3>${escapeHtml(challenge.title)} — ${passedCount}/${checks.length}${allOk ? " ¡Superado!" : ""}</h3><ul class="sandbox-challenge-list">${itemsHtml}</ul>`;
+    box.textContent = "";
+    const h3 = document.createElement("h3");
+    h3.textContent = `${titleText} — ${passedCount}/${checks.length}${allOk ? ` ${t("projectPassed")}` : ""}`;
+    box.appendChild(h3);
+    const ul = document.createElement("ul");
+    ul.className = "sandbox-challenge-list";
+    checks.forEach((c) => {
+      const li = document.createElement("li");
+      li.className = `sandbox-challenge-item ${c.ok ? "ok" : "bad"}`;
+      const icon = document.createElement("span");
+      icon.textContent = c.ok ? "✅" : "❌";
+      const lbl = document.createElement("span");
+      lbl.textContent = c.label;
+      li.appendChild(icon);
+      li.appendChild(lbl);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
   }
 
   function verifySandboxChallengeInIframe(mode, rawHtml, callback) {
@@ -8547,6 +9744,64 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
             var afterSt = document.body ? document.body.innerText.trim() : "";
             ok = ((ops.set > 0 || ops.get > 0) || (afterSt !== beforeSt)) && !window.__otterErr;
             if (window.__otterErr) note = window.__otterErr;
+          } else if (mode === "project-todo") {
+            var ul = document.querySelector("ul");
+            var inpTodo = document.querySelector('input[type="text"], input:not([type])');
+            var addBtnTodo = document.querySelector('button[type="submit"], button');
+            if (ul && inpTodo && addBtnTodo) {
+              var beforeLi = ul.querySelectorAll("li").length;
+              inpTodo.value = "Probar tarea Otter";
+              inpTodo.dispatchEvent(new Event("input", { bubbles: true }));
+              addBtnTodo.click();
+              var afterAddLis = ul.querySelectorAll("li");
+              var added = afterAddLis.length > beforeLi && ul.innerText.indexOf("Probar tarea Otter") !== -1;
+              var lastLi = afterAddLis[afterAddLis.length - 1];
+              var toggled = true;
+              var deleted = true;
+              if (lastLi) {
+                var cb = lastLi.querySelector('input[type="checkbox"]');
+                if (cb) { cb.click(); toggled = cb.checked; }
+                var del = lastLi.querySelector("button");
+                if (del) {
+                  del.click();
+                  deleted = ul.querySelectorAll("li").length === beforeLi;
+                }
+              }
+              ok = added && toggled && deleted && !window.__otterErr;
+            }
+          } else if (mode === "project-calc") {
+            var nums = document.querySelectorAll('input[type="number"]');
+            var selOp = document.querySelector("select");
+            var calcBtn = document.querySelector("button");
+            if (nums.length >= 2 && selOp && calcBtn) {
+              nums[0].value = "12";
+              nums[1].value = "3";
+              var plusOpt = Array.from(selOp.options).find(function(o) { return o.value === "+" || o.text.indexOf("+") !== -1; });
+              if (plusOpt) selOp.value = plusOpt.value;
+              calcBtn.click();
+              var bodyTxt = document.body ? document.body.innerText : "";
+              ok = bodyTxt.indexOf("15") !== -1 && !window.__otterErr;
+            }
+          } else if (mode === "project-filter") {
+            var searchInp = document.querySelector('input[type="search"], input[type="text"], input:not([type])');
+            var cards = Array.from(document.querySelectorAll("article, .card, .tarjeta"));
+            var countVisible = function() {
+              return cards.filter(function(c) {
+                if (c.hidden) return false;
+                var st = window.getComputedStyle(c);
+                return st.display !== "none" && st.visibility !== "hidden";
+              }).length;
+            };
+            if (searchInp && cards.length >= 3) {
+              var visBefore = countVisible();
+              var heading = cards[0].querySelector("h2, h3") || cards[0];
+              var words = (heading.textContent || "").trim().split(/\s+/).filter(function(w) { return w.length >= 3; });
+              var query = words[0] || "CSS";
+              searchInp.value = query;
+              searchInp.dispatchEvent(new Event("input", { bubbles: true }));
+              var visAfter = countVisible();
+              ok = visBefore >= 3 && visAfter >= 1 && visAfter < visBefore && !window.__otterErr;
+            }
           }
           parent.postMessage({ token: ${JSON.stringify(token)}, changed: ok, note: note }, "*");
         } catch (err) {
@@ -8624,6 +9879,91 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       return;
     }
     renderChallengeResults(challenge, checks);
+  }
+
+  function getSelectedGuidedProject() {
+    const sel = $("sandbox-project-select");
+    return SANDBOX_GUIDED_PROJECTS.find((p) => p.id === (sel ? sel.value : "")) || SANDBOX_GUIDED_PROJECTS[0];
+  }
+
+  function refreshGuidedProjectsUI() {
+    const sel = $("sandbox-project-select");
+    const desc = $("sandbox-project-desc");
+    if (!sel) return;
+    const prev = sel.value || SANDBOX_GUIDED_PROJECTS[0].id;
+    sel.textContent = "";
+    SANDBOX_GUIDED_PROJECTS.forEach((proj) => {
+      const opt = document.createElement("option");
+      opt.value = proj.id;
+      opt.textContent = t(proj.titleKey);
+      sel.appendChild(opt);
+    });
+    if (SANDBOX_GUIDED_PROJECTS.some((p) => p.id === prev)) sel.value = prev;
+    const cur = getSelectedGuidedProject();
+    if (desc && cur) desc.textContent = t(cur.descKey);
+  }
+
+  function loadGuidedProject() {
+    const proj = getSelectedGuidedProject();
+    if (!proj) return;
+    state.activeGuidedProject = proj.id;
+    const editor = $("sandbox-editor");
+    editor.value = proj.code;
+    editor.dispatchEvent(new Event("input"));
+    const resBox = $("sandbox-challenge-results");
+    if (resBox) resBox.hidden = true;
+  }
+
+  function checkGuidedProject() {
+    const proj = getSelectedGuidedProject();
+    if (!proj) return;
+    const rawHtml = $("sandbox-editor").value;
+    const doc = parseSandboxDoc(rawHtml);
+    const checks = proj.check(doc, rawHtml);
+    renderA11yLinter(rawHtml);
+    verifySandboxChallengeInIframe(proj.asyncCheck, rawHtml, (ok) => {
+      const finalChecks = checks.slice();
+      const msgs = {
+        "project-todo": {
+          ok: "Prueba en vivo (iframe sandbox): agrega, marca y elimina tareas sin errores.",
+          bad: "Prueba en vivo (iframe sandbox): no se pudo agregar/marcar/eliminar una tarea automáticamente.",
+        },
+        "project-calc": {
+          ok: "Prueba en vivo (iframe sandbox): calcula 12 + 3 = 15 sin errores.",
+          bad: "Prueba en vivo (iframe sandbox): no se detectó el resultado 15 al calcular 12 + 3.",
+        },
+        "project-filter": {
+          ok: "Prueba en vivo (iframe sandbox): al escribir en el buscador filtró las tarjetas en tiempo real.",
+          bad: "Prueba en vivo (iframe sandbox): al escribir en el buscador no se filtraron las tarjetas visibles.",
+        },
+      };
+      const m = msgs[proj.asyncCheck];
+      if (ok === true) {
+        finalChecks.push({ ok: true, label: m.ok });
+      } else if (ok === false) {
+        finalChecks.push({ ok: false, label: m.bad });
+      } else {
+        finalChecks.push({ ok: false, label: "Prueba en vivo (iframe sandbox): tiempo de espera agotado." });
+      }
+      renderChallengeResults(proj, finalChecks);
+    });
+  }
+
+  function downloadGuidedProject() {
+    const proj = getSelectedGuidedProject();
+    if (!proj) return;
+    const editorVal = $("sandbox-editor").value;
+    const source = (state.activeGuidedProject === proj.id && editorVal.trim()) ? editorVal : proj.code;
+    const raw = source.replaceAll("/static/img/otter-logo-square.jpg", LOGO_URI);
+    const blob = new Blob([raw], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = proj.filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function setupCssInspector() {
@@ -8797,6 +10137,17 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         if (resBox) resBox.hidden = true;
       });
     }
+    const projSel = $("sandbox-project-select");
+    if (projSel) {
+      refreshGuidedProjectsUI();
+      projSel.addEventListener("change", () => {
+        const cur = getSelectedGuidedProject();
+        const desc = $("sandbox-project-desc");
+        if (desc && cur) desc.textContent = t(cur.descKey);
+        const resBox = $("sandbox-challenge-results");
+        if (resBox) resBox.hidden = true;
+      });
+    }
     renderA11yLinter(editor.value);
     setupCssInspector();
   }
@@ -8954,7 +10305,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       if (result.passed_all) {
         renderProgressHeader();
         renderModulesGrid();
-        $("lesson-xp-tag").textContent = "✓ Completado";
+        $("lesson-xp-tag").textContent = t("modDone");
       }
     });
 
@@ -8967,6 +10318,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     });
     $("btn-sandbox-clear").addEventListener("click", () => {
       if ($("sandbox-editor").value.trim() && !confirm("¿Vaciar el editor del laboratorio?")) return;
+      state.activeGuidedProject = "";
       $("sandbox-editor").value = "";
       $("sandbox-editor").dispatchEvent(new Event("input"));
       $("sandbox-validation").hidden = true;
@@ -8974,6 +10326,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       if (resBox) resBox.hidden = true;
     });
     $("btn-sandbox-template").addEventListener("click", () => {
+      state.activeGuidedProject = "";
       $("sandbox-editor").value = SANDBOX_DEFAULT;
       $("sandbox-editor").dispatchEvent(new Event("input"));
     });
@@ -8982,12 +10335,22 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         const key = $("sandbox-template-select").value;
         const tpl = SANDBOX_TEMPLATES[key];
         if (!tpl) return;
+        state.activeGuidedProject = "";
         $("sandbox-editor").value = tpl;
         $("sandbox-editor").dispatchEvent(new Event("input"));
       });
     }
     if ($("btn-sandbox-check-challenge")) {
       $("btn-sandbox-check-challenge").addEventListener("click", checkSandboxChallenge);
+    }
+    if ($("btn-sandbox-load-project")) {
+      $("btn-sandbox-load-project").addEventListener("click", loadGuidedProject);
+    }
+    if ($("btn-sandbox-check-project")) {
+      $("btn-sandbox-check-project").addEventListener("click", checkGuidedProject);
+    }
+    if ($("btn-sandbox-download-project")) {
+      $("btn-sandbox-download-project").addEventListener("click", downloadGuidedProject);
     }
     $("btn-sandbox-download").addEventListener("click", () => {
       const raw = $("sandbox-editor").value.replaceAll("/static/img/otter-logo-square.jpg", LOGO_URI);
@@ -9199,6 +10562,69 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       }
     });
 
+    // Atajos de teclado globales en Reto Diario, Repaso y Simulacro (1–4, Enter, S)
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      const isEditable = (el) => {
+        if (!el || el.nodeType !== 1) return false;
+        const tag = el.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+        if (el.isContentEditable) return true;
+        return Boolean(el.closest && el.closest("[contenteditable]"));
+      };
+      if (isEditable(e.target) || isEditable(document.activeElement)) return;
+      if ($("name-modal") && !$("name-modal").hidden) return;
+      if ($("notes-modal") && !$("notes-modal").hidden) return;
+      const dailyView = $("view-daily");
+      const card = $("daily-card");
+      if (!dailyView || !dailyView.classList.contains("active") || !card || card.hidden) return;
+
+      if (e.key >= "1" && e.key <= "4") {
+        const idx = Number(e.key) - 1;
+        const opts = card.querySelectorAll("#daily-options .daily-opt");
+        const btn = opts[idx];
+        if (btn && !btn.disabled) {
+          e.preventDefault();
+          btn.click();
+        }
+        return;
+      }
+
+      if (e.key === "s" || e.key === "S") {
+        const starBtn = $("btn-question-star");
+        if (starBtn && !starBtn.hidden) {
+          e.preventDefault();
+          starBtn.click();
+        }
+        return;
+      }
+
+      if (e.key === "Enter") {
+        const tgt = e.target;
+        if (tgt && (tgt.tagName === "BUTTON" || tgt.tagName === "A") && !tgt.classList.contains("daily-opt")) {
+          return;
+        }
+        let answered = false;
+        if (state.examActive) {
+          answered = state.examFinished || state.examAnswers[state.examCursor] !== undefined;
+        } else if (state.repasoActive) {
+          const cur = state.repasoQueue[state.repasoCursor];
+          answered = Boolean(cur && state.repasoAnswers[cur.q] !== undefined);
+        } else {
+          const cur = getActiveDailyOrExamQuestion();
+          const now = new Date();
+          const { dateKey } = getTodayQuizItems(now);
+          const dq = ensureTodayDailyState(dateKey, now);
+          answered = Boolean(cur && dq.answered[cur.qIdx] !== undefined);
+        }
+        const nextBtn = $("btn-daily-next");
+        if (answered && nextBtn && !nextBtn.disabled) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      }
+    });
+
     function formatLocalDate(d = new Date()) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
@@ -9293,6 +10719,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       const stats = p.stats === undefined ? {} : sanitizeStatsMap(p.stats, true);
       const notas = p.notas === undefined ? {} : sanitizeNotasMap(p.notas, true);
       const marcadas = p.marcadas === undefined ? {} : sanitizeMarcadasMap(p.marcadas, true);
+      const simHistory = p.sim_history === undefined ? [] : sanitizeSimHistory(p.sim_history, true);
 
       return {
         progreso: {
@@ -9316,6 +10743,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
           stats,
           notas,
           marcadas,
+          sim_history: simHistory,
         },
         borrador: data.borrador,
       };
