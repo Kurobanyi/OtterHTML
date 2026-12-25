@@ -2431,6 +2431,9 @@ JS   → Cerebro (qué hace)</code></pre>
         <div class="footer-actions">
           <span class="app-version-label" id="app-version-label">v1.3.0</span>
           <button type="button" class="btn-link" id="btn-check-updates">Buscar actualizaciones</button>
+          <button type="button" class="btn-link" id="btn-export-progress">Exportar progreso</button>
+          <button type="button" class="btn-link" id="btn-import-progress">Importar progreso</button>
+          <input type="file" id="import-progress-file" accept=".json" hidden />
           <button type="button" class="btn-link" id="btn-reset-all-progress">Reiniciar mi progreso</button>
         </div>
       </div>
@@ -2527,7 +2530,12 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     }
   }
 
+  const SANDBOX_DRAFT_KEY = "otter_html_sandbox_draft_v1";
+  const IMPORT_MAX_BYTES = 10 * 1024 * 1024;
+  let importingReload = false;
+
   function saveProgress() {
+    if (importingReload) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
     } catch (_) {}
@@ -4046,6 +4054,203 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         state.dailyCursor++;
         renderDailyQuiz();
       }
+    });
+
+    function isPlainObject(v) {
+      return v !== null && typeof v === "object" && !Array.isArray(v);
+    }
+
+    function formatLocalDate(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function validateImportedProgress(data) {
+      if (!isPlainObject(data)) throw new Error("El archivo no contiene un objeto JSON válido.");
+      if (data.app !== "OtterHTML") {
+        throw new Error(`El archivo pertenece a otra aplicación ("${typeof data.app === "string" ? data.app.slice(0, 40) : "desconocida"}"), no a OtterHTML.`);
+      }
+      if (data.formato !== 1) {
+        throw new Error("El formato del archivo no es compatible (se esperaba formato: 1).");
+      }
+      if (typeof data.fecha !== "string") {
+        throw new Error("Falta una fecha válida en el archivo.");
+      }
+      if (data.borrador !== undefined && typeof data.borrador !== "string") {
+        throw new Error("El borrador del laboratorio no tiene un formato válido.");
+      }
+      const p = data.progreso;
+      if (!isPlainObject(p)) throw new Error("Falta el objeto 'progreso' en el archivo.");
+
+      const validModIds = new Set(state.modules.map((m) => m.id));
+      const validAvatarIds = new Set(state.avatars.map((a) => a.id));
+
+      if (!Array.isArray(p.completed_modules)) throw new Error("'completed_modules' debe ser una lista.");
+      const completedModules = [];
+      for (const id of p.completed_modules) {
+        if (typeof id !== "string" || !validModIds.has(id)) {
+          throw new Error("El archivo contiene un ID de módulo desconocido en 'completed_modules'.");
+        }
+        if (!completedModules.includes(id)) completedModules.push(id);
+      }
+
+      if (typeof p.xp !== "number" || !Number.isFinite(p.xp) || p.xp < 0) {
+        throw new Error("'xp' debe ser un número válido mayor o igual a 0.");
+      }
+
+      if (!isPlainObject(p.drafts)) throw new Error("'drafts' debe ser un objeto.");
+      const drafts = {};
+      for (const key of Object.keys(p.drafts)) {
+        if (key === "__proto__" || key === "constructor" || key === "prototype" || !validModIds.has(key)) {
+          throw new Error("El archivo contiene un borrador para un módulo desconocido.");
+        }
+        if (typeof p.drafts[key] !== "string") {
+          throw new Error("El contenido de los borradores debe ser texto.");
+        }
+        drafts[key] = p.drafts[key];
+      }
+
+      if (!Array.isArray(p.quizzes_passed)) throw new Error("'quizzes_passed' debe ser una lista.");
+      const quizzesPassed = [];
+      for (const id of p.quizzes_passed) {
+        if (typeof id !== "string" || !validModIds.has(id)) {
+          throw new Error("El archivo contiene un ID de módulo desconocido en 'quizzes_passed'.");
+        }
+        if (!quizzesPassed.includes(id)) quizzesPassed.push(id);
+      }
+
+      if (typeof p.user_name !== "string") throw new Error("'user_name' debe ser texto.");
+      if (typeof p.user_avatar !== "string") throw new Error("'user_avatar' debe ser texto.");
+      if (p.user_avatar !== "" && !validAvatarIds.has(p.user_avatar)) {
+        throw new Error("El avatar indicado en el archivo no existe en OtterHTML.");
+      }
+      if (typeof p.name_prompted !== "boolean") throw new Error("'name_prompted' debe ser booleano.");
+      if (typeof p.sound_enabled !== "boolean") throw new Error("'sound_enabled' debe ser booleano.");
+      if (!["light", "dark", "blue"].includes(p.theme)) {
+        throw new Error("El tema indicado en el archivo no es válido.");
+      }
+
+      const dq = p.daily_quiz;
+      if (!isPlainObject(dq)) throw new Error("'daily_quiz' debe ser un objeto.");
+      if (typeof dq.date !== "string") throw new Error("'daily_quiz.date' debe ser texto.");
+      if (typeof dq.bonus_awarded !== "boolean") throw new Error("'daily_quiz.bonus_awarded' debe ser booleano.");
+      if (typeof dq.streak !== "number" || !Number.isFinite(dq.streak) || dq.streak < 0) {
+        throw new Error("'daily_quiz.streak' debe ser un número válido mayor o igual a 0.");
+      }
+      if (typeof dq.last_completed_date !== "string") {
+        throw new Error("'daily_quiz.last_completed_date' debe ser texto.");
+      }
+      if (!isPlainObject(dq.answered)) throw new Error("'daily_quiz.answered' debe ser un objeto.");
+      const answered = {};
+      for (const key of Object.keys(dq.answered)) {
+        if (key === "__proto__" || key === "constructor" || key === "prototype") continue;
+        const val = dq.answered[key];
+        if (typeof val !== "number" || !Number.isInteger(val) || val < 0) {
+          throw new Error("'daily_quiz.answered' contiene una respuesta con formato inválido.");
+        }
+        answered[key] = val;
+      }
+
+      return {
+        progreso: {
+          completed_modules: completedModules,
+          xp: p.xp,
+          drafts,
+          quizzes_passed: quizzesPassed,
+          user_name: p.user_name.trim(),
+          user_avatar: p.user_avatar,
+          name_prompted: p.name_prompted,
+          sound_enabled: p.sound_enabled,
+          theme: p.theme,
+          daily_quiz: {
+            date: dq.date,
+            answered,
+            bonus_awarded: dq.bonus_awarded,
+            streak: dq.streak,
+            last_completed_date: dq.last_completed_date,
+          },
+        },
+        borrador: data.borrador,
+      };
+    }
+
+    $("btn-export-progress").addEventListener("click", () => {
+      let sandboxDraft = "";
+      try { sandboxDraft = localStorage.getItem(SANDBOX_DRAFT_KEY) || ""; } catch (_) {}
+      const payload = {
+        app: "OtterHTML",
+        formato: 1,
+        fecha: new Date().toISOString(),
+        progreso: state.progress,
+        borrador: sandboxDraft,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `OtterHTML-progreso-${formatLocalDate()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    const importFileInput = $("import-progress-file");
+    $("btn-import-progress").addEventListener("click", () => {
+      importFileInput.value = "";
+      importFileInput.click();
+    });
+    importFileInput.addEventListener("change", () => {
+      const file = importFileInput.files && importFileInput.files[0];
+      if (!file) return;
+      if (file.size > IMPORT_MAX_BYTES) {
+        importFileInput.value = "";
+        alert("El archivo supera el tamaño máximo permitido (10 MB). No se modificó tu progreso.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => {
+        importFileInput.value = "";
+        alert("No se pudo leer el archivo seleccionado. No se modificó tu progreso.");
+      };
+      reader.onload = () => {
+        importFileInput.value = "";
+        let parsed;
+        try {
+          parsed = JSON.parse(String(reader.result || ""));
+        } catch (_) {
+          alert("El archivo está dañado o no es un JSON válido. No se modificó tu progreso.");
+          return;
+        }
+        let validated;
+        try {
+          validated = validateImportedProgress(parsed);
+        } catch (err) {
+          alert(`No se pudo importar el progreso: ${err.message} No se modificó tu progreso actual.`);
+          return;
+        }
+        const xpVal = validated.progreso.xp;
+        const modsCount = validated.progreso.completed_modules.length;
+        if (!confirm(`¿Reemplazar tu progreso actual con el del archivo?\n\nApp: OtterHTML\nXP en el archivo: ${xpVal} XP\nMódulos completados: ${modsCount}`)) {
+          return;
+        }
+        importingReload = true;
+        if (state.draftTimer) {
+          clearTimeout(state.draftTimer);
+          state.draftTimer = null;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(validated.progreso));
+          if (validated.borrador !== undefined) {
+            localStorage.setItem(SANDBOX_DRAFT_KEY, validated.borrador);
+          }
+        } catch (_) {
+          importingReload = false;
+          alert("No se pudo guardar el progreso en el almacenamiento local.");
+          return;
+        }
+        location.reload();
+      };
+      reader.readAsText(file, "utf-8");
     });
 
     $("btn-reset-all-progress").addEventListener("click", () => {
