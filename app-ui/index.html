@@ -1572,8 +1572,13 @@ h3 {
 .daily-stats-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.55rem;
   margin: 1rem 0 1.4rem;
+}
+#btn-repaso-start[hidden],
+#btn-repaso-exit[hidden] {
+  display: none;
 }
 .daily-chip {
   font-size: 0.85rem;
@@ -2287,6 +2292,7 @@ JS   → Cerebro (qué hace)</code></pre>
           <span class="daily-chip" id="daily-day-chip">Día 1 de 31</span>
           <span class="daily-chip amber" id="daily-streak-chip">Racha: 0 días</span>
           <span class="daily-chip" id="daily-bank-chip">310 preguntas</span>
+          <button type="button" class="btn btn-secondary" id="btn-repaso-start" disabled>Repasar (0)</button>
         </div>
 
         <div class="daily-progress-track" aria-label="Avance del reto diario">
@@ -2301,6 +2307,7 @@ JS   → Cerebro (qué hace)</code></pre>
           <div class="daily-card-top">
             <span class="module-num" id="daily-track-badge">HTML</span>
             <span class="daily-q-counter" id="daily-q-counter">Pregunta 1 de 10</span>
+            <button type="button" class="btn btn-secondary" id="btn-repaso-exit" hidden>← Volver al reto diario</button>
           </div>
           <h2 class="daily-question-text" id="daily-question-text"></h2>
           <div class="daily-options" id="daily-options"></div>
@@ -2457,6 +2464,51 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     "param", "source", "track", "wbr"
   ]);
 
+  const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+  function isValidDateKey(str) {
+    if (typeof str !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+    const [y, m, d] = str.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  }
+
+  function addLocalDays(dateStr, days) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + days);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+  }
+
+  function sanitizeRepasoMap(raw, strict) {
+    if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
+      if (strict) throw new Error("'repaso' debe ser un objeto válido.");
+      return {};
+    }
+    const out = {};
+    for (const key of Object.keys(raw)) {
+      if (BAD_KEYS.has(key)) {
+        if (strict) throw new Error("'repaso' contiene una clave no permitida.");
+        continue;
+      }
+      const entry = raw[key];
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+        if (strict) throw new Error("'repaso' contiene una entrada con formato inválido.");
+        continue;
+      }
+      const { paso, toca } = entry;
+      if (typeof paso !== "number" || !Number.isInteger(paso) || paso < 0 || paso > 2) {
+        if (strict) throw new Error("'repaso' contiene un valor de 'paso' inválido (debe ser 0, 1 o 2).");
+        continue;
+      }
+      if (!isValidDateKey(toca)) {
+        if (strict) throw new Error("'repaso' contiene una fecha 'toca' inválida.");
+        continue;
+      }
+      out[key] = { paso, toca };
+    }
+    return out;
+  }
+
   const state = {
     modules: window.OTTER_MODULES || [],
     cheatsheet: window.OTTER_CHEATSHEET || [],
@@ -2471,6 +2523,10 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     cheatCategory: "Todas",
     activeTrack: "all",
     dailyCursor: 0,
+    repasoActive: false,
+    repasoQueue: [],
+    repasoAnswers: {},
+    repasoCursor: 0,
     draftTimer: null,
   };
 
@@ -2496,6 +2552,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       sound_enabled: true,
       theme: "light",
       daily_quiz: defaultDailyState(),
+      repaso: {},
     };
   }
 
@@ -2524,6 +2581,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
           streak: Number(dq.streak) || 0,
           last_completed_date: typeof dq.last_completed_date === "string" ? dq.last_completed_date : "",
         },
+        repaso: sanitizeRepasoMap(parsed.repaso, false),
       };
     } catch (_) {
       return defaultProgress();
@@ -3239,7 +3297,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     if (target) target.classList.add("active");
     const navBtn = $(`nav-${viewName}`);
     if (navBtn) navBtn.classList.add("active");
-    if (viewName === "daily") { jumpToFirstUnansweredDaily(); renderDailyQuiz(); }
+    if (viewName === "daily") { resetRepasoSession(); jumpToFirstUnansweredDaily(); renderDailyQuiz(); }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -3635,11 +3693,73 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     state.dailyCursor = firstPending === -1 ? 0 : firstPending;
   }
 
+  function resetRepasoSession() {
+    state.repasoActive = false;
+    state.repasoQueue = [];
+    state.repasoAnswers = {};
+    state.repasoCursor = 0;
+  }
+
+  function getRepasoDueList(todayKey) {
+    const repaso = state.progress.repaso;
+    if (!repaso || typeof repaso !== "object") return [];
+    const byQ = new Map();
+    state.dailyQuestions.forEach((item) => {
+      if (item && typeof item.q === "string") byQ.set(item.q, item);
+    });
+    const due = [];
+    for (const key of Object.keys(repaso)) {
+      if (BAD_KEYS.has(key)) continue;
+      const entry = repaso[key];
+      if (!entry || typeof entry !== "object") continue;
+      if (typeof entry.toca !== "string" || entry.toca > todayKey) continue;
+      const raw = byQ.get(key);
+      if (!raw) continue;
+      due.push({ key, paso: entry.paso, toca: entry.toca, raw });
+    }
+    due.sort((a, b) => {
+      if (a.toca < b.toca) return -1;
+      if (a.toca > b.toca) return 1;
+      return a.paso - b.paso;
+    });
+    return due;
+  }
+
+  function startRepasoSession() {
+    const now = new Date();
+    const todayKey = getLocalDateKey(now);
+    const due = getRepasoDueList(todayKey).slice(0, 10);
+    if (due.length === 0) return;
+    const baseSeed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    state.repasoQueue = due.map((entry, idx) => ({
+      q: entry.raw.q,
+      track: entry.raw.track,
+      exp: entry.raw.exp,
+      options: getShuffledOptions(entry.raw, baseSeed ^ (idx * 97 + 13)),
+    }));
+    state.repasoAnswers = {};
+    state.repasoCursor = 0;
+    state.repasoActive = true;
+    renderDailyQuiz();
+  }
+
   function renderDailyQuiz() {
     if (state.dailyQuestions.length < 310) return;
     const now = new Date();
     const { dateKey, dayNumber, items } = getTodayQuizItems(now);
     const dq = ensureTodayDailyState(dateKey, now);
+    const repasoBtn = $("btn-repaso-start");
+    const repasoExitBtn = $("btn-repaso-exit");
+    const dueList = getRepasoDueList(dateKey);
+
+    if (repasoBtn) {
+      repasoBtn.textContent = `Repasar (${dueList.length})`;
+      repasoBtn.disabled = dueList.length === 0;
+      repasoBtn.hidden = state.repasoActive;
+    }
+    if (repasoExitBtn) {
+      repasoExitBtn.hidden = !state.repasoActive;
+    }
 
     const answeredCount = items.filter((it) => dq.answered[it.qIdx] !== undefined).length;
     let correctCount = 0;
@@ -3655,6 +3775,121 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     $("daily-streak-chip").textContent = `Racha: ${dq.streak} ${dq.streak === 1 ? "día" : "días"}`;
     $("daily-bank-chip").textContent = `${state.dailyQuestions.length} preguntas`;
     $("daily-progress-fill").style.width = `${answeredCount * 10}%`;
+
+    if (state.repasoActive) {
+      const queue = state.repasoQueue;
+      const dotsWrap = $("daily-dots");
+      dotsWrap.innerHTML = "";
+      queue.forEach((item, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        const chosen = state.repasoAnswers[item.q];
+        let cls = "daily-dot";
+        if (idx === state.repasoCursor) cls += " current";
+        if (chosen !== undefined) {
+          cls += item.options[chosen] && item.options[chosen].isCorrect ? " ok" : " bad";
+        }
+        dot.className = cls;
+        dot.textContent = String(idx + 1);
+        dot.setAttribute("aria-label", `Repaso ${idx + 1}`);
+        dot.addEventListener("click", () => {
+          state.repasoCursor = idx;
+          renderDailyQuiz();
+        });
+        dotsWrap.appendChild(dot);
+      });
+
+      const summaryBox = $("daily-summary");
+      const repasoDone = queue.filter((it) => state.repasoAnswers[it.q] !== undefined).length;
+      if (repasoDone >= queue.length && queue.length > 0) {
+        const repasoOk = queue.filter((it) => {
+          const ch = state.repasoAnswers[it.q];
+          return ch !== undefined && it.options[ch] && it.options[ch].isCorrect;
+        }).length;
+        summaryBox.hidden = false;
+        summaryBox.innerHTML = `
+          <img src="${(getAvatarById(state.progress.user_avatar) || {}).src || LOGO_URI}" alt="Avatar" class="note-avatar" width="56" height="56" />
+          <div>
+            <h2>¡Repaso completado! (${repasoOk}/${queue.length})</h2>
+            <p>
+              Las preguntas acertadas avanzaron en tu calendario de repaso. Sin XP ni cambios en tu racha diaria.
+            </p>
+          </div>
+        `;
+      } else {
+        summaryBox.hidden = true;
+      }
+
+      const current = queue[state.repasoCursor] || queue[0];
+      if (!current) {
+        resetRepasoSession();
+        renderDailyQuiz();
+        return;
+      }
+      const badge = $("daily-track-badge");
+      badge.className = `module-num${current.track === "css" ? " css" : ""}${current.track === "js" ? " js" : ""}`;
+      badge.textContent = current.track === "js" ? "JS" : current.track === "css" ? "CSS" : "HTML";
+      $("daily-q-counter").textContent = `Repaso ${state.repasoCursor + 1} de ${queue.length}`;
+      $("daily-question-text").textContent = current.q;
+
+      const optsWrap = $("daily-options");
+      optsWrap.innerHTML = "";
+      const feedback = $("daily-feedback");
+      const chosenIdx = state.repasoAnswers[current.q];
+      const isAnswered = chosenIdx !== undefined;
+
+      current.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "daily-opt";
+        btn.textContent = opt.text;
+        if (isAnswered) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add("correct");
+          else if (optIdx === chosenIdx) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => {
+            if (state.repasoAnswers[current.q] !== undefined) return;
+            state.repasoAnswers[current.q] = optIdx;
+            if (!state.progress.repaso || typeof state.progress.repaso !== "object") {
+              state.progress.repaso = {};
+            }
+            const curEntry = state.progress.repaso[current.q];
+            const prevPaso = curEntry && typeof curEntry.paso === "number" ? curEntry.paso : 0;
+            if (opt.isCorrect) {
+              if (prevPaso === 0) {
+                state.progress.repaso[current.q] = { paso: 1, toca: addLocalDays(dateKey, 3) };
+              } else if (prevPaso === 1) {
+                state.progress.repaso[current.q] = { paso: 2, toca: addLocalDays(dateKey, 7) };
+              } else {
+                delete state.progress.repaso[current.q];
+              }
+              playChime("step");
+            } else {
+              state.progress.repaso[current.q] = { paso: 0, toca: addLocalDays(dateKey, 1) };
+            }
+            saveProgress();
+            renderDailyQuiz();
+          });
+        }
+        optsWrap.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const wasRight = current.options[chosenIdx] && current.options[chosenIdx].isCorrect;
+        feedback.hidden = false;
+        feedback.className = `quiz-feedback ${wasRight ? "ok" : "no"}`;
+        feedback.textContent = wasRight
+          ? `✓ ¡Correcto! ${current.exp}`
+          : `No pasa nada: ${current.exp}`;
+      } else {
+        feedback.hidden = true;
+      }
+
+      $("btn-daily-prev").disabled = state.repasoCursor === 0;
+      $("btn-daily-next").disabled = state.repasoCursor >= queue.length - 1;
+      return;
+    }
 
     // Dots navigation for today's 10 questions
     const dotsWrap = $("daily-dots");
@@ -3730,6 +3965,11 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
           let completedDailySet = false;
           if (opt.isCorrect) {
             state.progress.xp += 10;
+          } else {
+            if (!state.progress.repaso || typeof state.progress.repaso !== "object") {
+              state.progress.repaso = {};
+            }
+            state.progress.repaso[current.q] = { paso: 0, toca: addLocalDays(dateKey, 1) };
           }
           if (newCount >= 10 && !dq.bonus_awarded) {
             dq.bonus_awarded = true;
@@ -4043,14 +4283,37 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       $("name-modal").hidden = true;
     });
 
+    $("btn-repaso-start").addEventListener("click", () => {
+      startRepasoSession();
+    });
+    $("btn-repaso-exit").addEventListener("click", () => {
+      resetRepasoSession();
+      renderDailyQuiz();
+    });
+
     $("btn-daily-prev").addEventListener("click", () => {
+      if (state.repasoActive) {
+        if (state.repasoCursor > 0) {
+          state.repasoCursor--;
+          renderDailyQuiz();
+        }
+        return;
+      }
       if (state.dailyCursor > 0) {
         state.dailyCursor--;
         renderDailyQuiz();
       }
     });
     $("btn-daily-next").addEventListener("click", () => {
-      if (state.dailyCursor < 9) {
+      const limit = state.repasoActive ? state.repasoQueue.length - 1 : 9;
+      if (state.repasoActive) {
+        if (state.repasoCursor < limit) {
+          state.repasoCursor++;
+          renderDailyQuiz();
+        }
+        return;
+      }
+      if (state.dailyCursor < limit) {
         state.dailyCursor++;
         renderDailyQuiz();
       }
@@ -4150,6 +4413,8 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         answered[key] = val;
       }
 
+      const repaso = p.repaso === undefined ? {} : sanitizeRepasoMap(p.repaso, true);
+
       return {
         progreso: {
           completed_modules: completedModules,
@@ -4168,6 +4433,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
             streak: dq.streak,
             last_completed_date: dq.last_completed_date,
           },
+          repaso,
         },
         borrador: data.borrador,
       };
@@ -4259,6 +4525,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       const keepAvatar = state.progress.user_avatar;
       const keepSound = state.progress.sound_enabled;
       state.progress = defaultProgress();
+      resetRepasoSession();
       state.progress.user_name = keepName;
       state.progress.user_avatar = keepAvatar;
       state.progress.sound_enabled = keepSound;
