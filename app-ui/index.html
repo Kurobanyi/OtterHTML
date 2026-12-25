@@ -4772,9 +4772,10 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       if (!Array.isArray(p.completed_modules)) throw new Error("'completed_modules' debe ser una lista.");
       const completedModules = [];
       for (const id of p.completed_modules) {
-        if (typeof id !== "string" || !validModIds.has(id)) {
-          throw new Error("El archivo contiene un ID de módulo desconocido en 'completed_modules'.");
+        if (typeof id !== "string") {
+          throw new Error("'completed_modules' contiene un elemento que no es texto.");
         }
+        if (!validModIds.has(id)) continue;
         if (!completedModules.includes(id)) completedModules.push(id);
       }
 
@@ -4785,9 +4786,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       if (!isPlainObject(p.drafts)) throw new Error("'drafts' debe ser un objeto.");
       const drafts = {};
       for (const key of Object.keys(p.drafts)) {
-        if (key === "__proto__" || key === "constructor" || key === "prototype" || !validModIds.has(key)) {
-          throw new Error("El archivo contiene un borrador para un módulo desconocido.");
-        }
+        if (BAD_KEYS.has(key) || !validModIds.has(key)) continue;
         if (typeof p.drafts[key] !== "string") {
           throw new Error("El contenido de los borradores debe ser texto.");
         }
@@ -4797,9 +4796,10 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       if (!Array.isArray(p.quizzes_passed)) throw new Error("'quizzes_passed' debe ser una lista.");
       const quizzesPassed = [];
       for (const id of p.quizzes_passed) {
-        if (typeof id !== "string" || !validModIds.has(id)) {
-          throw new Error("El archivo contiene un ID de módulo desconocido en 'quizzes_passed'.");
+        if (typeof id !== "string") {
+          throw new Error("'quizzes_passed' contiene un elemento que no es texto.");
         }
+        if (!validModIds.has(id)) continue;
         if (!quizzesPassed.includes(id)) quizzesPassed.push(id);
       }
 
