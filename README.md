@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/CSS3-6%20M%C3%B3dulos-1572B6?logo=css3&logoColor=white" alt="CSS3 6 Módulos" />
     <img src="https://img.shields.io/badge/JavaScript-6%20M%C3%B3dulos-D9A404?logo=javascript&logoColor=white" alt="JavaScript 6 Módulos" />
     <img src="https://img.shields.io/badge/Reto%20Diario-310%20Preguntas-0F6B6E" alt="Reto Diario 310 Preguntas" />
-    <img src="https://img.shields.io/badge/Architecture-100%25%20Local%20Offline-success" alt="100% Local Offline" />
+    <img src="https://img.shields.io/badge/Aprendizaje-Local%20Offline%20%2B%20Auto--Update-success" alt="Aprendizaje local con autoactualizador" />
     <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
   </p>
 </div>
@@ -19,9 +19,9 @@
 
 ## ⚡ ¿Qué es OtterHTML?
 
-**OtterHTML** es una aplicación educativa diseñada para principiantes que desean aprender **HTML5, CSS3 y JavaScript** paso a paso mediante una interfaz editorial cálida, clara y libre de distracciones.
+**OtterHTML** es una aplicación educativa para principiantes que quieren aprender **HTML5, CSS3 y JavaScript** paso a paso en una interfaz limpia y legible.
 
-Todo funciona de manera **100% local y sin conexión**: no requiere servidores, no expone APIs, no necesita internet y guarda tu progreso directamente en tu equipo mediante `localStorage`.
+Todo el aprendizaje funciona **sin conexión a internet**: no requiere servidores propios ni cuentas, y guarda tu progreso localmente mediante `localStorage`. La aplicación únicamente se conecta a **GitHub Releases** para buscar y descargar actualizaciones firmadas con Minisign.
 
 El proyecto se distribuye en dos piezas ligeras:
 
@@ -79,27 +79,32 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 * **Banco de 310 preguntas únicas** (**110 HTML5**, **100 CSS3** y **100 JavaScript**) con rotación determinista por fecha local.
 * **Límite de 10 preguntas por día:** cada día del mes (`1–31`) recibe un bloque distinto de 10 preguntas (**0 repeticiones en todo el mes**), con opciones mezcladas automáticamente, explicación inmediata (`+10 XP` por acierto), bono diario (`+25 XP`) y racha de días.
 * **Saludo y perfil local (`¿Cómo te llamas?`):** solicita el nombre del usuario y permite elegir entre **30 iconos de usuario** (Guacamaya, León, Tigre, Panda, Zorro, Perezoso, Rana, Pingüino, Koala, Mono, Elefante, Jirafa, Búho, Conejo, Erizo, Mapache, Nutria, Ardilla, Gato, Perro, Tortuga, Oso, Cebra, Hipopótamo, Rinoceronte, Ciervo, Flamenco, Cocodrilo, Tucán y Delfín) en su primera visita —editable en cualquier momento desde la barra superior— para personalizar la interfaz y el reto diario en `localStorage`.
-* **Barra de progreso superior y timbre suave:** barra fija en la parte superior que muestra el avance general en todo momento (`completed/21`), acompañada de un timbre corto y agradable generado con **Web Audio API** (sin archivos de audio externos) al completar módulos o las 10 preguntas diarias, con botón de silencio (`🔊`/`🔇`).
+* **Barra de progreso superior y timbre suave:** barra fija en la parte superior que muestra el avance general en todo momento (`completed/21`), acompañada de un timbre corto generado con **Web Audio API** (sin archivos de audio externos) al completar módulos o las 10 preguntas diarias, con botón de silencio (`🔊`/`🔇`).
 
 ### 7. 📚 Comandos (38 Referencias)
 * **18 etiquetas de HTML5**, **10 propiedades de CSS3** y **10 conceptos clave de JavaScript** con buscador instantáneo, filtro jerárquico por lenguaje (`HTML5`, `CSS3`, `JavaScript`) + subcategorías y ejemplos listos para copiar.
 
 ---
 
-## 🛡️ Filosofía Local y Sin Dependencias
+## 🛡️ Filosofía Local y Privacidad
 
 Por diseño, OtterHTML **NO**:
-- Realiza llamadas a APIs externas ni requiere conexión a internet.
+- Realiza llamadas a APIs externas para el aprendizaje.
 - Levanta servidores locales ni abre puertos en tu equipo.
-- Descarga paquetes ni dependencias externas de Rust al compilar (`[dependencies]` vacío).
 - Recopila telemetría ni envía tu código fuera de tu computadora.
+
+Para la ventana nativa y el autoactualizador firmado con Minisign, el proyecto **SÍ**:
+- Incluye dependencias de Rust (`tauri`, `tauri-plugin-updater`, `serde`, `serde_json`) en `src-tauri/Cargo.toml`.
+- Consulta **GitHub Releases** únicamente para verificar y descargar actualizaciones firmadas.
 
 ---
 
 ## 🛠️ Uso y Compilación
 
 ### Usuarios (Windows 10/11)
-Descarga `OtterHTML.exe` (o el instalador) desde [Releases](https://github.com/Kurobanyi/OtterHTML/releases) y ábrelo. Es una app de escritorio nativa con su propia ventana, sin navegador ni conexión.
+Descarga `OtterHTML.exe` (portable) o el instalador `OtterHTML_1.3.0_x64-setup.exe` desde [Releases](https://github.com/Kurobanyi/OtterHTML/releases) y ábrelo. Es una app de escritorio nativa con su propia ventana, sin navegador externo; el aprendizaje funciona sin conexión y solo consulta GitHub Releases para buscar actualizaciones firmadas con Minisign.
+
+> **Aviso de SmartScreen:** al no contar con firma EV/OV comercial, Windows puede mostrar «Editor desconocido» al ejecutar el instalador. Verifica la integridad antes de abrirlo.
 
 ### Compilar desde el código
 ```bash
