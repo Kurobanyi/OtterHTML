@@ -2,6 +2,16 @@
 
 Todos los cambios notables de **OtterHTML** se documentan en este archivo.
 
+## [Sin publicar]
+
+### Agregado
+- **Suite de pruebas automatizadas (`scripts/test-split-html.mjs`):** cubre detección real de `<link>`/`<script>`, comentarios HTML, scripts `application/ld+json` y `module`, preservación de formato HTML y cálculo de escalado responsive (`375`, `768`, `1280` px).
+- **Buscador global `Ctrl+K`, vista previa responsive (`100%`, `1280 px`, `768 px`, `375 px`), exportación `.zip` pura (HTML/CSS/JS), traducciones EN de retos y calendario heatmap local (`progress.study_days`)** en `app-ui/index.html`.
+
+### Corregido
+- **Exportación `.zip` (`splitHtmlCssJs` en `app-ui/index.html`):** ahora comprueba la existencia de etiquetas reales `<link rel="stylesheet" href="styles.css">` y `<script src="app.js">` fuera de comentarios HTML, respeta comentarios (`<!-- ... -->`), extrae únicamente `<script>` sin `type` o con `type="text/javascript"` (sin mover `application/ld+json` ni `module` a `app.js`) y evita reformatear el resto del HTML.
+- **Vista previa responsive (`applyPreviewViewport` y `.preview-scale-wrap`):** cada modo (`375`, `768`, `1280` px) renderiza su ancho real y se escala con `transform: scale(...)` dentro de `.preview-stage` cuando no cabe, evitando que «Móvil» se estire a 560 px o que «1280 px» se corte por los lados.
+
 ## [v1.7.0] - 2026-12-25
 
 ### Agregado

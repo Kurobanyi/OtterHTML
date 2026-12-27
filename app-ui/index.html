@@ -1157,9 +1157,29 @@ h3 {
   flex: 1;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
   background: var(--bg-inset);
   min-height: 380px;
   overflow: auto;
+}
+
+.preview-scale-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  flex: 1;
+  display: flex;
+}
+
+.preview-scale-wrap.is-fixed {
+  flex: 0 0 auto;
+  display: block;
+  margin: 0.75rem auto;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(31, 36, 33, 0.12);
+  background: #ffffff;
 }
 
 .preview-frame {
@@ -1167,18 +1187,18 @@ h3 {
   min-height: 380px;
   flex: 1;
   border: 0;
+  display: block;
   background: #ffffff;
-  transition: width 0.22s ease, max-width 0.22s ease;
 }
 
-.preview-frame.mobile {
-  width: 375px;
-  max-width: 100%;
+.preview-scale-wrap.is-fixed .preview-frame {
   flex: 0 0 auto;
-  margin: 0.75rem auto;
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(31, 36, 33, 0.12);
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform-origin: top left;
 }
 
 .viewport-toggle {
@@ -2973,13 +2993,6 @@ h3 {
 @media (max-width: 680px) {
   .cmd-k-trigger kbd { display: none; }
 }
-/* Vista previa responsive del Laboratorio */
-.preview-stage {
-  overflow-x: auto;
-}
-.preview-frame.vp-375 { width: 375px; max-width: 100%; margin: 0 auto; display: block; }
-.preview-frame.vp-768 { width: 768px; max-width: 100%; margin: 0 auto; display: block; }
-.preview-frame.vp-1280 { width: 1280px; min-width: 1280px; display: block; }
 /* Calendario visual de estudio (heatmap local) */
 .study-heatmap-card {
   margin: 1.1rem 0 1.4rem;
@@ -3386,12 +3399,14 @@ JS   → Cerebro (qué hace)</code></pre>
                 </div>
               </div>
               <div class="preview-stage">
-                <iframe
-                  id="live-preview"
-                  class="preview-frame"
-                  title="Vista previa en vivo de HTML, CSS y JavaScript"
-                  sandbox="allow-scripts"
-                ></iframe>
+                <div class="preview-scale-wrap">
+                  <iframe
+                    id="live-preview"
+                    class="preview-frame"
+                    title="Vista previa en vivo de HTML, CSS y JavaScript"
+                    sandbox="allow-scripts"
+                  ></iframe>
+                </div>
               </div>
             </div>
           </div>
@@ -3587,12 +3602,14 @@ JS   → Cerebro (qué hace)</code></pre>
               </div>
             </div>
             <div class="preview-stage">
-              <iframe
-                id="sandbox-preview"
-                class="preview-frame"
-                title="Vista previa del laboratorio libre"
-                sandbox="allow-scripts"
-              ></iframe>
+              <div class="preview-scale-wrap">
+                <iframe
+                  id="sandbox-preview"
+                  class="preview-frame"
+                  title="Vista previa del laboratorio libre"
+                  sandbox="allow-scripts"
+                ></iframe>
+              </div>
             </div>
           </div>
         </div>
@@ -10657,8 +10674,8 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         }
         btn.classList.add("active");
         const frame = $(targetId);
-        if (frame) {
-          frame.classList.toggle("mobile", mode === "mobile");
+        if (frame && typeof window.__otterApplyPreviewViewport === "function") {
+          window.__otterApplyPreviewViewport(frame, mode);
         }
       });
     });
@@ -11335,18 +11352,52 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     lastSavedXp = state.progress.xp;
     const isEn = () => (typeof getCurrentLang === "function" ? getCurrentLang() === "en" : (document.documentElement.lang || "").startsWith("en"));
 
-    // 1. Selector responsive completo (100%, 1280px, 768px, 375px)
-    document.querySelectorAll('.vp-btn[data-target="sandbox-preview"]').forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const frame = $("sandbox-preview");
-        if (!frame) return;
-        const mode = btn.dataset.mode;
-        frame.classList.remove("mobile", "vp-375", "vp-768", "vp-1280");
-        if (mode === "mobile") frame.classList.add("vp-375");
-        else if (mode === "w768") frame.classList.add("vp-768");
-        else if (mode === "w1280") frame.classList.add("vp-1280");
+    // 1. Controlador responsive real (100%, 1280px, 768px, 375px) con escalado por transform si no cabe
+    const VP_WIDTHS = { mobile: 375, w768: 768, w1280: 1280 };
+    function applyPreviewViewport(frame, mode) {
+      if (!frame) return;
+      const effectiveMode = mode || frame.dataset.vpMode || "desktop";
+      frame.dataset.vpMode = effectiveMode;
+      const wrap = frame.closest(".preview-scale-wrap");
+      const stage = frame.closest(".preview-stage");
+      const targetW = VP_WIDTHS[effectiveMode] || 0;
+      frame.classList.remove("mobile", "vp-375", "vp-768", "vp-1280");
+      if (!targetW || !wrap || !stage) {
+        if (wrap) {
+          wrap.classList.remove("is-fixed");
+          wrap.style.width = "";
+          wrap.style.height = "";
+        }
+        frame.style.width = "";
+        frame.style.height = "";
+        frame.style.transform = "";
+        return;
+      }
+      const availW = stage.clientWidth > 40 ? Math.max(160, stage.clientWidth - 24) : 0;
+      const availH = stage.clientHeight > 40 ? Math.max(380, stage.clientHeight - 24) : 440;
+      const scale = availW > 0 ? Math.min(1, availW / targetW) : 1;
+      wrap.classList.add("is-fixed");
+      wrap.style.width = `${Math.round(targetW * scale)}px`;
+      wrap.style.height = `${Math.round(availH)}px`;
+      frame.style.width = `${targetW}px`;
+      frame.style.height = `${Math.round(availH / scale)}px`;
+      frame.style.transform = scale < 0.999 ? `scale(${scale})` : "none";
+    }
+    window.__otterApplyPreviewViewport = applyPreviewViewport;
+
+    function syncAllPreviewViewports() {
+      ["live-preview", "sandbox-preview"].forEach((id) => {
+        const frame = $(id);
+        if (frame && frame.dataset.vpMode && frame.dataset.vpMode !== "desktop") {
+          applyPreviewViewport(frame, frame.dataset.vpMode);
+        }
       });
-    });
+    }
+    if (typeof ResizeObserver === "function") {
+      const ro = new ResizeObserver(() => syncAllPreviewViewports());
+      document.querySelectorAll(".preview-stage").forEach((st) => ro.observe(st));
+    }
+    window.addEventListener("resize", syncAllPreviewViewports);
 
     // 2. Generador ZIP estándar (PKZIP stored + CRC-32) sin dependencias externas
     const crcTable = new Uint32Array(256);
@@ -11408,37 +11459,101 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       edv.setUint32(16, offset, true);
       return new Blob([...parts, ...central, eocd], { type: "application/zip" });
     }
+    function parseHtmlAttrs(attrText) {
+      const attrs = Object.create(null);
+      const re = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+      let m;
+      while ((m = re.exec(attrText || "")) !== null) {
+        const key = m[1].toLowerCase();
+        attrs[key] = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : m[4] !== undefined ? m[4] : "";
+      }
+      return attrs;
+    }
+    function matchesAssetRef(val, filename) {
+      if (typeof val !== "string") return false;
+      const clean = val.trim().split(/[?#]/)[0].replace(/^\.\//, "");
+      return clean.toLowerCase() === filename.toLowerCase();
+    }
+    function stripHtmlComments(src) {
+      return src.replace(/<!--[\s\S]*?-->/g, "");
+    }
+    function hasStylesheetLink(htmlSrc, filename) {
+      const clean = stripHtmlComments(htmlSrc);
+      const re = /<link\b([^>]*)>/gi;
+      let m;
+      while ((m = re.exec(clean)) !== null) {
+        const attrs = parseHtmlAttrs(m[1]);
+        const relTokens = String(attrs.rel || "").toLowerCase().split(/\s+/);
+        if (relTokens.includes("stylesheet") && matchesAssetRef(attrs.href, filename)) {
+          return true;
+        }
+      }
+      return false;
+    }
+    function hasScriptSrcTag(htmlSrc, filename) {
+      const clean = stripHtmlComments(htmlSrc);
+      const re = /<script\b([^>]*)>/gi;
+      let m;
+      while ((m = re.exec(clean)) !== null) {
+        const attrs = parseHtmlAttrs(m[1]);
+        if (matchesAssetRef(attrs.src, filename)) {
+          return true;
+        }
+      }
+      return false;
+    }
+    function insertBeforeClosingTag(htmlSrc, tagName, snippet) {
+      let inserted = false;
+      const re = new RegExp(`(<!--[\\s\\S]*?-->)|(<\\/${tagName}\\s*>)`, "gi");
+      const out = htmlSrc.replace(re, (full, comment, closeTag) => {
+        if (comment || inserted) return full;
+        inserted = true;
+        return `${snippet}\n${closeTag}`;
+      });
+      return { html: out, inserted };
+    }
     function splitHtmlCssJs(raw) {
+      const src = String(raw || "");
       const cssParts = [];
       const jsParts = [];
-      let html = raw
-        .replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gi, (_, body) => {
-          if (body.trim()) cssParts.push(body.trim());
+      const tokenRe = /(<!--[\s\S]*?-->)|<style\b([^>]*)>([\s\S]*?)<\/style>|<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+      let html = src.replace(tokenRe, (full, comment, _styleAttrs, styleBody, scriptAttrs, scriptBody) => {
+        if (comment !== undefined) return full;
+        if (styleBody !== undefined) {
+          if (styleBody.trim()) cssParts.push(styleBody.trim());
           return "";
-        })
-        .replace(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi, (_, body) => {
-          if (body.trim()) jsParts.push(body.trim());
-          return "";
-        });
+        }
+        const attrs = parseHtmlAttrs(scriptAttrs);
+        if (Object.prototype.hasOwnProperty.call(attrs, "src")) return full;
+        const hasType = Object.prototype.hasOwnProperty.call(attrs, "type");
+        const normType = hasType ? String(attrs.type || "").split(";")[0].trim().toLowerCase() : "";
+        if (hasType && normType !== "" && normType !== "text/javascript") {
+          return full;
+        }
+        if (scriptBody.trim()) jsParts.push(scriptBody.trim());
+        return "";
+      });
       const css = cssParts.join("\n\n") || "/* Estilos de tu proyecto OtterHTML */\nbody { font-family: system-ui, sans-serif; margin: 2rem; }\n";
       const js = jsParts.join("\n\n") || "// Lógica de tu proyecto OtterHTML\n";
-      if (!/styles\.css/i.test(html)) {
-        html = /<\/head>/i.test(html)
-          ? html.replace(/<\/head>/i, '  <link rel="stylesheet" href="styles.css" />\n</head>')
+
+      if (!hasStylesheetLink(html, "styles.css")) {
+        const res = insertBeforeClosingTag(html, "head", '  <link rel="stylesheet" href="styles.css" />');
+        html = res.inserted
+          ? res.html
           : `<!DOCTYPE html>\n<html lang="es">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>Mi proyecto OtterHTML</title>\n  <link rel="stylesheet" href="styles.css" />\n</head>\n<body>\n${html}\n</body>\n</html>`;
       }
-      if (!/app\.js/i.test(html)) {
+      if (!hasScriptSrcTag(html, "app.js")) {
         const scriptTag = '<script src="app.js"><' + '/script>';
-        html = /<\/body>/i.test(html)
-          ? html.replace(/<\/body>/i, `  ${scriptTag}\n</body>`)
-          : `${html}\n${scriptTag}\n`;
+        const res = insertBeforeClosingTag(html, "body", `  ${scriptTag}`);
+        html = res.inserted ? res.html : `${html}\n${scriptTag}\n`;
       }
       return [
-        { name: "index.html", content: html.trim() + "\n" },
-        { name: "styles.css", content: css.trim() + "\n" },
-        { name: "app.js", content: js.trim() + "\n" },
+        { name: "index.html", content: html.endsWith("\n") ? html : `${html}\n` },
+        { name: "styles.css", content: css.endsWith("\n") ? css : `${css}\n` },
+        { name: "app.js", content: js.endsWith("\n") ? js : `${js}\n` },
       ];
     }
+    window.OTTER_HTML_ZIP_TOOLS = { splitHtmlCssJs, buildZipBlob, applyPreviewViewport };
     const zipBtn = $("btn-sandbox-download-zip");
     if (zipBtn) {
       zipBtn.addEventListener("click", () => {
