@@ -2827,6 +2827,216 @@ h3 {
   }
 }
 
+/* Buscador global rápido (Ctrl+K) */
+.cmd-k-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.14));
+  background: var(--card, #fff);
+  color: var(--ink, #1e293b);
+  border-radius: 999px;
+  padding: 0.28rem 0.62rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.cmd-k-trigger:hover {
+  border-color: var(--teal, var(--accent, #0f766e));
+  transform: translateY(-1px);
+}
+.cmd-k-trigger kbd {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  padding: 0.08rem 0.34rem;
+  border-radius: 6px;
+  background: var(--surface, rgba(15, 118, 110, 0.08));
+  color: var(--ink-secondary, #475569);
+}
+.cmd-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 1rem 1rem;
+}
+.cmd-palette-backdrop[hidden] {
+  display: none !important;
+}
+.cmd-palette {
+  width: min(640px, 100%);
+  background: var(--card, #fff);
+  color: var(--ink, #1e293b);
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.15));
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 74vh;
+}
+.cmd-palette-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+}
+.cmd-palette-input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink, #1e293b);
+  font-size: 0.98rem;
+  font-family: inherit;
+}
+.cmd-palette-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.45rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.cmd-palette-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 10px;
+  padding: 0.6rem 0.78rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: inherit;
+}
+.cmd-palette-item:hover,
+.cmd-palette-item.is-active {
+  background: var(--surface, rgba(15, 118, 110, 0.11));
+}
+.cmd-palette-item-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+.cmd-palette-item-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmd-palette-item-sub {
+  font-size: 0.78rem;
+  color: var(--ink-secondary, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmd-palette-badge {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.46rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.14));
+  color: var(--ink-secondary, #475569);
+}
+.cmd-palette-empty {
+  padding: 1.4rem 1rem;
+  text-align: center;
+  color: var(--ink-secondary, #64748b);
+  font-size: 0.9rem;
+}
+.cmd-palette-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+  font-size: 0.74rem;
+  color: var(--ink-secondary, #64748b);
+}
+@media (max-width: 680px) {
+  .cmd-k-trigger kbd { display: none; }
+}
+/* Vista previa responsive del Laboratorio */
+.preview-stage {
+  overflow-x: auto;
+}
+.preview-frame.vp-375 { width: 375px; max-width: 100%; margin: 0 auto; display: block; }
+.preview-frame.vp-768 { width: 768px; max-width: 100%; margin: 0 auto; display: block; }
+.preview-frame.vp-1280 { width: 1280px; min-width: 1280px; display: block; }
+/* Calendario visual de estudio (heatmap local) */
+.study-heatmap-card {
+  margin: 1.1rem 0 1.4rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+  background: var(--card, #fff);
+}
+.study-heatmap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+.study-heatmap-head h3 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+.study-heatmap-meta {
+  font-size: 0.8rem;
+  color: var(--ink-secondary, #64748b);
+}
+.study-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+}
+.study-heatmap-col {
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  gap: 4px;
+}
+.study-heatmap-cell {
+  border-radius: 3px;
+  background: var(--surface, rgba(15, 23, 42, 0.08));
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+.study-heatmap-cell.lvl-1 { background: rgba(15, 118, 110, 0.28); }
+.study-heatmap-cell.lvl-2 { background: rgba(15, 118, 110, 0.55); }
+.study-heatmap-cell.lvl-3 { background: rgba(15, 118, 110, 0.8); }
+.study-heatmap-cell.lvl-4 { background: #0f766e; }
+.study-heatmap-legend {
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: var(--ink-secondary, #64748b);
+}
+.study-heatmap-legend .study-heatmap-cell {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+}
 </style>
   </head>
   <body>
@@ -2880,6 +3090,7 @@ h3 {
           </button>
           <span class="xp-pill" id="xp-display">0 XP</span>
           <span class="module-counter" id="modules-done-display">0/21</span>
+          <button type="button" class="cmd-k-trigger" id="btn-open-palette" aria-label="Buscar en OtterHTML (Ctrl+K)" title="Buscar (Ctrl+K)">🔍 <kbd>Ctrl+K</kbd></button>
           <button type="button" class="sound-btn" id="btn-toggle-sound" aria-label="Activar o desactivar sonido" aria-pressed="true" title="Sonido activado">🔊</button>
           <button type="button" class="theme-btn" id="btn-toggle-theme" aria-label="Cambiar tema visual" title="Tema: Claro">☀️</button>
           <select id="lang-select" class="lang-select" aria-label="Idioma de la interfaz" title="Idioma">
@@ -3000,6 +3211,23 @@ JS   → Cerebro (qué hace)</code></pre>
             <span class="logic-pill">3. Aplica CSS</span>
             <span aria-hidden="true">→</span>
             <span class="logic-pill">4. Ejecuta JavaScript</span>
+          </div>
+        </section>
+
+        <section class="study-heatmap-card" id="study-heatmap-section" aria-labelledby="study-heatmap-title">
+          <div class="study-heatmap-head">
+            <h3 id="study-heatmap-title">Calendario de estudio (últimas 12 semanas)</h3>
+            <span class="study-heatmap-meta" id="study-heatmap-summary">0 días activos</span>
+          </div>
+          <div class="study-heatmap-grid" id="study-heatmap-grid" role="img" aria-label="Actividad de estudio en los últimos 84 días"></div>
+          <div class="study-heatmap-legend">
+            <span id="study-heatmap-less">Menos</span>
+            <span class="study-heatmap-cell"></span>
+            <span class="study-heatmap-cell lvl-1"></span>
+            <span class="study-heatmap-cell lvl-2"></span>
+            <span class="study-heatmap-cell lvl-3"></span>
+            <span class="study-heatmap-cell lvl-4"></span>
+            <span id="study-heatmap-more">Más</span>
           </div>
         </section>
 
@@ -3341,6 +3569,9 @@ JS   → Cerebro (qué hace)</code></pre>
               <button type="button" class="btn btn-secondary" id="btn-sandbox-download">
                 Descargar .html ↓
               </button>
+              <button type="button" class="btn btn-secondary" id="btn-sandbox-download-zip" title="Separa index.html, styles.css y app.js en un ZIP">
+                Exportar .zip ↓
+              </button>
             </div>
             <div id="sandbox-a11y-linter" class="a11y-linter-panel clean" aria-live="polite"></div>
           </div>
@@ -3349,8 +3580,10 @@ JS   → Cerebro (qué hace)</code></pre>
             <div class="pane-header">
               <span class="pane-title">Vista previa en vivo</span>
               <div class="viewport-toggle" role="group" aria-label="Tamaño de vista previa del laboratorio">
-                <button type="button" class="vp-btn active" data-target="sandbox-preview" data-mode="desktop">Escritorio</button>
-                <button type="button" class="vp-btn" data-target="sandbox-preview" data-mode="mobile">Móvil</button>
+                <button type="button" class="vp-btn active" data-target="sandbox-preview" data-mode="desktop">100%</button>
+                <button type="button" class="vp-btn" data-target="sandbox-preview" data-mode="w1280">1280 px</button>
+                <button type="button" class="vp-btn" data-target="sandbox-preview" data-mode="w768">768 px</button>
+                <button type="button" class="vp-btn" data-target="sandbox-preview" data-mode="mobile">375 px</button>
               </div>
             </div>
             <div class="preview-stage">
@@ -6491,6 +6724,29 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
     };
   }
 
+  function sanitizeStudyDays(raw, strict = false) {
+    if (raw === undefined || raw === null) return {};
+    if (typeof raw !== "object" || Array.isArray(raw)) {
+      if (strict) throw new Error("'study_days' debe ser un objeto.");
+      return {};
+    }
+    const out = {};
+    for (const key of Object.keys(raw)) {
+      if (key === "__proto__" || key === "constructor" || key === "prototype") continue;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) {
+        if (strict) throw new Error("'study_days' contiene una fecha inválida.");
+        continue;
+      }
+      const n = Number(raw[key]);
+      if (!Number.isFinite(n) || n < 0) {
+        if (strict) throw new Error("'study_days' contiene un contador inválido.");
+        continue;
+      }
+      if (n > 0) out[key] = Math.min(999, Math.floor(n));
+    }
+    return out;
+  }
+
   function defaultProgress() {
     return {
       completed_modules: [],
@@ -6508,6 +6764,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       notas: {},
       marcadas: {},
       sim_history: [],
+      study_days: {},
     };
   }
 
@@ -6541,6 +6798,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
         notas: sanitizeNotasMap(parsed.notas, false),
         marcadas: sanitizeMarcadasMap(parsed.marcadas, false),
         sim_history: sanitizeSimHistory(parsed.sim_history, false),
+        study_days: sanitizeStudyDays(parsed.study_days, false),
       };
     } catch (_) {
       return defaultProgress();
@@ -6550,12 +6808,30 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
   const SANDBOX_DRAFT_KEY = "otter_html_sandbox_draft_v1";
   const IMPORT_MAX_BYTES = 10 * 1024 * 1024;
   let importingReload = false;
+  let lastSavedXp = null;
+
+  function recordStudyDayTick(amount = 1) {
+    if (!state || !state.progress) return;
+    if (!state.progress.study_days || typeof state.progress.study_days !== "object") {
+      state.progress.study_days = {};
+    }
+    const d = new Date();
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    state.progress.study_days[key] = Math.min(999, (Number(state.progress.study_days[key]) || 0) + amount);
+  }
 
   function saveProgress() {
     if (importingReload) return;
+    if (lastSavedXp !== null && state.progress.xp > lastSavedXp) {
+      recordStudyDayTick(1);
+    }
+    lastSavedXp = state.progress.xp;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
     } catch (_) {}
+    if (typeof window.__otterRenderStudyHeatmap === "function") {
+      window.__otterRenderStudyHeatmap();
+    }
   }
 
   // --- Timbre suave local (Web Audio API, sin archivos externos) ---
@@ -10720,6 +10996,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
       const notas = p.notas === undefined ? {} : sanitizeNotasMap(p.notas, true);
       const marcadas = p.marcadas === undefined ? {} : sanitizeMarcadasMap(p.marcadas, true);
       const simHistory = p.sim_history === undefined ? [] : sanitizeSimHistory(p.sim_history, true);
+      const studyDays = p.study_days === undefined ? {} : sanitizeStudyDays(p.study_days, true);
 
       return {
         progreso: {
@@ -10744,6 +11021,7 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
           notas,
           marcadas,
           sim_history: simHistory,
+          study_days: studyDays,
         },
         borrador: data.borrador,
       };
@@ -10867,6 +11145,430 @@ window.OTTER_DAILY_QUESTIONS = [{"track": "html", "q": "¿Qué significa la sigl
   if (!state.progress.user_name && !state.progress.name_prompted) {
     openNameModal();
   }
+  // Buscador global rápido (Ctrl+K): busca vistas, módulos, retos y comandos.
+  (function initCommandPalette() {
+    const isEn = () => (typeof getCurrentLang === "function" ? getCurrentLang() === "en" : (document.documentElement.lang || "").startsWith("en"));
+    const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "cmd-palette-backdrop";
+    backdrop.className = "cmd-palette-backdrop";
+    backdrop.hidden = true;
+    backdrop.innerHTML = `
+      <div class="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-input">
+        <div class="cmd-palette-head">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="cmd-palette-input" class="cmd-palette-input" placeholder="Buscar módulos, comandos, retos o vistas…" autocomplete="off" />
+          <button type="button" class="btn-link" id="cmd-palette-close" aria-label="Cerrar buscador">Esc</button>
+        </div>
+        <ul class="cmd-palette-list" id="cmd-palette-list" role="listbox"></ul>
+        <div class="cmd-palette-foot">
+          <span id="cmd-palette-hint">↑ ↓ navegar · Enter abrir · Esc cerrar</span>
+          <span id="cmd-palette-count">0</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const inputEl = backdrop.querySelector("#cmd-palette-input");
+    const listEl = backdrop.querySelector("#cmd-palette-list");
+    const countEl = backdrop.querySelector("#cmd-palette-count");
+    const hintEl = backdrop.querySelector("#cmd-palette-hint");
+    const closeBtn = backdrop.querySelector("#cmd-palette-close");
+
+    let activeIdx = 0;
+    let currentItems = [];
+
+    function buildItems() {
+      const en = isEn();
+      const items = [
+        { kind: en ? "View" : "Vista", title: en ? "Learning Path" : "Ruta de aprendizaje", sub: "HTML5 · CSS3 · JS", kw: "ruta home inicio path modules", run: () => switchView("home") },
+        { kind: en ? "View" : "Vista", title: en ? "Daily Challenge" : "Reto diario", sub: en ? "310 questions & review" : "310 preguntas y repaso", kw: "reto diario quiz repaso simulacro exam", run: () => switchView("daily") },
+        { kind: en ? "View" : "Vista", title: en ? "Lab / Sandbox" : "Laboratorio", sub: en ? "Live code, CSS Inspector & projects" : "Editor en vivo, Inspector CSS y proyectos", kw: "laboratorio sandbox editor css flexbox grid a11y", run: () => switchView("sandbox") },
+        { kind: en ? "View" : "Vista", title: en ? "Commands" : "Comandos", sub: en ? "Searchable HTML/CSS/JS reference" : "Referencia rápida HTML/CSS/JS", kw: "comandos chuleta tags etiquetas cheatsheet", run: () => switchView("cheatsheet") },
+      ];
+      (state.modules || []).forEach((m) => {
+        const title = (typeof getLocalizedModuleTitle === "function" ? getLocalizedModuleTitle(m) : m.title) || m.title;
+        items.push({
+          kind: (m.track || "html").toUpperCase(),
+          title: `${m.order}. ${title}`,
+          sub: m.summary || "",
+          kw: `${m.id} ${m.title} ${m.summary || ""} ${m.track || ""}`,
+          run: () => openModule(m.id, "learn"),
+        });
+      });
+      (typeof SANDBOX_CHALLENGES !== "undefined" ? SANDBOX_CHALLENGES : []).forEach((ch, idx) => {
+        items.push({
+          kind: en ? "Challenge" : "Reto",
+          title: ch.title || `Reto ${idx + 1}`,
+          sub: ch.desc || "",
+          kw: `sandbox reto challenge ${ch.title || ""} ${ch.desc || ""}`,
+          run: () => { switchView("sandbox"); },
+        });
+      });
+      (state.cheatsheet || []).forEach((c) => {
+        items.push({
+          kind: c.category || "Ref",
+          title: c.tag,
+          sub: c.summary || "",
+          kw: `${c.tag} ${c.summary || ""} ${c.tip || ""} ${c.category || ""}`,
+          run: () => {
+            switchView("cheatsheet");
+            const search = $("cheat-search");
+            if (search) {
+              search.value = c.tag;
+              if (typeof renderCheatsheet === "function") renderCheatsheet();
+            }
+          },
+        });
+      });
+      return items;
+    }
+
+    function render() {
+      const en = isEn();
+      const q = norm(inputEl.value.trim());
+      const all = buildItems();
+      currentItems = (q
+        ? all.filter((it) => norm(`${it.kind} ${it.title} ${it.sub} ${it.kw}`).includes(q))
+        : all
+      ).slice(0, 40);
+      if (activeIdx >= currentItems.length) activeIdx = 0;
+      countEl.textContent = `${currentItems.length} ${en ? "results" : "resultados"}`;
+      listEl.innerHTML = "";
+      if (currentItems.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "cmd-palette-empty";
+        empty.textContent = en ? "No matches found." : "Sin coincidencias.";
+        listEl.appendChild(empty);
+        return;
+      }
+      currentItems.forEach((it, i) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cmd-palette-item${i === activeIdx ? " is-active" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", i === activeIdx ? "true" : "false");
+        btn.innerHTML = `<span class="cmd-palette-item-main"><span class="cmd-palette-item-title">${escapeHtml(it.title)}</span>${it.sub ? `<span class="cmd-palette-item-sub">${escapeHtml(it.sub)}</span>` : ""}</span><span class="cmd-palette-badge">${escapeHtml(it.kind)}</span>`;
+        btn.addEventListener("mouseenter", () => {
+          activeIdx = i;
+          updateActive();
+        });
+        btn.addEventListener("click", () => runItem(i));
+        li.appendChild(btn);
+        listEl.appendChild(li);
+      });
+    }
+
+    function updateActive() {
+      listEl.querySelectorAll(".cmd-palette-item").forEach((el, i) => {
+        el.classList.toggle("is-active", i === activeIdx);
+        el.setAttribute("aria-selected", i === activeIdx ? "true" : "false");
+        if (i === activeIdx) el.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    function runItem(i) {
+      const it = currentItems[i];
+      if (!it) return;
+      close();
+      it.run();
+    }
+
+    function open() {
+      const en = isEn();
+      inputEl.placeholder = en ? "Search modules, commands, challenges, or views…" : "Buscar módulos, comandos, retos o vistas…";
+      hintEl.textContent = en ? "↑ ↓ navigate · Enter open · Esc close" : "↑ ↓ navegar · Enter abrir · Esc cerrar";
+      inputEl.value = "";
+      activeIdx = 0;
+      backdrop.hidden = false;
+      render();
+      setTimeout(() => inputEl.focus(), 0);
+    }
+
+    function close() {
+      backdrop.hidden = true;
+    }
+
+    const trigger = $("btn-open-palette");
+    if (trigger) trigger.addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) close();
+    });
+    inputEl.addEventListener("input", () => {
+      activeIdx = 0;
+      render();
+    });
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (currentItems.length) {
+          activeIdx = (activeIdx + 1) % currentItems.length;
+          updateActive();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (currentItems.length) {
+          activeIdx = (activeIdx - 1 + currentItems.length) % currentItems.length;
+          updateActive();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        runItem(activeIdx);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (backdrop.hidden) open();
+        else close();
+      }
+    });
+  })();
+  // --- Mejoras de suite: vista responsive (375/768/1280px), exportación ZIP (HTML+CSS+JS), traducciones EN del Laboratorio y calendario heatmap ---
+  (function initOtterHtmlUpgrades() {
+    lastSavedXp = state.progress.xp;
+    const isEn = () => (typeof getCurrentLang === "function" ? getCurrentLang() === "en" : (document.documentElement.lang || "").startsWith("en"));
+
+    // 1. Selector responsive completo (100%, 1280px, 768px, 375px)
+    document.querySelectorAll('.vp-btn[data-target="sandbox-preview"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const frame = $("sandbox-preview");
+        if (!frame) return;
+        const mode = btn.dataset.mode;
+        frame.classList.remove("mobile", "vp-375", "vp-768", "vp-1280");
+        if (mode === "mobile") frame.classList.add("vp-375");
+        else if (mode === "w768") frame.classList.add("vp-768");
+        else if (mode === "w1280") frame.classList.add("vp-1280");
+      });
+    });
+
+    // 2. Generador ZIP estándar (PKZIP stored + CRC-32) sin dependencias externas
+    const crcTable = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      crcTable[n] = c >>> 0;
+    }
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+    function buildZipBlob(files) {
+      const enc = new TextEncoder();
+      const parts = [];
+      const central = [];
+      let offset = 0;
+      for (const f of files) {
+        const nameBytes = enc.encode(f.name);
+        const dataBytes = enc.encode(f.content);
+        const crc = crc32(dataBytes);
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const ldv = new DataView(lh.buffer);
+        ldv.setUint32(0, 0x04034b50, true);
+        ldv.setUint16(4, 20, true);
+        ldv.setUint16(6, 0x0800, true);
+        ldv.setUint16(8, 0, true);
+        ldv.setUint32(14, crc, true);
+        ldv.setUint32(18, dataBytes.length, true);
+        ldv.setUint32(22, dataBytes.length, true);
+        ldv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+        parts.push(lh, dataBytes);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cdv = new DataView(ch.buffer);
+        cdv.setUint32(0, 0x02014b50, true);
+        cdv.setUint16(4, 20, true);
+        cdv.setUint16(6, 20, true);
+        cdv.setUint16(8, 0x0800, true);
+        cdv.setUint16(10, 0, true);
+        cdv.setUint32(16, crc, true);
+        cdv.setUint32(20, dataBytes.length, true);
+        cdv.setUint32(24, dataBytes.length, true);
+        cdv.setUint16(28, nameBytes.length, true);
+        cdv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        central.push(ch);
+        offset += lh.length + dataBytes.length;
+      }
+      const centralSize = central.reduce((s, a) => s + a.length, 0);
+      const eocd = new Uint8Array(22);
+      const edv = new DataView(eocd.buffer);
+      edv.setUint32(0, 0x06054b50, true);
+      edv.setUint16(8, files.length, true);
+      edv.setUint16(10, files.length, true);
+      edv.setUint32(12, centralSize, true);
+      edv.setUint32(16, offset, true);
+      return new Blob([...parts, ...central, eocd], { type: "application/zip" });
+    }
+    function splitHtmlCssJs(raw) {
+      const cssParts = [];
+      const jsParts = [];
+      let html = raw
+        .replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gi, (_, body) => {
+          if (body.trim()) cssParts.push(body.trim());
+          return "";
+        })
+        .replace(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi, (_, body) => {
+          if (body.trim()) jsParts.push(body.trim());
+          return "";
+        });
+      const css = cssParts.join("\n\n") || "/* Estilos de tu proyecto OtterHTML */\nbody { font-family: system-ui, sans-serif; margin: 2rem; }\n";
+      const js = jsParts.join("\n\n") || "// Lógica de tu proyecto OtterHTML\n";
+      if (!/styles\.css/i.test(html)) {
+        html = /<\/head>/i.test(html)
+          ? html.replace(/<\/head>/i, '  <link rel="stylesheet" href="styles.css" />\n</head>')
+          : `<!DOCTYPE html>\n<html lang="es">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>Mi proyecto OtterHTML</title>\n  <link rel="stylesheet" href="styles.css" />\n</head>\n<body>\n${html}\n</body>\n</html>`;
+      }
+      if (!/app\.js/i.test(html)) {
+        const scriptTag = '<script src="app.js"><' + '/script>';
+        html = /<\/body>/i.test(html)
+          ? html.replace(/<\/body>/i, `  ${scriptTag}\n</body>`)
+          : `${html}\n${scriptTag}\n`;
+      }
+      return [
+        { name: "index.html", content: html.trim() + "\n" },
+        { name: "styles.css", content: css.trim() + "\n" },
+        { name: "app.js", content: js.trim() + "\n" },
+      ];
+    }
+    const zipBtn = $("btn-sandbox-download-zip");
+    if (zipBtn) {
+      zipBtn.addEventListener("click", () => {
+        const raw = $("sandbox-editor").value.replaceAll("/static/img/otter-logo-square.jpg", LOGO_URI);
+        const blob = buildZipBlob(splitHtmlCssJs(raw));
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "proyecto-otterhtml.zip";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    // 3. Traducciones EN para los 8 retos del Laboratorio
+    const CHALLENGES_EN = {
+      card: {
+        title: "1. Semantic card (<article>, <h2>, aria-label)",
+        desc: "Build a semantic card with <article>, an <h2> heading, a description paragraph, and an accessible button with aria-label.",
+      },
+      form: {
+        title: "2. Accessible form (<label for>, <input>, submit)",
+        desc: "Create a <form> linking each <label for> to its <input id>, plus a submit button.",
+      },
+      nav: {
+        title: "3. Semantic navigation (<nav>, <ul>, <li>, <a>)",
+        desc: "Structure a menu using <nav>, an unordered list <ul>, at least 3 <li> items, and <a> links.",
+      },
+      "js-button": {
+        title: "4. Interactive JS button (show/update text)",
+        desc: "Connect a button with addEventListener('click', ...) to update a DOM element's textContent.",
+      },
+      table: {
+        title: "5. Data table (<thead>, <th>, <tbody>, 2+ rows)",
+        desc: "Build a clean <table> with <thead>, header cells <th>, and at least two rows inside <tbody>.",
+      },
+      "js-filter": {
+        title: "6. Array filtering with JS (.filter())",
+        desc: "Filter a list using Array.prototype.filter() and render the filtered results into the DOM.",
+      },
+      "js-input": {
+        title: "7. Live input event and DOM update",
+        desc: "Listen to the 'input' event on a text field and reflect the live value inside a preview element.",
+      },
+      "js-storage": {
+        title: "8. Save and read simple state (localStorage or JS)",
+        desc: "Persist a short value with localStorage.setItem / getItem (or JS state) and display it on screen.",
+      },
+    };
+    function syncSandboxChallengesLocale() {
+      const en = isEn();
+      const sel = $("sandbox-challenge-select");
+      const desc = $("sandbox-challenge-desc");
+      if (zipBtn) zipBtn.textContent = en ? "Export .zip ↓" : "Exportar .zip ↓";
+      if (!sel) return;
+      Array.from(sel.options).forEach((opt) => {
+        const ch = SANDBOX_CHALLENGES.find((c) => c.id === opt.value);
+        if (!ch) return;
+        opt.textContent = en && CHALLENGES_EN[ch.id] ? CHALLENGES_EN[ch.id].title : ch.title;
+      });
+      const cur = SANDBOX_CHALLENGES.find((c) => c.id === sel.value);
+      if (desc && cur) {
+        desc.textContent = en && CHALLENGES_EN[cur.id] ? CHALLENGES_EN[cur.id].desc : cur.desc;
+      }
+    }
+    const langSel = $("lang-select");
+    if (langSel) langSel.addEventListener("change", () => setTimeout(() => { syncSandboxChallengesLocale(); renderStudyHeatmap(); }, 0));
+    if ($("sandbox-challenge-select")) {
+      $("sandbox-challenge-select").addEventListener("change", syncSandboxChallengesLocale);
+    }
+
+    // 4. Calendario visual de estudio (últimas 12 semanas / 84 días)
+    function renderStudyHeatmap() {
+      const grid = $("study-heatmap-grid");
+      if (!grid) return;
+      const en = isEn();
+      const map = state.progress.study_days || {};
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      let activeDays = 0;
+      let totalActs = 0;
+      grid.innerHTML = "";
+
+      const totalDays = 84;
+      const start = new Date(today);
+      start.setDate(today.getDate() - (totalDays - 1));
+
+      for (let w = 0; w < 12; w++) {
+        const col = document.createElement("div");
+        col.className = "study-heatmap-col";
+        for (let d = 0; d < 7; d++) {
+          const cur = new Date(start);
+          cur.setDate(start.getDate() + w * 7 + d);
+          const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}-${String(cur.getDate()).padStart(2, "0")}`;
+          const count = Number(map[iso]) || 0;
+          if (count > 0) {
+            activeDays += 1;
+            totalActs += count;
+          }
+          const lvl = count >= 8 ? 4 : count >= 4 ? 3 : count >= 2 ? 2 : count >= 1 ? 1 : 0;
+          const cell = document.createElement("span");
+          cell.className = `study-heatmap-cell${lvl ? ` lvl-${lvl}` : ""}`;
+          cell.title = en
+            ? `${iso}: ${count} ${count === 1 ? "activity" : "activities"}`
+            : `${iso}: ${count} ${count === 1 ? "actividad" : "actividades"}`;
+          col.appendChild(cell);
+        }
+        grid.appendChild(col);
+      }
+
+      const titleEl = $("study-heatmap-title");
+      const sumEl = $("study-heatmap-summary");
+      const lessEl = $("study-heatmap-less");
+      const moreEl = $("study-heatmap-more");
+      if (titleEl) titleEl.textContent = en ? "Study calendar (last 12 weeks)" : "Calendario de estudio (últimas 12 semanas)";
+      if (sumEl) {
+        sumEl.textContent = en
+          ? `${activeDays} active days · ${totalActs} activities`
+          : `${activeDays} días activos · ${totalActs} actividades`;
+      }
+      if (lessEl) lessEl.textContent = en ? "Less" : "Menos";
+      if (moreEl) moreEl.textContent = en ? "More" : "Más";
+    }
+
+    window.__otterRenderStudyHeatmap = renderStudyHeatmap;
+    syncSandboxChallengesLocale();
+    renderStudyHeatmap();
+  })();
 })();
 
 </script>
