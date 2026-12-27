@@ -2,7 +2,7 @@
 
 Todos los cambios notables de **OtterHTML** se documentan en este archivo.
 
-## [Sin publicar]
+## [v1.8.0] - 2026-12-26
 
 ### Agregado
 - **Suite de pruebas automatizadas (`scripts/test-split-html.mjs`):** cubre detección real de `<link>`/`<script>`, comentarios HTML, scripts `application/ld+json` y `module`, preservación de formato HTML y cálculo de escalado responsive (`375`, `768`, `1280` px).

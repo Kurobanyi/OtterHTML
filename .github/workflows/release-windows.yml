@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validar banco de preguntas
         run: node scripts/validate-questions.mjs
+      - name: Probar exportación ZIP y vista previa
+        run: node scripts/test-split-html.mjs
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
