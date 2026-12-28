@@ -1,6 +1,6 @@
 <div align="center">
   <img src="static/img/otter-logo-square.jpg" alt="OtterHTML" width="160" height="160" />
-  <h1>OtterHTML v1.7</h1>
+  <h1>OtterHTML v1.8.0</h1>
   <p><strong>Aplicación de escritorio local para aprender HTML5, CSS3 y JavaScript desde cero, con lógica base, módulos guiados, validador integrado, laboratorio en vivo, temas visuales y autoactualizador</strong></p>
 
   <p>
