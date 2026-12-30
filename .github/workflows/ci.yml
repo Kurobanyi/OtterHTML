@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar banco de preguntas
+        run: node scripts/validate-questions.mjs
+      - name: Probar exportación ZIP y vista previa
+        run: node scripts/test-split-html.mjs
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Verificar formato Rust
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - name: Ejecutar clippy
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+      - name: Ejecutar pruebas unitarias Rust
+        run: cargo test --manifest-path src-tauri/Cargo.toml

@@ -27,8 +27,8 @@ El proyecto se distribuye en dos piezas ligeras:
 
 | Componente | Función |
 |---|---|
-| `app-ui/index.html` | Interfaz de la app (estilos, logo embebido, 21 módulos, comandos, sandbox con consola y validador local HTML/CSS/JS), incluida dentro del ejecutable. |
-| `src-tauri/` | Aplicación nativa de escritorio en **Rust + Tauri v2** (ventana propia con WebView del sistema). |
+| `app-ui/index.html` | Interfaz de la app (estilos, logo embebido, 21 módulos, comandos, buscador global `Ctrl+K`, sandbox con consola y validador local HTML/CSS/JS), incluida dentro del ejecutable. |
+| `src-tauri/` | Aplicación nativa de escritorio en **Rust + Tauri v2** (ventana propia con WebView del sistema, diálogos nativos de guardado/importación y apertura segura de enlaces HTTPS permitidos). |
 
 ---
 
@@ -65,11 +65,12 @@ Cada módulo sigue el ciclo **1. Aprende** (analogía cotidiana, ejemplos anotad
 ### 4. 🧪 Laboratorio Libre (Sandbox en Vivo)
 * **Vista previa instantánea:** Renderizado en tiempo real dentro de un `<iframe sandbox="allow-scripts">` que se actualiza con cada tecla.
 * **Consola JS integrada:** Muestra `console.log()`, `console.warn()`, `console.error()` y errores de ejecución de JavaScript directamente dentro de la vista previa sin abrir DevTools.
-* **Vista Escritorio / Móvil (`375px`):** Alterna entre ancho completo y marco de teléfono tanto en `Laboratorio` como en `Paso 2 · Practica`.
-* **Autoguardado local, `Limpiar` y `Descargar .html ↓`:** Conserva tu trabajo en `localStorage` y exporta tu creación como un archivo `mi-pagina.html` real con imágenes embebidas.
-* **Plantillas guiadas exportables:** carga con un clic 4 plantillas listas (*Portfolio minimal*, *Landing de producto*, *Tabla responsive* y *Formulario de contacto*) y descárgalas como `.html` con `Blob`.
-* **Proyectos guiados combinados (HTML + CSS + JS):** panel compacto **Proyectos guiados** con 3 mini-proyectos completos (*Lista de tareas interactiva*, *Calculadora básica* y *Filtro de búsqueda en vivo*) listos para abrir en el editor, comprobar requisitos con checklist automática (DOM + prueba en vivo en `<iframe sandbox="allow-scripts">`) y descargar como archivo `.html` único.
-* **Retos prácticos evaluados en el DOM:** 8 retos reales (tarjeta con `<article>`/`<h2>`/`aria-label`, formulario accesible, navegación semántica, botón interactivo con JS, tabla con `<thead>`/`<tbody>`, filtrado de array con `.filter()`, evento `input` con actualización en vivo del DOM y guardado/lectura de estado o `localStorage` simulado) comprobados de forma segura con `DOMParser` e `<iframe sandbox="allow-scripts">` + `postMessage`.
+* **Vista previa responsive real (`100%`, `1280 px`, `768 px`, `375 px`):** Renderiza cada ancho exacto y lo escala automáticamente con `transform: scale(...)` cuando el contenedor es más estrecho, tanto en `Laboratorio` como en `Paso 2 · Practica`.
+* **Autoguardado local, `Limpiar`, `Descargar .html ↓` y `Exportar .zip ↓`:** Conserva tu trabajo en `localStorage` y exporta tu proyecto mediante diálogo nativo de Windows como un único `mi-pagina.html` o como un paquete `proyecto-otterhtml.zip` separado en `index.html`, `styles.css` y `app.js` (respetando comentarios HTML y bloques `application/ld+json` o `module`).
+* **Buscador global `Ctrl+K` y calendario heatmap de estudio:** Navega al instante entre vistas, módulos, retos y referencias de código, y visualiza tu constancia de las últimas 12 semanas en `progress.study_days`.
+* **Plantillas guiadas exportables:** carga con un clic 4 plantillas listas (*Portfolio minimal*, *Landing de producto*, *Tabla responsive* y *Formulario de contacto*).
+* **Proyectos guiados combinados (HTML + CSS + JS):** panel compacto **Proyectos guiados** con 3 mini-proyectos completos (*Lista de tareas interactiva*, *Calculadora básica* y *Filtro de búsqueda en vivo*) listos para abrir en el editor, comprobar requisitos con checklist automática (DOM + prueba en vivo en `<iframe sandbox="allow-scripts">`) y guardar como archivo `.html` único.
+* **Retos prácticos evaluados en el DOM:** 8 retos reales (con títulos y enunciados disponibles también en inglés) comprobados de forma segura con `DOMParser` e `<iframe sandbox="allow-scripts">` + `postMessage`.
 * **Inspector CSS interactivo:** panel compacto en el laboratorio con modos `Flexbox`, `Grid` y `Box Model`, controles en vivo (`display`, `justify-content`, `align-items`, `gap`, `grid-template-columns`, `padding`, `border-radius`), vista previa con 4 cajas, código CSS generado en tiempo real y botones para copiar o insertar en el editor.
 * **Linter básico de accesibilidad en vivo:** avisa mientras editas o validas sobre `<img>` sin `alt`, `<button>` vacío sin `aria-label`, `<input>` sin `<label>` asociado y saltos de jerarquía de encabezados (`h1`→`h3`).
 

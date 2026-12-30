@@ -2,6 +2,16 @@
 
 Todos los cambios notables de **OtterHTML** se documentan en este archivo.
 
+## [Sin publicar]
+
+### Agregado
+- **Comandos nativos Tauri v2 (`src-tauri/src/main.rs`):** `open_external_url` (lista blanca HTTPS para `github.com` y `developer.mozilla.org`), `save_text_file` (diálogo nativo WinForms `SaveFileDialog` para `.json` y `.html` hasta 10 MB), `save_binary_file` (exportación nativa `.zip` verificando firma PKZIP y decodificación base64 sin dependencias extra) y `open_progress_file` (diálogo nativo `OpenFileDialog` para `.json` hasta 10 MB), con 6 pruebas unitarias en Rust.
+- **Workflow de integración continua (`.github/workflows/ci.yml`):** valida en cada `push` y `pull_request` el banco de preguntas (`scripts/validate-questions.mjs`), la suite `scripts/test-split-html.mjs`, formato Rust (`cargo fmt --check`) y pruebas unitarias (`cargo test`) en Windows.
+
+### Corregido
+- **Descargas, importación de progreso y enlaces externos en WebView2 (`app-ui/index.html`):** `#btn-export-progress`, `#btn-import-progress`, `downloadCertificate`, proyectos guiados, `mi-pagina.html`, `proyecto-otterhtml.zip` y los enlaces de reporte de preguntas a GitHub Issues ahora invocan los comandos nativos de Tauri v2 (manteniendo fallback con `Blob` e `<input type="file">` en navegador).
+- **Documentación (`README.md`):** encabezado sincronizado de `v1.7` a `v1.8.0` incluyendo las capacidades de `v1.8.0` (vista previa responsive `375`/`768`/`1280` px, exportación `.zip`, `Ctrl+K`, calendario heatmap y diálogos nativos).
+
 ## [v1.8.0] - 2026-12-26
 
 ### Agregado
