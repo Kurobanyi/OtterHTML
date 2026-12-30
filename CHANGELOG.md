@@ -4,6 +4,8 @@ Todos los cambios notables de **OtterHTML** se documentan en este archivo.
 
 ## [Sin publicar]
 
+## [v1.8.1] - 2026-12-30
+
 ### Agregado
 - **Comandos nativos Tauri v2 (`src-tauri/src/main.rs`):** `open_external_url` (lista blanca HTTPS para `github.com` y `developer.mozilla.org`), `save_text_file` (diálogo nativo WinForms `SaveFileDialog` para `.json` y `.html` hasta 10 MB), `save_binary_file` (exportación nativa `.zip` verificando firma PKZIP y decodificación base64 sin dependencias extra) y `open_progress_file` (diálogo nativo `OpenFileDialog` para `.json` hasta 10 MB), con 6 pruebas unitarias en Rust.
 - **Workflow de integración continua (`.github/workflows/ci.yml`):** valida en cada `push` y `pull_request` el banco de preguntas (`scripts/validate-questions.mjs`), la suite `scripts/test-split-html.mjs`, formato Rust (`cargo fmt --check`) y pruebas unitarias (`cargo test`) en Windows.
